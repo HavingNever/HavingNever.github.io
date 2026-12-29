@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正、负离子的形成过程 · HCl 溶于水</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --text: #e8eefc;
+    --muted: #93a4c4;
+    --border: rgba(148, 180, 255, 0.14);
+    --cyan: #7dd3fc;
+    --gold: #fcd34d;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --green: #86efac;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(56, 120, 255, 0.16), transparent 60%),
+      radial-gradient(900px 520px at 96% 0%, rgba(139, 92, 246, 0.13), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 26px 24px 60px; }
+
+  /* ---------- header ---------- */
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--cyan); }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px rgba(125, 211, 252, .9); }
+  h1 { font-size: clamp(23px, 2.8vw, 34px); margin: 8px 0 4px; line-height: 1.3; font-weight: 800; letter-spacing: .01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; max-width: 760px; }
+  .legend-top { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding-bottom: 4px; }
+  .legend-top .li { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ---------- stage ---------- */
+  .stage {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.9), rgba(11, 19, 36, 0.92));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 14px 12px;
+    box-shadow: 0 30px 60px -32px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .canvas-wrap { position: relative; border-radius: 14px; overflow: hidden; background: #0a1224; border: 1px solid rgba(148, 180, 255, 0.08); }
+  canvas { display: block; width: 100%; aspect-ratio: 1200 / 600; }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; margin: 16px 8px 4px; cursor: pointer; user-select: none; touch-action: none; padding-bottom: 2px; }
+  .tl-track { display: flex; height: 8px; border-radius: 99px; background: rgba(148, 180, 255, 0.1); gap: 3px; }
+  .tl-part { height: 100%; border-radius: 99px; opacity: .38; transition: opacity .3s; }
+  .tl-part.a { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+  .tl-part.b { background: linear-gradient(90deg, #fde68a, #f59e0b); }
+  .tl-part.c { background: linear-gradient(90deg, #f87171, #a78bfa, #60a5fa); }
+  .tl-part.active { opacity: 1; }
+  .tl-labels { display: flex; gap: 3px; margin-top: 8px; font-size: 12px; color: #7e8fae; }
+  .tl-labels span { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; transition: color .3s; }
+  .tl-labels span.on { color: #dbe7fb; }
+  .tl-head {
+    position: absolute; top: -4px; left: 0; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transform: translateX(-50%); pointer-events: none;
+    box-shadow: 0 0 0 4px rgba(125, 211, 252, .22), 0 0 16px rgba(125, 211, 252, .95);
+  }
+
+  /* ---------- controls ---------- */
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: rgba(148, 180, 255, 0.08); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: background .18s, border-color .18s, transform .12s;
+    line-height: 1.2;
+  }
+  .btn:hover { background: rgba(148, 180, 255, 0.16); border-color: rgba(148, 180, 255, 0.32); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(135deg, #38bdf8, #6366f1); border-color: transparent; color: #06101f; box-shadow: 0 10px 26px -10px rgba(56, 189, 248, .7); min-width: 104px; justify-content: center; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .spacer { flex: 1; }
+  .hint { font-size: 12.5px; color: #6f80a1; }
+
+  /* ---------- panel ---------- */
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .steps { display: grid; gap: 8px; }
+  .step {
+    display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 14px;
+    border: 1px solid var(--border); background: rgba(18, 29, 52, 0.6); color: var(--text); cursor: pointer;
+    font: inherit; transition: background .2s, border-color .2s, box-shadow .2s;
+  }
+  .step:hover { background: rgba(30, 45, 78, 0.7); }
+  .step:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .step .letter { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+  .step[data-phase="a"] .letter { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .step[data-phase="b"] .letter { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+  .step[data-phase="c"] .letter { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+  .step-text { min-width: 0; }
+  .step b { display: block; font-size: 14.5px; line-height: 1.35; }
+  .step small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .step.active { border-color: rgba(125, 211, 252, 0.5); background: rgba(30, 50, 90, 0.78); box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.14), 0 12px 30px -18px rgba(56, 189, 248, 0.7); }
+
+  .narration {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.92), rgba(11, 19, 36, 0.94));
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px 18px 16px;
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; background: rgba(125, 211, 252, 0.12); color: var(--cyan); }
+  .narration h2 { font-size: 18.5px; margin: 12px 0 8px; line-height: 1.42; font-weight: 700; }
+  .narration p { margin: 0 0 12px; font-size: 14px; color: #c3d0e8; }
+  .narration ul { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .narration li { position: relative; padding-left: 18px; font-size: 13.5px; color: #c3d0e8; line-height: 1.6; }
+  .narration li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px rgba(125, 211, 252, 0.85); }
+  .formula {
+    font-size: 16px; font-weight: 600; text-align: center; padding: 12px 10px; border-radius: 12px;
+    background: rgba(125, 211, 252, 0.07); border: 1px dashed rgba(125, 211, 252, 0.28); color: #e0f2fe; letter-spacing: .02em;
+    line-height: 1.5;
+  }
+  .formula .arrow { color: var(--muted); font-size: 13px; font-weight: 500; margin: 0 2px; }
+  .formula sup { font-size: .72em; }
+  .narration[data-phase="b"] .kicker { background: rgba(251, 191, 36, 0.12); color: var(--gold); }
+  .narration[data-phase="b"] li::before { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
+  .narration[data-phase="b"] .formula { background: rgba(251, 191, 36, 0.06); border-color: rgba(251, 191, 36, 0.3); }
+  .narration[data-phase="c"] .kicker { background: rgba(248, 113, 113, 0.13); color: #fca5a5; }
+  .narration[data-phase="c"] li::before { background: #f87171; box-shadow: 0 0 8px rgba(248, 113, 113, 0.85); }
+  .narration[data-phase="c"] .formula { background: rgba(248, 113, 113, 0.06); border-color: rgba(248, 113, 113, 0.32); }
+
+  .narration.swap > * { animation: rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+  .narration.swap > *:nth-child(1) { animation-delay: 0s; }
+  .narration.swap > *:nth-child(2) { animation-delay: .05s; }
+  .narration.swap > *:nth-child(3) { animation-delay: .09s; }
+  .narration.swap > *:nth-child(4) { animation-delay: .13s; }
+  .narration.swap > *:nth-child(5) { animation-delay: .17s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- principles ---------- */
+  .principles { margin-top: 30px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 22px; margin: 0; font-weight: 800; }
+  .sec-head span { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .card {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.78), rgba(11, 19, 36, 0.8));
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px 18px 16px; position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--acc, #38bdf8); opacity: .85; }
+  .card .num { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--acc, #38bdf8); }
+  .card h3 { margin: 6px 0 8px; font-size: 16.5px; font-weight: 700; }
+  .card p { margin: 0; font-size: 13.8px; color: #b6c4de; line-height: 1.72; }
+  .card p + p { margin-top: 8px; }
+  .card em { font-style: normal; color: #edf3ff; font-weight: 600; }
+  .card .eq { display: inline-block; font-weight: 600; color: #e0f2fe; background: rgba(125, 211, 252, 0.08); border-radius: 6px; padding: 0 6px; }
+  .summary {
+    margin-top: 14px; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 18px;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.08));
+    font-size: 14.5px; color: #dbe7fb;
+  }
+  .summary b { color: #fff; white-space: nowrap; }
+  .footnote { margin-top: 14px; font-size: 12.5px; color: #6f80a1; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">图 2-7 · 正、负离子的形成过程</div>
+      <h1>氯化氢（HCl）溶于水，怎样变成 H⁺ 和 Cl⁻？</h1>
+      <p class="sub">从两个中性原子出发，看共用电子对如何形成，又如何在水中“归氯”，生成正、负离子。</p>
+    </div>
+    <div class="legend-top" aria-hidden="true">
+      <span class="li" style="color:#7dd3fc"><i class="swatch"></i>电子</span>
+      <span class="li" style="color:#fcd34d"><i class="swatch"></i>共用电子对</span>
+      <span class="li" style="color:#f87171"><i class="swatch"></i>H⁺ 正离子</span>
+      <span class="li" style="color:#60a5fa"><i class="swatch"></i>Cl⁻ 负离子</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="动画舞台">
+      <div class="canvas-wrap">
+        <canvas id="scene" role="img" aria-label="氢原子与氯原子形成 HCl，溶于水后生成 H⁺ 和 Cl⁻ 的动画示意"></canvas>
+      </div>
+
+      <div class="timeline" id="timeline" title="点击或拖动可跳到任意时刻">
+        <div class="tl-track">
+          <div class="tl-part a" data-phase="a" style="width:24.14%"></div>
+          <div class="tl-part b" data-phase="b" style="width:29.31%"></div>
+          <div class="tl-part c" data-phase="c" style="width:46.55%"></div>
+        </div>
+        <div class="tl-labels">
+          <span data-phase="a" style="width:24.14%">a 中性原子</span>
+          <span data-phase="b" style="width:29.31%">b 共用电子对</span>
+          <span data-phase="c" style="width:46.55%">c 溶于水成离子</span>
+        </div>
+        <div class="tl-head" id="tlHead"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnPlay" type="button">❚❚ 暂停</button>
+        <button class="btn" id="btnReplay" type="button">↻ 重播</button>
+        <span class="spacer"></span>
+        <span class="hint">空格：播放/暂停 · 1 / 2 / 3：切换阶段</span>
+        <button class="btn" id="btnSpeed" type="button">速度 1×</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="steps" aria-label="三个阶段">
+        <button class="step" data-phase="a" type="button">
+          <span class="letter">a</span>
+          <span class="step-text"><b>中性原子</b><small>氢原子 · 氯原子（质子数 = 电子数）</small></span>
+        </button>
+        <button class="step" data-phase="b" type="button">
+          <span class="letter">b</span>
+          <span class="step-text"><b>共用电子对</b><small>两原子结合成气态 HCl 分子</small></span>
+        </button>
+        <button class="step" data-phase="c" type="button">
+          <span class="letter">c</span>
+          <span class="step-text"><b>溶于水，离子形成</b><small>生成 H⁺ 与 Cl⁻，形成盐酸</small></span>
+        </button>
+      </div>
+
+      <div class="narration" id="narration" data-phase="a">
+        <div class="kicker" id="narKicker">阶段 a</div>
+        <h2 id="narTitle"></h2>
+        <p id="narDesc"></p>
+        <ul id="narList"></ul>
+        <div class="formula" id="narFormula"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="principles">
+    <div class="sec-head">
+      <h2>原理讲解</h2>
+      <span>为什么 HCl 在气态是分子，溶于水却变成正、负离子？</span>
+    </div>
+
+    <div class="cards">
+      <article class="card" style="--acc:#38bdf8">
+        <div class="num">01 · 电荷</div>
+        <h3>原子为什么不显电性？</h3>
+        <p>原子核里的<em>质子带正电</em>，核外的<em>电子带负电</em>。中性原子中质子数恰好等于电子数，正、负电荷一一抵消，所以对外不显电性。</p>
+        <p>氢：1 个质子 + 1 个电子；氯：17 个质子 + 17 个电子，电子分三层排布（2、8、7）。</p>
+      </article>
+
+      <article class="card" style="--acc:#fbbf24">
+        <div class="num">02 · 最外层</div>
+        <h3>八隅体规则：最外层最多 8 个电子</h3>
+        <p>最外层（价电子层）最多容纳 <em>8 个电子</em>（第一层最多 2 个）。最外层越接近 8 个，原子越稳定。氢最外层有 1 个电子（这一层最多 2 个），氯最外层有 7 个（只缺 1 个）——两者都有“凑满”最外层的倾向。</p>
+      </article>
+
+      <article class="card" style="--acc:#a78bfa">
+        <div class="num">03 · 能量</div>
+        <h3>为什么移走电子需要能量？</h3>
+        <p>电子被带正电的原子核吸引着。把电子从原子上“拉走”必须克服这种吸引、<em>吸收能量</em>（电离能）。价电子层越完整，原子越稳定，移走一个电子所需的能量就越大。</p>
+        <p>氯只差 1 个电子就凑满 8 个，不会轻易把电子让给氢；氢的价电子反而容易被氯“共用”。</p>
+      </article>
+
+      <article class="card" style="--acc:#f472b6">
+        <div class="num">04 · 共价结合</div>
+        <h3>气态 HCl 为什么是分子而不是离子？</h3>
+        <p>两原子靠近时，氢的 1 个价电子进入氯的最外层，与氯原本未成对的 1 个电子组成<em>共用电子对</em>：H 最外层变成 2 个、Cl 最外层变成 8 个，同时达到稳定结构。</p>
+        <p>这种靠共用电子对形成的键叫<em>共价键</em>。电子对偏向吸引电子能力更强的氯，所以 H–Cl 是极性键，但分子整体仍不带电；气态 HCl 只有分子、没有自由离子，不导电。</p>
+      </article>
+
+      <article class="card" style="--acc:#f87171">
+        <div class="num">05 · 溶解与电离</div>
+        <h3>溶于水时，键为什么断了？</h3>
+        <p>水分子是<em>极性分子</em>（氧端带部分负电、氢端带部分正电）。大量水分子包围 HCl 分子，削弱并拆开 H–Cl 键，<em>共用电子对完全留给氯原子</em>：氢失去唯一的电子，变成只有 1 个质子的 H⁺；氯得到 1 个电子，最外层由 7 变成 8，成为 Cl⁻。</p>
+        <p>生成的 H⁺ 和 Cl⁻ 被水分子分别包裹（水合），不会再重新结合。HCl 气体溶于水，就得到盐酸。</p>
+      </article>
+
+      <article class="card" style="--acc:#60a5fa">
+        <div class="num">06 · 电荷守恒</div>
+        <h3>为什么溶液整体仍是电中性？</h3>
+        <p>一个 HCl 分子拆成一个 H⁺ 和一个 Cl⁻，<em>正、负电荷总量仍然相等</em>，所以盐酸溶液整体呈电中性。</p>
+        <p>判断离子电荷的简单方法：<span class="eq">净电荷 = 质子数 − 电子数</span>。H⁺：1 − 0 = +1；Cl⁻：17 − 18 = −1。</p>
+      </article>
+
+      <article class="card" style="--acc:#34d399">
+        <div class="num">07 · 导电</div>
+        <h3>为什么盐酸导电，气态 HCl 不导电？</h3>
+        <p>导电需要能<em>自由移动的带电粒子</em>。气态 HCl 只有中性分子，所以不导电；溶于水后 H–Cl 键被水分子拆开，溶液中存在大量自由移动的 H⁺ 和 Cl⁻，因此盐酸能导电。</p>
+        <p>严格地说，H⁺ 在水中会与水结合成 H₃O⁺，教材中简写为 H⁺。</p>
+      </article>
+    </div>
+
+    <div class="summary">
+      <b>一句话总结</b>
+      <span>原子通过共用或得失价电子，让最外层趋于稳定（H 凑 2 个、Cl 凑 8 个）。气态 HCl 靠共用电子对结合成分子；溶于水后电子对归氯，生成可自由移动的 H⁺ 和 Cl⁻——这就是盐酸。</span>
+    </div>
+
+    <p class="footnote">
+      注：图中“+1”“+17”表示原子核内的质子数；电子按壳层作示意性绘制，不表示真实的轨道形状、运动速度与大小比例。为便于理解，按教材简写为 H⁺，实际水溶液中主要为 H₃O⁺。
+    </p>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+   *  DOM
+   * ============================================================ */
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const timeline = document.getElementById('timeline');
+  const tlHead = document.getElementById('tlHead');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnReplay = document.getElementById('btnReplay');
+  const btnSpeed = document.getElementById('btnSpeed');
+  const narration = document.getElementById('narration');
+  const narKicker = document.getElementById('narKicker');
+  const narTitle = document.getElementById('narTitle');
+  const narDesc = document.getElementById('narDesc');
+  const narList = document.getElementById('narList');
+  const narFormula = document.getElementById('narFormula');
+  const stepBtns = Array.from(document.querySelectorAll('.step'));
+  const tlParts = Array.from(document.querySelectorAll('.tl-part'));
+  const tlLabelEls = Array.from(document.querySelectorAll('.tl-labels span'));
+
+  /* ============================================================
+   *  Geometry & timeline
+   * ============================================================ */
+  const W = 1200, H = 600;
+  const ATOM_Y = 252;
+  const HX_A = 320, HX_B = 724, HX_ION = 330;
+  const CLX = 880, CLX_ION = 894;
+  const H_SHELL = 72;
+  const CL_R = [46, 84, 122];
+  const R_OUT = CL_R[2];
+  const NUC_H = 19, NUC_CL = 24;
+
+  const PH = { A: 0, B: 7.0, C: 15.5, END: 29.0 };
+  const TOTAL = PH.END;
+  const T_APP0 = PH.B + 0.2;          // 氢原子开始靠近
+  const T_TX0  = PH.B + 3.1;          // 电子开始转移 / 成键
+  const T_TX1  = PH.B + 5.3;          // 共用电子对形成
+  const T_BRK0 = PH.C + 1.6;          // 开始溶于水、断键
+  const T_BRK1 = T_BRK0 + 2.4;        // 断键完成
+
+  const PI = Math.PI, TAU = Math.PI * 2;
+
+  /* ============================================================
+   *  Math & color helpers
+   * ============================================================ */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+  const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const norm = a => ((a % TAU) + TAU) % TAU;
+
+  function parseColor(c) {
+    if (c[0] === '#') {
+      let h = c.slice(1);
+      if (h.length === 3) h = h.split('').map(x => x + x).join('');
+      const n = parseInt(h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    const m = c.match(/[\d.]+/g).map(Number);
+    return [m[0], m[1], m[2]];
+  }
+  function rgba(c, a) { const v = parseColor(c); return `rgba(${v[0]},${v[1]},${v[2]},${a})`; }
+  function mix(c1, c2, t) {
+    t = clamp(t);
+    const a = parseColor(c1), b = parseColor(c2);
+    return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+  }
+
+  const C = {
+    electron: '#7dd3fc',
+    electronBlue: '#60a5fa',
+    gold: '#fcd34d',
+    h1: '#ffe0bf', h2: '#f97316',
+    cl1: '#ddd2ff', cl2: '#7c5cf0',
+    red: '#f87171',
+    blue: '#60a5fa',
+    ring: '#8fb3ff',
+  };
+
+  const FONT = '"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif';
+  const font = (weight, size) => `${weight} ${size}px ${FONT}`;
+
+  /* ============================================================
+   *  Outer-shell slot geometry (relative to Cl nucleus)
+   *  Canvas angles: 0 = right, PI = left, y-down.
+   * ============================================================ */
+  const wOut = 0.42;                      // 最外层电子公转角速度 (rad/s)
+  const wH = 1.35;                        // 氢原子电子角速度
+  const TH0 = 2.2;                        // 氢电子初始相位
+  const PAIR_A = PI - 0.17, PAIR_B = PI + 0.17;
+
+  // Neutral Cl: 7 electrons rotating. Snapshot at T_TX0, sorted -> map to 7 of 8 target slots.
+  const S7 = [];
+  for (let i = 0; i < 7; i++) S7.push(norm(TAU * i / 7 + 0.55 + wOut * T_TX0));
+  S7.sort((a, b) => a - b);
+  const T7 = [PI - 2.70, PI - 1.70, PI - 0.70, PAIR_A, PI + 0.70, PI + 1.70, PI + 2.70].map(norm).sort((a, b) => a - b);
+  // T7[3] is PAIR_A; the incoming H electron fills PAIR_B.
+
+  /* ============================================================
+   *  Canvas sizing
+   * ============================================================ */
+  let viewScale = 1;
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    viewScale = canvas.width / W;
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+
+  /* ============================================================
+   *  Drawing primitives
+   * ============================================================ */
+  function rr(x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawRing(cx, cy, r, alpha, color, dash = [5, 7], lw = 1.4) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawElectron(x, y, color, glow = 1, r = 5.4) {
+    const gr = r * 3.4;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, gr);
+    g.addColorStop(0, rgba(color, Math.min(1, 0.5 * glow)));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, gr, 0, TAU); ctx.fill();
+
+    const body = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+    body.addColorStop(0, '#ffffff');
+    body.addColorStop(0.45, mix('#ffffff', color, 0.55));
+    body.addColorStop(1, color);
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  }
+
+  function drawNucleus(x, y, r, label, c1, c2, charge, chargeColor, t) {
+    // ion halo
+    if (charge > 0.001) {
+      const pulse = 0.86 + 0.14 * Math.sin(t * 3.4);
+      const rad = r * 4.8;
+      const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, rad);
+      g.addColorStop(0, rgba(chargeColor, 0.50 * charge * pulse));
+      g.addColorStop(0.5, rgba(chargeColor, 0.17 * charge * pulse));
+      g.addColorStop(1, rgba(chargeColor, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, TAU); ctx.fill();
+    }
+    // soft base glow
+    const g0 = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 1.9);
+    g0.addColorStop(0, rgba(c2, 0.45));
+    g0.addColorStop(1, rgba(c2, 0));
+    ctx.fillStyle = g0;
+    ctx.beginPath(); ctx.arc(x, y, r * 1.9, 0, TAU); ctx.fill();
+    // sphere
+    const body = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.12, x, y, r * 1.05);
+    body.addColorStop(0, '#ffffff');
+    body.addColorStop(0.28, c1);
+    body.addColorStop(1, c2);
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.stroke();
+    // charge ring
+    if (charge > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = charge * (0.72 + 0.28 * Math.sin(t * 3.4));
+      ctx.strokeStyle = chargeColor;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(x, y, r + 5, 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+    // proton count label
+    ctx.save();
+    ctx.font = font(700, r > 21 ? 15 : 14);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(12,10,35,0.38)';
+    ctx.fillText(label, x + 0.8, y + 1.7);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, x, y + 0.8);
+    ctx.restore();
+  }
+
+  function drawBadge(x, y, sign, color, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const r0 = 13;
+    const g = ctx.createRadialGradient(x, y, r0 * 0.3, x, y, r0 * 2.4);
+    g.addColorStop(0, rgba(color, 0.55));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r0 * 2.4, 0, TAU); ctx.fill();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, r0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, r0, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = font(800, 20);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(sign, x, y + 1);
+    ctx.restore();
+  }
+
+  function drawLabelBlock(cx, y, lines, alpha) {
+    if (alpha <= 0.003) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    let yy = y;
+    for (const ln of lines) {
+      ctx.font = ln.font;
+      ctx.fillStyle = ln.color;
+      ctx.fillText(ln.text, cx, yy);
+      yy += ln.gap || 26;
+    }
+    ctx.restore();
+  }
+
+  function drawPill(cx, cy, text, o) {
+    const pw = o.w, ph = o.h;
+    rr(cx - pw / 2, cy - ph / 2, pw, ph, ph / 2);
+    ctx.fillStyle = o.bg;
+    ctx.fill();
+    ctx.strokeStyle = o.border;
+    ctx.lineWidth = o.lw || 1.3;
+    ctx.stroke();
+    ctx.fillStyle = o.color;
+    ctx.font = o.font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+  }
+
+  /* ============================================================
+   *  Water molecules
+   * ============================================================ */
+  const WATERS = [
+    { x: 110, y: 108, ph: 0.0 }, { x: 470, y: 84,  ph: 1.3 }, { x: 1072, y: 96,  ph: 2.1 },
+    { x: 132, y: 446, ph: 3.0 }, { x: 600, y: 414, ph: 4.2 }, { x: 1092, y: 438, ph: 5.1 },
+    { x: 226, y: 168, ph: 0.7 }, { x: 604, y: 286, ph: 2.7 }, { x: 1035, y: 178, ph: 3.7 },
+  ];
+
+  function drawWaterShape(x, y, ang, alpha, scale) {
+    const rO = 10 * scale, rH = 5.4 * scale, d = 15.5 * scale;
+    ctx.save();
+    // H atoms sit on the side opposite to `ang` (ang = direction the O lone-pair faces)
+    for (const s of [-1, 1]) {
+      const a = ang + PI + s * 0.91;
+      const px = x + d * Math.cos(a), py = y + d * Math.sin(a);
+      const g = ctx.createRadialGradient(px - rH * 0.4, py - rH * 0.4, rH * 0.1, px, py, rH);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(1, '#b8c4de');
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px, py, rH, 0, TAU); ctx.fill();
+    }
+    const gO = ctx.createRadialGradient(x - rO * 0.35, y - rO * 0.35, rO * 0.15, x, y, rO);
+    gO.addColorStop(0, '#ffb3b3');
+    gO.addColorStop(0.5, '#f87171');
+    gO.addColorStop(1, '#c24141');
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = gO;
+    ctx.beginPath(); ctx.arc(x, y, rO, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawWaterLayer(t, alpha, hx, clx, chargeH, chargeCl) {
+    for (const w of WATERS) {
+      const wx = w.x + 16 * Math.sin(0.29 * t + w.ph * 1.7);
+      const wy = w.y + 11 * Math.cos(0.23 * t + w.ph * 1.1);
+      // base slow rotation
+      const base = w.ph * 0.9 + 0.2 * t;
+      let vx = Math.cos(base), vy = Math.sin(base);
+      // O (negative side) turns toward H+
+      const dxh = hx - wx, dyh = ATOM_Y - wy, dh = Math.hypot(dxh, dyh) || 1;
+      const wh = 2.4 * Math.pow(clamp(1 - dh / 320), 1.5) * chargeH;
+      vx += wh * dxh / dh; vy += wh * dyh / dh;
+      // H side turns toward Cl-  (i.e. O faces away from Cl-)
+      const dxc = clx - wx, dyc = ATOM_Y - wy, dc = Math.hypot(dxc, dyc) || 1;
+      const wc = 2.4 * Math.pow(clamp(1 - dc / 340), 1.5) * chargeCl;
+      vx -= wc * dxc / dc; vy -= wc * dyc / dc;
+      const ang = Math.atan2(vy, vx);
+      drawWaterShape(wx, wy, ang, alpha * 0.72, 1);
+    }
+  }
+
+  /* ============================================================
+   *  Render one frame
+   * ============================================================ */
+  function render(t) {
+    ctx.setTransform(viewScale, 0, 0, viewScale, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* ---------- background ---------- */
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0b1428');
+    bg.addColorStop(0.55, '#0a1224');
+    bg.addColorStop(1, '#070e1d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, ATOM_Y, 60, W / 2, ATOM_Y, 640);
+    glow.addColorStop(0, 'rgba(56,120,255,0.10)');
+    glow.addColorStop(1, 'rgba(56,120,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    /* ---------- timeline state ---------- */
+    const inA = t < PH.B;
+    const inB = t >= PH.B && t < PH.C;
+    const inC = t >= PH.C;
+
+    let hx = HX_A, clx = CLX;
+    let approachU = 0, brkU = 0;
+    if (inB) {
+      approachU = easeInOut(seg(t, T_APP0, T_TX0));
+      hx = lerp(HX_A, HX_B, approachU);
+    } else if (inC) {
+      brkU = easeInOut(seg(t, T_BRK0, T_BRK1));
+      hx = lerp(HX_B, HX_ION, brkU);
+      clx = lerp(CLX, CLX_ION, easeInOut(seg(t, T_BRK0, T_BRK0 + 5)));
+    }
+
+    const waterA = inC ? easeOut(seg(t, PH.C, PH.C + 1.8)) : 0;
+    const chargeH = inC ? easeOut(seg(t, T_BRK0 + 0.5, T_BRK0 + 1.7)) : 0;
+    const chargeCl = inC ? easeOut(seg(t, T_BRK0 + 0.3, T_BRK0 + 1.5)) : 0;
+    const hRingA = inA ? 1 : (inB ? 1 - seg(t, T_APP0 + 1.1, T_APP0 + 2.5) : 0);
+
+    const pairForm = seg(t, T_TX0 + 0.9, T_TX1);
+    const pairFade = 1 - seg(t, T_BRK0, T_BRK0 + 0.7);
+    const pairPulse = 0.82 + 0.18 * Math.sin((t - T_TX1) * 3.0);
+    const pairGlow = clamp(pairForm * pairFade * (t > T_TX1 ? pairPulse : 1));
+    const rot = wOut * Math.max(0, t - T_BRK0);
+
+    /* ---------- water: tint + molecules + legend ---------- */
+    if (waterA > 0.001) {
+      const wg = ctx.createLinearGradient(0, 0, 0, H);
+      wg.addColorStop(0, `rgba(36, 92, 170, ${0.05 * waterA})`);
+      wg.addColorStop(0.5, `rgba(36, 100, 180, ${0.10 * waterA})`);
+      wg.addColorStop(1, `rgba(30, 110, 200, ${0.22 * waterA})`);
+      ctx.fillStyle = wg;
+      ctx.fillRect(0, 0, W, H);
+
+      drawWaterLayer(t, waterA, hx, clx, chargeH, chargeCl);
+
+      // legend
+      ctx.save();
+      drawWaterShape(56, 562, -0.5, waterA * 0.9, 0.85);
+      ctx.globalAlpha = waterA * 0.85;
+      ctx.fillStyle = '#a9b8d6';
+      ctx.font = font(500, 14);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('水分子 H₂O', 82, 563);
+      ctx.restore();
+    }
+
+    /* ---------- Cl- atmosphere ---------- */
+    if (chargeCl > 0.001) {
+      const g = ctx.createRadialGradient(clx, ATOM_Y, R_OUT * 0.25, clx, ATOM_Y, R_OUT * 1.75);
+      g.addColorStop(0, rgba(C.blue, 0.10 * chargeCl));
+      g.addColorStop(0.7, rgba(C.blue, 0.16 * chargeCl));
+      g.addColorStop(1, rgba(C.blue, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(clx, ATOM_Y, R_OUT * 1.75, 0, TAU); ctx.fill();
+    }
+
+    /* ---------- orbit rings ---------- */
+    drawRing(clx, ATOM_Y, CL_R[0], 0.30, C.ring);
+    drawRing(clx, ATOM_Y, CL_R[1], 0.30, C.ring);
+    drawRing(clx, ATOM_Y, R_OUT, lerp(0.30, 0.78, chargeCl), mix(C.ring, C.blue, chargeCl), [6, 7], 1.5);
+    if (chargeCl > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = 0.30 * chargeCl;
+      ctx.strokeStyle = C.blue;
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(clx, ATOM_Y, R_OUT, 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+    // gold highlight arc on the Cl outer ring around the shared pair
+    if (pairGlow > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pairGlow * 0.9;
+      ctx.strokeStyle = rgba(C.gold, 0.85);
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(clx, ATOM_Y, R_OUT, T7[3] + rot - 0.28, PAIR_B + rot + 0.28);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // H orbit ring (fades as H approaches)
+    drawRing(hx, ATOM_Y, H_SHELL, hRingA * 0.55, C.ring, [5, 6], 1.4);
+
+    /* ---------- Cl inner electrons ---------- */
+    for (let i = 0; i < 2; i++) {
+      const a = 0.6 + i * PI + 0.85 * t;
+      drawElectron(clx + CL_R[0] * Math.cos(a), ATOM_Y + CL_R[0] * Math.sin(a), C.electron, 0.9);
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = 0.25 + i * TAU / 8 - 0.34 * t;
+      drawElectron(clx + CL_R[1] * Math.cos(a), ATOM_Y + CL_R[1] * Math.sin(a), C.electron, 0.9);
+    }
+
+    /* ---------- outer shell electrons + H electron ---------- */
+    const eOuter = mix(C.electron, C.electronBlue, chargeCl);
+    let hE = null;
+    let hEgold = 0;
+
+    if (t < T_TX0) {
+      // 7 rotating Cl outer electrons (neutral Cl)
+      for (let i = 0; i < 7; i++) {
+        const a = TAU * i / 7 + 0.55 + wOut * t;
+        drawElectron(clx + R_OUT * Math.cos(a), ATOM_Y + R_OUT * Math.sin(a), C.electron, 1);
+      }
+      // H's single electron orbits H
+      const a = TH0 + wH * t;
+      hE = { x: hx + H_SHELL * Math.cos(a), y: ATOM_Y + H_SHELL * Math.sin(a) };
+    } else if (t < T_TX1) {
+      // transfer: Cl outer electrons slide to their slots, H electron flies over
+      const m = easeInOut(seg(t, T_TX0, T_TX1));
+      for (let i = 0; i < 7; i++) {
+        const a = lerp(S7[i], T7[i], m);
+        const gold = i === 3 ? pairForm : 0;
+        drawElectron(clx + R_OUT * Math.cos(a), ATOM_Y + R_OUT * Math.sin(a), mix(C.electron, C.gold, gold), 1);
+      }
+      const a0 = TH0 + wH * T_TX0;
+      const P0 = { x: HX_B + H_SHELL * Math.cos(a0), y: ATOM_Y + H_SHELL * Math.sin(a0) };
+      const P1 = { x: CLX + R_OUT * Math.cos(PAIR_B), y: ATOM_Y + R_OUT * Math.sin(PAIR_B) };
+      const cxq = (P0.x + P1.x) / 2, cyq = Math.min(P0.y, P1.y) - 58;
+      const u = 1 - m;
+      hE = {
+        x: u * u * P0.x + 2 * u * m * cxq + m * m * P1.x,
+        y: u * u * P0.y + 2 * u * m * cyq + m * m * P1.y,
+      };
+      hEgold = pairForm;
+    } else {
+      // bonded HCl / Cl- : 7 Cl electrons in slots + H electron = 8 (rotates after bond breaks)
+      for (let i = 0; i < 7; i++) {
+        const a = T7[i] + rot;
+        const gold = i === 3 ? pairGlow : 0;
+        drawElectron(clx + R_OUT * Math.cos(a), ATOM_Y + R_OUT * Math.sin(a), mix(eOuter, C.gold, gold), 1 + 0.15 * chargeCl);
+      }
+      const aH = PAIR_B + rot;
+      hE = { x: clx + R_OUT * Math.cos(aH), y: ATOM_Y + R_OUT * Math.sin(aH) };
+      hEgold = pairGlow;
+    }
+
+    // shared-pair glow blobs + connector
+    if (pairGlow > 0.01 && hE) {
+      const pa = { x: clx + R_OUT * Math.cos(T7[3] + rot), y: ATOM_Y + R_OUT * Math.sin(T7[3] + rot) };
+      const pb = { x: hE.x, y: hE.y };
+      for (const p of [pa, pb]) {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 26);
+        g.addColorStop(0, rgba(C.gold, 0.55 * pairGlow));
+        g.addColorStop(1, rgba(C.gold, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, TAU); ctx.fill();
+      }
+      if (t > T_TX1 - 0.35) {
+        ctx.save();
+        ctx.globalAlpha = 0.8 * pairGlow;
+        ctx.strokeStyle = rgba(C.gold, 0.65);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // the H electron itself (becomes the 8th electron of Cl)
+    if (hE) {
+      drawElectron(hE.x, hE.y, mix(t >= T_TX1 ? eOuter : C.electron, C.gold, hEgold), 1 + (t >= T_TX1 ? 0.15 * chargeCl : 0));
+    }
+
+    /* ---------- H+ pulse rings ---------- */
+    if (inC && t > T_BRK1) {
+      const cyc = 2.2;
+      for (let k = 0; k < 2; k++) {
+        const ph = (((t - T_BRK1) / cyc + k * 0.5) % 1 + 1) % 1;
+        const r = NUC_H + 10 + 44 * ph;
+        ctx.save();
+        ctx.globalAlpha = (1 - ph) * 0.42 * chargeH;
+        ctx.strokeStyle = C.red;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hx, ATOM_Y, r, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* ---------- nuclei + badges ---------- */
+    drawNucleus(hx, ATOM_Y, NUC_H, '+1', C.h1, C.h2, chargeH, C.red, t);
+    drawNucleus(clx, ATOM_Y, NUC_CL, '+17', C.cl1, C.cl2, chargeCl, C.blue, t);
+    drawBadge(hx + NUC_H + 16, ATOM_Y - NUC_H - 14, '+', C.red, chargeH);
+    drawBadge(clx + NUC_CL + 18, ATOM_Y - NUC_CL - 16, '−', C.blue, chargeCl);
+
+    /* ---------- canvas labels ---------- */
+    const neutralA = 1 - seg(t, PH.B, PH.B + 0.9);
+    const ionA = seg(t, PH.C + 2.3, PH.C + 3.5);
+
+    if (neutralA > 0.003) {
+      drawLabelBlock(hx, ATOM_Y + 196, [
+        { text: '氢原子', font: font(700, 20), color: '#f1f5ff', gap: 27 },
+        { text: '1 个质子、1 个电子', font: font(500, 15), color: '#a9b8d6', gap: 25 },
+        { text: '最外层 1 个价电子', font: font(500, 14), color: '#7dd3fc', gap: 0 },
+      ], neutralA);
+      drawLabelBlock(clx, ATOM_Y + 196, [
+        { text: '氯原子', font: font(700, 20), color: '#f1f5ff', gap: 27 },
+        { text: '17 个质子、17 个电子', font: font(500, 15), color: '#a9b8d6', gap: 25 },
+        { text: '最外层 7 个价电子', font: font(500, 14), color: '#7dd3fc', gap: 0 },
+      ], neutralA);
+    }
+
+    if (ionA > 0.003) {
+      drawLabelBlock(hx, ATOM_Y + 196, [
+        { text: '正氢离子 H⁺', font: font(700, 20), color: '#fecaca', gap: 27 },
+        { text: '1 个质子、无电子', font: font(500, 15), color: '#a9b8d6', gap: 25 },
+        { text: '失去 1 个电子 → 带 +1 电荷', font: font(500, 14), color: '#fca5a5', gap: 0 },
+      ], ionA);
+      drawLabelBlock(clx, ATOM_Y + 196, [
+        { text: '负氯离子 Cl⁻', font: font(700, 20), color: '#bfdbfe', gap: 27 },
+        { text: '17 个质子、18 个电子', font: font(500, 15), color: '#a9b8d6', gap: 25 },
+        { text: '最外层 8 个电子（稳定结构）', font: font(500, 14), color: '#86efac', gap: 0 },
+      ], ionA);
+    }
+
+    /* ---------- callout: 共用电子对 ---------- */
+    const calloutA = seg(t, T_TX0 + 1.6, T_TX0 + 2.3) * (1 - seg(t, PH.C + 0.2, PH.C + 1.0));
+    if (calloutA > 0.003) {
+      ctx.save();
+      ctx.globalAlpha = calloutA;
+      const pcx = 592, pcy = 148, pw = 121, ph = 38;
+      const pairX = CLX + R_OUT * Math.cos(PAIR_B) - 12;
+      const pairY = ATOM_Y + R_OUT * Math.sin(PAIR_B) - 14;
+      // dashed leader
+      ctx.strokeStyle = rgba(C.gold, 0.75);
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pcx + pw / 2 - 6, pcy + 8);
+      ctx.quadraticCurveTo(pcx + pw / 2 + 30, pcy + 26, pairX, pairY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = rgba(C.gold, 0.9);
+      ctx.beginPath(); ctx.arc(pairX, pairY, 3.2, 0, TAU); ctx.fill();
+      // pill
+      drawPill(pcx, pcy, '共用电子对', {
+        w: pw, h: ph, bg: 'rgba(30, 24, 6, 0.84)', border: rgba(C.gold, 0.55),
+        color: '#fde68a', font: font(700, 17),
+      });
+      ctx.restore();
+    }
+
+    /* ---------- pill: 气态氯化氢 ---------- */
+    const bondA = seg(t, T_TX1 + 0.1, T_TX1 + 0.9) * (1 - seg(t, PH.C, PH.C + 0.8));
+    if (bondA > 0.003) {
+      ctx.save();
+      ctx.globalAlpha = bondA;
+      const text = '气态氯化氢分子 HCl · 靠共用电子对结合';
+      ctx.font = font(600, 16);
+      const pw = ctx.measureText(text).width + 42;
+      drawPill(600, 556, text, {
+        w: pw, h: 40, bg: 'rgba(28, 24, 10, 0.8)', border: rgba(C.gold, 0.42),
+        color: '#fde68a', font: font(600, 16),
+      });
+      ctx.restore();
+    }
+
+    /* ---------- loop fade ---------- */
+    const fadeOut = seg(t, TOTAL - 1.1, TOTAL);
+    const fadeIn = 1 - seg(t, 0, 0.7);
+    const fade = Math.max(fadeOut, fadeIn);
+    if (fade > 0.002) {
+      ctx.fillStyle = rgba('#070d1a', fade);
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ============================================================
+   *  Narration panel
+   * ============================================================ */
+  const PHASES = {
+    a: {
+      kicker: '阶段 a · 中性原子',
+      title: '中性原子：质子数 = 电子数，正负电荷抵消',
+      desc: '氢原子核内有 1 个质子，核外有 1 个电子；氯原子核内有 17 个质子，核外有 17 个电子，分三层排布（2、8、7）。质子带的正电荷与电子带的负电荷数量相等、恰好抵消，所以整个原子不显电性。',
+      points: [
+        '氢原子：最外层只有 1 个价电子，这一层最多容纳 2 个电子',
+        '氯原子：最外层有 7 个价电子，只差 1 个就凑满 8 个',
+        '最外层越接近“满员”，原子越稳定',
+      ],
+      formula: '质子数 = 电子数　⟹　净电荷 = 0',
+    },
+    b: {
+      kicker: '阶段 b · 共用电子对',
+      title: '两原子靠近：共用一对价电子，形成气态 HCl',
+      desc: '氢原子靠近氯原子，氢的 1 个价电子进入氯的最外层，与氯原本未成对的 1 个电子组成一对“共用电子对”。这对电子同时受到两个原子核的吸引，把 H 和 Cl 结合在一起。',
+      points: [
+        'H 最外层：1 个 → 2 个电子（达到稳定）',
+        'Cl 最外层：7 个 → 8 个电子（达到稳定）',
+        '电子对偏向吸引电子能力更强的氯，H–Cl 是极性共价键；气态 HCl 只有分子，不导电',
+      ],
+      formula: 'H· + ·Cl　⟶　H–Cl（共用 1 对价电子）',
+    },
+    c: {
+      kicker: '阶段 c · 溶于水，形成离子',
+      title: '溶于水：电子对留给氯，生成 H⁺ 和 Cl⁻',
+      desc: '水分子是极性分子，会包围并削弱 H–Cl 键，直到把它拆开。共用电子对完全留给氯原子：氢原子失去它唯一的电子，变成只有 1 个质子的 H⁺；氯原子得到这 1 个电子，最外层凑满 8 个电子，变成 Cl⁻。',
+      points: [
+        'H⁺（正氢离子）：1 个质子、0 个电子，净电荷 +1',
+        'Cl⁻（负氯离子）：17 个质子、18 个电子，净电荷 −1，最外层 8 电子稳定结构',
+        '一个 HCl 拆成一个 +1 和一个 −1，溶液整体仍呈电中性；自由移动的离子使盐酸导电',
+      ],
+      formula: 'HCl <span class="arrow">── 溶于水 ──▸</span> H<sup>+</sup> + Cl<sup>−</sup>',
+    },
+  };
+
+  let curPhase = null;
+  function setPhaseUI(p) {
+    if (p === curPhase) return;
+    curPhase = p;
+    const d = PHASES[p];
+    narKicker.textContent = d.kicker;
+    narTitle.textContent = d.title;
+    narDesc.textContent = d.desc;
+    narList.innerHTML = d.points.map(s => `<li>${s}</li>`).join('');
+    narFormula.innerHTML = d.formula;
+    narration.dataset.phase = p;
+    narration.classList.remove('swap');
+    void narration.offsetWidth;
+    narration.classList.add('swap');
+    stepBtns.forEach(b => b.classList.toggle('active', b.dataset.phase === p));
+    tlParts.forEach(b => b.classList.toggle('active', b.dataset.phase === p));
+    tlLabelEls.forEach(b => b.classList.toggle('on', b.dataset.phase === p));
+  }
+
+  const phaseOf = t => (t < PH.B ? 'a' : t < PH.C ? 'b' : 'c');
+
+  function updateUI(t) {
+    setPhaseUI(phaseOf(t));
+    tlHead.style.left = (clamp(t / TOTAL, 0, 1) * 100) + '%';
+  }
+
+  /* ============================================================
+   *  Playback control
+   * ============================================================ */
+  let t = 0, playing = true, speed = 1, lastTs = null;
+
+  function frame(ts) {
+    if (lastTs == null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (playing) {
+      t += dt * speed;
+      if (t >= TOTAL) t -= TOTAL;
+    }
+    render(t);
+    updateUI(t);
+    requestAnimationFrame(frame);
+  }
+
+  function syncPlayBtn() {
+    btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+    btnPlay.setAttribute('aria-label', playing ? '暂停动画' : '播放动画');
+  }
+
+  btnPlay.addEventListener('click', () => { playing = !playing; syncPlayBtn(); });
+  btnReplay.addEventListener('click', () => { t = 0; playing = true; syncPlayBtn(); });
+
+  const SPEEDS = [0.5, 1, 1.5, 2];
+  let speedIdx = 1;
+  btnSpeed.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speed = SPEEDS[speedIdx];
+    btnSpeed.textContent = `速度 ${speed}×`;
+  });
+
+  stepBtns.forEach(b => b.addEventListener('click', () => {
+    t = PH[b.dataset.phase.toUpperCase()];
+    playing = true;
+    syncPlayBtn();
+  }));
+
+  // timeline scrubbing
+  let scrubbing = false;
+  function seekFromEvent(e) {
+    const r = timeline.getBoundingClientRect();
+    const ratio = clamp((e.clientX - r.left) / r.width, 0, 0.9999);
+    t = ratio * TOTAL;
+  }
+  timeline.addEventListener('pointerdown', e => {
+    scrubbing = true;
+    try { timeline.setPointerCapture(e.pointerId); } catch (_) {}
+    seekFromEvent(e);
+  });
+  timeline.addEventListener('pointermove', e => { if (scrubbing) seekFromEvent(e); });
+  timeline.addEventListener('pointerup', () => { scrubbing = false; });
+  timeline.addEventListener('pointercancel', () => { scrubbing = false; });
+
+  // keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.code === 'Space') {
+      if (tag === 'BUTTON') return; // let the focused button handle Space
+      e.preventDefault();
+      playing = !playing;
+      syncPlayBtn();
+    } else if (e.key === 'r' || e.key === 'R') {
+      t = 0; playing = true; syncPlayBtn();
+    } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+      t = [PH.A, PH.B, PH.C][Number(e.key) - 1];
+      playing = true;
+      syncPlayBtn();
+    }
+  });
+
+  /* ============================================================
+   *  Boot ( ?t=12.5&play=1 for deep-linking / debugging )
+   * ============================================================ */
+  const params = new URLSearchParams(location.search);
+  if (params.has('t')) {
+    const v = parseFloat(params.get('t'));
+    if (isFinite(v)) {
+      t = clamp(v, 0, TOTAL - 0.001);
+      if (params.get('play') !== '1') playing = false;
+    }
+  }
+  syncPlayBtn();
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

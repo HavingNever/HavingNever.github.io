@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铜锌电池的工作原理 · 图 2-10</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --text: #e8eefc;
+    --muted: #93a4c4;
+    --border: rgba(148, 180, 255, 0.14);
+    --cyan: #7dd3fc;
+    --gold: #fcd34d;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --green: #86efac;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(56, 120, 255, 0.16), transparent 60%),
+      radial-gradient(900px 520px at 96% 0%, rgba(139, 92, 246, 0.13), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 26px 24px 60px; }
+
+  /* ---------- header ---------- */
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--cyan); }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px rgba(125, 211, 252, .9); }
+  h1 { font-size: clamp(23px, 2.8vw, 34px); margin: 8px 0 4px; line-height: 1.3; font-weight: 800; letter-spacing: .01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; max-width: 780px; }
+  .legend-top { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding-bottom: 4px; max-width: 520px; justify-content: flex-end; }
+  .legend-top .li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
+  @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ---------- stage ---------- */
+  .stage {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.9), rgba(11, 19, 36, 0.92));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 14px 12px;
+    box-shadow: 0 30px 60px -32px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .canvas-wrap { position: relative; border-radius: 14px; overflow: hidden; background: #0a1224; border: 1px solid rgba(148, 180, 255, 0.08); }
+  canvas { display: block; width: 100%; aspect-ratio: 1200 / 640; }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; margin: 16px 8px 4px; cursor: pointer; user-select: none; touch-action: none; padding-bottom: 2px; }
+  .tl-track { display: flex; height: 8px; border-radius: 99px; background: rgba(148, 180, 255, 0.1); gap: 3px; }
+  .tl-part { height: 100%; border-radius: 99px; opacity: .38; transition: opacity .3s; }
+  .tl-part.a { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+  .tl-part.b { background: linear-gradient(90deg, #fde68a, #f59e0b); }
+  .tl-part.c { background: linear-gradient(90deg, #f472b6, #a78bfa, #60a5fa); }
+  .tl-part.active { opacity: 1; }
+  .tl-labels { display: flex; gap: 3px; margin-top: 8px; font-size: 12px; color: #7e8fae; }
+  .tl-labels span { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; transition: color .3s; }
+  .tl-labels span.on { color: #dbe7fb; }
+  .tl-head {
+    position: absolute; top: -4px; left: 0; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transform: translateX(-50%); pointer-events: none;
+    box-shadow: 0 0 0 4px rgba(125, 211, 252, .22), 0 0 16px rgba(125, 211, 252, .95);
+  }
+
+  /* ---------- controls ---------- */
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: rgba(148, 180, 255, 0.08); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: background .18s, border-color .18s, transform .12s;
+    line-height: 1.2;
+  }
+  .btn:hover { background: rgba(148, 180, 255, 0.16); border-color: rgba(148, 180, 255, 0.32); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(135deg, #38bdf8, #6366f1); border-color: transparent; color: #06101f; box-shadow: 0 10px 26px -10px rgba(56, 189, 248, .7); min-width: 104px; justify-content: center; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .spacer { flex: 1; }
+  .hint { font-size: 12.5px; color: #6f80a1; }
+
+  /* ---------- panel ---------- */
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .steps { display: grid; gap: 8px; }
+  .step {
+    display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 14px;
+    border: 1px solid var(--border); background: rgba(18, 29, 52, 0.6); color: var(--text); cursor: pointer;
+    font: inherit; transition: background .2s, border-color .2s, box-shadow .2s;
+  }
+  .step:hover { background: rgba(30, 45, 78, 0.7); }
+  .step:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .step .letter { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+  .step[data-phase="a"] .letter { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .step[data-phase="b"] .letter { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+  .step[data-phase="c"] .letter { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; }
+  .step-text { min-width: 0; }
+  .step b { display: block; font-size: 14.5px; line-height: 1.35; }
+  .step small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .step.active { border-color: rgba(125, 211, 252, 0.5); background: rgba(30, 50, 90, 0.78); box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.14), 0 12px 30px -18px rgba(56, 189, 248, 0.7); }
+
+  .narration {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.92), rgba(11, 19, 36, 0.94));
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px 18px 16px;
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; background: rgba(125, 211, 252, 0.12); color: var(--cyan); }
+  .narration h2 { font-size: 18.5px; margin: 12px 0 8px; line-height: 1.42; font-weight: 700; }
+  .narration p { margin: 0 0 12px; font-size: 14px; color: #c3d0e8; }
+  .narration ul { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .narration li { position: relative; padding-left: 18px; font-size: 13.5px; color: #c3d0e8; line-height: 1.6; }
+  .narration li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px rgba(125, 211, 252, 0.85); }
+  .formula {
+    font-size: 15.5px; font-weight: 600; text-align: center; padding: 12px 10px; border-radius: 12px;
+    background: rgba(125, 211, 252, 0.07); border: 1px dashed rgba(125, 211, 252, 0.28); color: #e0f2fe; letter-spacing: .02em;
+    line-height: 1.6;
+  }
+  .formula .arrow { color: var(--muted); font-size: 13px; font-weight: 500; margin: 0 2px; }
+  .formula sup { font-size: .72em; }
+  .formula .row2 { display: block; margin-top: 2px; }
+  .formula .dim { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .narration[data-phase="b"] .kicker { background: rgba(251, 191, 36, 0.12); color: var(--gold); }
+  .narration[data-phase="b"] li::before { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
+  .narration[data-phase="b"] .formula { background: rgba(251, 191, 36, 0.06); border-color: rgba(251, 191, 36, 0.3); }
+  .narration[data-phase="c"] .kicker { background: rgba(244, 114, 182, 0.13); color: #f9a8d4; }
+  .narration[data-phase="c"] li::before { background: #f472b6; box-shadow: 0 0 8px rgba(244, 114, 182, 0.85); }
+  .narration[data-phase="c"] .formula { background: rgba(244, 114, 182, 0.06); border-color: rgba(244, 114, 182, 0.3); }
+
+  .narration.swap > * { animation: rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+  .narration.swap > *:nth-child(1) { animation-delay: 0s; }
+  .narration.swap > *:nth-child(2) { animation-delay: .05s; }
+  .narration.swap > *:nth-child(3) { animation-delay: .09s; }
+  .narration.swap > *:nth-child(4) { animation-delay: .13s; }
+  .narration.swap > *:nth-child(5) { animation-delay: .17s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- principles ---------- */
+  .principles { margin-top: 30px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 22px; margin: 0; font-weight: 800; }
+  .sec-head span { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .card {
+    background: linear-gradient(180deg, rgba(18, 29, 52, 0.78), rgba(11, 19, 36, 0.8));
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px 18px 16px; position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--acc, #38bdf8); opacity: .85; }
+  .card .num { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--acc, #38bdf8); }
+  .card h3 { margin: 6px 0 8px; font-size: 16.5px; font-weight: 700; }
+  .card p { margin: 0; font-size: 13.8px; color: #b6c4de; line-height: 1.72; }
+  .card p + p { margin-top: 8px; }
+  .card em { font-style: normal; color: #edf3ff; font-weight: 600; }
+  .card .eq { display: inline-block; font-weight: 600; color: #e0f2fe; background: rgba(125, 211, 252, 0.08); border-radius: 6px; padding: 0 6px; }
+  .summary {
+    margin-top: 14px; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 18px;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.08));
+    font-size: 14.5px; color: #dbe7fb;
+  }
+  .summary b { color: #fff; white-space: nowrap; }
+  .footnote { margin-top: 14px; font-size: 12.5px; color: #6f80a1; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">图 2-10 · 铜锌电池的工作原理</div>
+      <h1>铜锌电池是怎样把化学能变成电能的？</h1>
+      <p class="sub">锌电极失电子被氧化，电子经外电路流向铜电极，Cu²⁺ 得电子被还原；盐桥中的离子迁移维持两杯溶液的电中性。</p>
+    </div>
+    <div class="legend-top" aria-hidden="true">
+      <span class="li" style="color:#7dd3fc"><i class="swatch"></i>e⁻ 电子</span>
+      <span class="li" style="color:#c084fc"><i class="swatch"></i>Zn²⁺</span>
+      <span class="li" style="color:#38bdf8"><i class="swatch"></i>Cu²⁺</span>
+      <span class="li" style="color:#fbbf24"><i class="swatch"></i>SO₄²⁻</span>
+      <span class="li" style="color:#fb7185"><i class="swatch"></i>K⁺</span>
+      <span class="li" style="color:#34d399"><i class="swatch"></i>Cl⁻</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="动画舞台">
+      <div class="canvas-wrap">
+        <canvas id="scene" role="img" aria-label="铜锌电池动画：锌电极失电子被氧化，电子经外电路流向铜电极，Cu²⁺ 得电子沉积为铜，盐桥中 K⁺ 与 Cl⁻ 定向迁移"></canvas>
+      </div>
+
+      <div class="timeline" id="timeline" title="点击或拖动可跳到任意时刻">
+        <div class="tl-track">
+          <div class="tl-part a" data-phase="a" style="width:21.21%"></div>
+          <div class="tl-part b" data-phase="b" style="width:36.36%"></div>
+          <div class="tl-part c" data-phase="c" style="width:42.42%"></div>
+        </div>
+        <div class="tl-labels">
+          <span data-phase="a" style="width:21.21%">a 断路 · 认识装置</span>
+          <span data-phase="b" style="width:36.36%">b 接通 · 电子流动</span>
+          <span data-phase="c" style="width:42.42%">c 盐桥 · 离子迁移</span>
+        </div>
+        <div class="tl-head" id="tlHead"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnPlay" type="button">❚❚ 暂停</button>
+        <button class="btn" id="btnReplay" type="button">↻ 重播</button>
+        <span class="spacer"></span>
+        <span class="hint">空格：播放/暂停 · 1 / 2 / 3：切换阶段</span>
+        <button class="btn" id="btnSpeed" type="button">速度 1×</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="steps" aria-label="三个阶段">
+        <button class="step" data-phase="a" type="button">
+          <span class="letter">a</span>
+          <span class="step-text"><b>断路：认识装置</b><small>Zn 阳极 · Cu 阴极 · 盐桥 · 电流表</small></span>
+        </button>
+        <button class="step" data-phase="b" type="button">
+          <span class="letter">b</span>
+          <span class="step-text"><b>接通外电路：电子流动</b><small>Zn 被氧化，Cu²⁺ 被还原</small></span>
+        </button>
+        <button class="step" data-phase="c" type="button">
+          <span class="letter">c</span>
+          <span class="step-text"><b>盐桥与内电路</b><small>离子迁移，维持两杯电中性</small></span>
+        </button>
+      </div>
+
+      <div class="narration" id="narration" data-phase="a">
+        <div class="kicker" id="narKicker">阶段 a</div>
+        <h2 id="narTitle"></h2>
+        <p id="narDesc"></p>
+        <ul id="narList"></ul>
+        <div class="formula" id="narFormula"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="principles">
+    <div class="sec-head">
+      <h2>原理讲解</h2>
+      <span>为什么电子一定要走外电路？盐桥又为什么必不可少？</span>
+    </div>
+
+    <div class="cards">
+      <article class="card" style="--acc:#38bdf8">
+        <div class="num">01 · 装置</div>
+        <h3>铜锌电池由哪几部分组成？</h3>
+        <p>两个<em>半电池</em>：锌电极浸在 ZnSO₄ 溶液中，铜电极浸在 CuSO₄ 溶液中；中间用<em>盐桥</em>隔开两种溶液；外电路由导线、开关和负载（图中用电流表 A 表示）把两个电极连起来。</p>
+        <p>盐桥隔开 CuSO₄ 与 ZnSO₄，防止 Cu²⁺ 直接在锌表面反应——否则电子不经过外电路就转移了，化学能会变成热而不是电能。</p>
+      </article>
+
+      <article class="card" style="--acc:#fbbf24">
+        <div class="num">02 · 开路</div>
+        <h3>为什么开关断开时没有反应？</h3>
+        <p>溶液中只有离子，<em>没有自由电子</em>。锌失去的电子想要交给 Cu²⁺，只能走外电路这条“唯一通道”。</p>
+        <p>开关断开时电子无路可走，化学反应无法进行——图注特别强调：<em>只有为电子提供外部路径时，化学反应才会发生</em>。</p>
+      </article>
+
+      <article class="card" style="--acc:#a78bfa">
+        <div class="num">03 · 阳极（负极）</div>
+        <h3>锌电极：失电子，发生氧化反应</h3>
+        <p>锌比铜活泼，Zn 原子失去 2 个电子变成 Zn²⁺ 进入溶液：<span class="eq">Zn − 2e⁻ → Zn²⁺</span>，即 Zn → Zn²⁺ + 2e⁻。</p>
+        <p>失电子发生<em>氧化反应</em>的一极叫阳极，它是电子流出的<em>负极</em>。随着反应进行，锌电极不断被腐蚀、变细。</p>
+      </article>
+
+      <article class="card" style="--acc:#60a5fa">
+        <div class="num">04 · 阴极（正极）</div>
+        <h3>铜电极：得电子，发生还原反应</h3>
+        <p>溶液中的 Cu²⁺ 在铜电极表面得到电子：<span class="eq">Cu²⁺ + 2e⁻ → Cu</span>。</p>
+        <p>得电子发生<em>还原反应</em>的一极叫阴极，它是电子流入的<em>正极</em>。生成的铜原子沉积在铜电极上，溶液蓝色逐渐变浅。</p>
+      </article>
+
+      <article class="card" style="--acc:#f472b6">
+        <div class="num">05 · 方向</div>
+        <h3>电子流向、电流方向怎么判断？</h3>
+        <p>外电路：<em>电子从负极（Zn）流向正极（Cu）</em>；规定电流方向为正电荷移动的方向，所以外电路中<em>电流从正极（Cu）流向负极（Zn）</em>，与电子流向相反。</p>
+        <p>内电路（溶液与盐桥）：阴离子移向阳极区（Zn 侧），阳离子移向阴极区（Cu 侧）。</p>
+      </article>
+
+      <article class="card" style="--acc:#34d399">
+        <div class="num">06 · 盐桥</div>
+        <h3>盐桥的作用：分隔溶液 + 维持电中性</h3>
+        <p>左杯：Zn → Zn²⁺ 使正电荷增多，盐桥中的 <em>Cl⁻ 迁入左杯</em>；右杯：Cu²⁺ + 2e⁻ → Cu 使正电荷减少，盐桥中的 <em>K⁺ 迁入右杯</em>。</p>
+        <p>盐桥连通了内电路、维持两杯溶液的电中性，电流才能持续。若没有盐桥，电荷很快堆积，反应就会停止。</p>
+      </article>
+
+      <article class="card" style="--acc:#fb923c">
+        <div class="num">07 · 能量</div>
+        <h3>总反应与能量转化</h3>
+        <p>总反应：<span class="eq">Zn + Cu²⁺ → Zn²⁺ + Cu</span>。这是自发的氧化还原反应，<em>化学能转化为电能</em>。</p>
+        <p>铜锌电池是<em>不可充电</em>的一次电池：锌被消耗、铜沉积在电极上，反应不会自发逆转。不同类型电池的化学反应不同，但都涉及外电路中的电子转移。</p>
+      </article>
+    </div>
+
+    <div class="summary">
+      <b>一句话总结</b>
+      <span>锌失电子被氧化（阳极 / 负极）→ 电子经外电路流向铜（阴极 / 正极）→ Cu²⁺ 得电子被还原成铜；盐桥中 Cl⁻ 迁向左杯、K⁺ 迁向右杯维持电中性。化学能转化为电能。</span>
+    </div>
+
+    <p class="footnote">
+      注：图中离子、电子按示意绘制，未按真实数量与比例；盐桥以 KCl 溶液为例（也可用 KNO₃ 等，实际常用琼脂-饱和 KCl 盐桥）。真实溶液中离子同时在做无规则热运动，动画只画出定向迁移的趋势。
+    </p>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+   *  DOM
+   * ============================================================ */
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const timeline = document.getElementById('timeline');
+  const tlHead = document.getElementById('tlHead');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnReplay = document.getElementById('btnReplay');
+  const btnSpeed = document.getElementById('btnSpeed');
+  const narration = document.getElementById('narration');
+  const narKicker = document.getElementById('narKicker');
+  const narTitle = document.getElementById('narTitle');
+  const narDesc = document.getElementById('narDesc');
+  const narList = document.getElementById('narList');
+  const narFormula = document.getElementById('narFormula');
+  const stepBtns = Array.from(document.querySelectorAll('.step'));
+  const tlParts = Array.from(document.querySelectorAll('.tl-part'));
+  const tlLabelEls = Array.from(document.querySelectorAll('.tl-labels span'));
+
+  /* ============================================================
+   *  Geometry & timeline
+   * ============================================================ */
+  const W = 1200, H = 640;
+  const LX = 300, RX = 900;               // beaker centers
+  const B_RX = 98, B_RY = 16;             // beaker radius
+  const RIM_Y = 338, BOT_Y = 562, SURF_Y = 388;
+  const ZNX = 250, CUX = 950, EL_TOP = 168, EL_BOT = 524, EL_HW = 13;
+  const WIRE_Y = 105;
+  const SB_LX = 375, SB_RX = 825, SB_TOP = 258, SB_BOT = 486;
+  const SB_PTS = [[SB_LX, SB_BOT], [SB_LX, SB_TOP], [SB_RX, SB_TOP], [SB_RX, SB_BOT]];
+  const SB_LENS = [SB_BOT - SB_TOP, SB_RX - SB_LX, SB_BOT - SB_TOP];
+  const SB_TOTAL = SB_LENS[0] + SB_LENS[1] + SB_LENS[2];
+
+  const SW_HINGE = [382, WIRE_Y], SW_CONTACT = [442, WIRE_Y];
+  const AMM = { x: 600, y: WIRE_Y, r: 31 };
+
+  const E_PATH = [[ZNX, EL_TOP], [ZNX, WIRE_Y], [CUX, WIRE_Y], [CUX, EL_TOP]];
+  const E_LENS = [EL_TOP - WIRE_Y, CUX - ZNX, EL_TOP - WIRE_Y];
+  const E_TOTAL = E_LENS[0] + E_LENS[1] + E_LENS[2];
+
+  const PH = { A: 0, B: 7.0, C: 19.0, END: 33.0 };
+  const TOTAL = PH.END;
+  const T_CLOSE = PH.B + 0.35;            // 开关开始闭合
+  const T_FLOW = T_CLOSE + 0.45;          // 电路接通，电子 / 离子开始定向移动
+
+  const PI = Math.PI, TAU = Math.PI * 2;
+
+  /* ============================================================
+   *  Math & color helpers
+   * ============================================================ */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+  const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIn = t => t * t * t;
+  const frac = x => x - Math.floor(x);
+  function rnd(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); }
+
+  function parseColor(c) {
+    if (c[0] === '#') {
+      let h = c.slice(1);
+      if (h.length === 3) h = h.split('').map(x => x + x).join('');
+      const n = parseInt(h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    const m = c.match(/[\d.]+/g).map(Number);
+    return [m[0], m[1], m[2]];
+  }
+  function rgba(c, a) { const v = parseColor(c); return `rgba(${v[0]},${v[1]},${v[2]},${a})`; }
+  function mix(c1, c2, t) {
+    t = clamp(t);
+    const a = parseColor(c1), b = parseColor(c2);
+    return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+  }
+
+  const C = {
+    electron: '#7dd3fc',
+    zn: '#c084fc',
+    cu: '#38bdf8',
+    so4: '#fbbf24',
+    k: '#fb7185',
+    cl: '#34d399',
+    wire: '#a9bfe6',
+    ink: '#0a1224',
+  };
+
+  const FONT = '"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif';
+  const font = (weight, size) => `${weight} ${size}px ${FONT}`;
+
+  /* ============================================================
+   *  Canvas sizing
+   * ============================================================ */
+  let viewScale = 1;
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    viewScale = canvas.width / W;
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+
+  /* ============================================================
+   *  Generic drawing helpers
+   * ============================================================ */
+  function rr(x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function text(str, x, y, o = {}) {
+    const alpha = o.alpha == null ? 1 : o.alpha;
+    if (alpha <= 0.003) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = o.font || font(500, 14);
+    ctx.fillStyle = o.color || '#dbe7fb';
+    ctx.textAlign = o.align || 'center';
+    ctx.textBaseline = o.baseline || 'middle';
+    ctx.fillText(str, x, y);
+    ctx.restore();
+  }
+
+  function arrow(x1, y1, x2, y2, color, alpha = 1, lw = 1.6) {
+    if (alpha <= 0.003) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = rgba(color, 0.75);
+    ctx.fillStyle = rgba(color, 0.85);
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 9 * Math.cos(a - 0.4), y2 - 9 * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - 9 * Math.cos(a + 0.4), y2 - 9 * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPill(cx, cy, str, o) {
+    const pw = o.w, ph = o.h;
+    rr(cx - pw / 2, cy - ph / 2, pw, ph, ph / 2);
+    ctx.fillStyle = o.bg;
+    ctx.fill();
+    ctx.strokeStyle = o.border;
+    ctx.lineWidth = o.lw || 1.4;
+    ctx.stroke();
+    ctx.fillStyle = o.color;
+    ctx.font = o.font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(str, cx, cy + 1);
+  }
+
+  function pointOn(path, lens, total, s) {
+    let d = clamp(s) * total;
+    for (let i = 0; i < lens.length; i++) {
+      if (d <= lens[i] || i === lens.length - 1) {
+        const k = lens[i] ? clamp(d / lens[i]) : 0;
+        const a = path[i], b = path[i + 1];
+        return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+      }
+      d -= lens[i];
+    }
+    return path[path.length - 1];
+  }
+
+  const sbPoint = s => pointOn(SB_PTS, SB_LENS, SB_TOTAL, s);
+
+  // exponential-ramp flow: integral of k*(1 - e^(-t/tau))
+  function flowAdv(ft, k) {
+    const tau = 0.9;
+    return k * (ft - tau * (1 - Math.exp(-ft / tau)));
+  }
+
+  /* ============================================================
+   *  Particles
+   * ============================================================ */
+  function drawIon(x, y, label, color, alpha = 1, r = 14, fs = 10.5) {
+    if (alpha <= 0.003) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const g = ctx.createRadialGradient(x, y, r * 0.4, x, y, r * 2.0);
+    g.addColorStop(0, rgba(color, 0.32));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r * 2.0, 0, TAU); ctx.fill();
+
+    const bg = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r * 1.05);
+    bg.addColorStop(0, mix('#ffffff', color, 0.35));
+    bg.addColorStop(0.5, color);
+    bg.addColorStop(1, mix(color, '#000000', 0.35));
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = C.ink;
+    ctx.font = font(800, fs);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawElectronDot(x, y, alpha) {
+    if (alpha <= 0.003) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 26);
+    g.addColorStop(0, rgba(C.electron, 0.5));
+    g.addColorStop(1, rgba(C.electron, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, 26, 0, TAU); ctx.fill();
+
+    const bg = ctx.createRadialGradient(x - 3.5, y - 4, 1.5, x, y, 10.5);
+    bg.addColorStop(0, '#ffffff');
+    bg.addColorStop(0.5, '#bae6fd');
+    bg.addColorStop(1, '#38bdf8');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(x, y, 10.5, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#0b2540';
+    ctx.font = font(800, 14);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('−', x, y + 0.5);
+    ctx.restore();
+  }
+
+  /* ============================================================
+   *  Beakers & electrodes
+   * ============================================================ */
+  function liquidPath(cx, surfRy) {
+    const sx = B_RX - 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - sx, SURF_Y);
+    ctx.lineTo(cx - sx, BOT_Y);
+    ctx.ellipse(cx, BOT_Y, sx, B_RY, 0, Math.PI, 0, true);
+    ctx.lineTo(cx + sx, SURF_Y);
+    ctx.ellipse(cx, SURF_Y, sx, surfRy == null ? B_RY : surfRy, 0, 0, Math.PI, false);
+    ctx.closePath();
+  }
+
+  function drawBeakerBase(cx, t, topColor, topA, botColor, botA, surfColor, surfA) {
+    const sry = B_RY + 1.1 * Math.sin(t * 1.4 + cx * 0.013);
+    ctx.save();
+    // back rim
+    ctx.strokeStyle = 'rgba(160,195,255,0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, RIM_Y, B_RX, B_RY, 0, Math.PI, TAU); ctx.stroke();
+
+    // liquid body
+    const lg = ctx.createLinearGradient(0, SURF_Y, 0, BOT_Y + B_RY);
+    lg.addColorStop(0, rgba(topColor, topA));
+    lg.addColorStop(1, rgba(botColor, botA));
+    ctx.fillStyle = lg;
+    liquidPath(cx, sry);
+    ctx.fill();
+
+    // liquid surface
+    ctx.fillStyle = rgba(surfColor, surfA);
+    ctx.beginPath(); ctx.ellipse(cx, SURF_Y, B_RX - 3, sry, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(215,235,255,0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(cx, SURF_Y, B_RX - 3, sry, 0, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGlassFront(cx) {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    // walls + bottom
+    ctx.strokeStyle = 'rgba(185,210,255,0.66)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(cx - B_RX, RIM_Y);
+    ctx.lineTo(cx - B_RX, BOT_Y);
+    ctx.ellipse(cx, BOT_Y, B_RX, B_RY, 0, Math.PI, 0, true);
+    ctx.lineTo(cx + B_RX, RIM_Y);
+    ctx.stroke();
+    // rim
+    ctx.strokeStyle = 'rgba(185,210,255,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, RIM_Y, B_RX, B_RY, 0, 0, TAU); ctx.stroke();
+    // highlight band
+    const hg = ctx.createLinearGradient(cx - B_RX + 4, 0, cx - B_RX + 26, 0);
+    hg.addColorStop(0, 'rgba(255,255,255,0.13)');
+    hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg;
+    ctx.fillRect(cx - B_RX + 4, RIM_Y + 8, 22, BOT_Y - RIM_Y - 14);
+    ctx.restore();
+  }
+
+  function drawZnElectrode(S) {
+    const { p } = S;
+    const N = 34;
+    const L = [], R = [];
+    for (let i = 0; i <= N; i++) {
+      const y = EL_TOP + (EL_BOT - EL_TOP) * i / N;
+      let hw = EL_HW;
+      if (y > SURF_Y) {
+        const k = (y - SURF_Y) / (EL_BOT - SURF_Y);
+        const eaten = p * clamp(k * 5) * (0.65 + 0.35 * Math.sin(clamp(k) * PI));
+        hw = EL_HW * (1 - 0.46 * eaten);
+        hw += p * (1.5 * Math.sin(y * 0.31 + 0.8) + 0.8 * Math.sin(y * 0.73));
+      }
+      L.push([ZNX - hw, y]);
+      R.push([ZNX + hw, y]);
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(L[0][0], L[0][1]);
+    for (let i = 1; i <= N; i++) ctx.lineTo(L[i][0], L[i][1]);
+    ctx.lineTo(R[N][0], R[N][1]);
+    for (let i = N - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(ZNX - 15, 0, ZNX + 15, 0);
+    g.addColorStop(0, '#dbe3ee');
+    g.addColorStop(0.32, '#f8fafc');
+    g.addColorStop(0.62, '#b3c0d4');
+    g.addColorStop(1, '#7e8ea8');
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function cuSurfaceX(y, p) {
+    const y0 = SURF_Y + 6, y1 = EL_BOT;
+    const k = clamp((y - y0) / (y1 - y0));
+    const env = Math.sin(Math.min(1, k * 1.15) * PI);
+    const bump = 0.62 + 0.38 * Math.abs(Math.sin(y * 0.19 + 0.4));
+    return CUX - EL_HW - 12 * p * Math.max(0, env) * bump;
+  }
+
+  function drawCuElectrode(S) {
+    const { p } = S;
+    ctx.save();
+    // --- body ---
+    const g = ctx.createLinearGradient(CUX - EL_HW, 0, CUX + EL_HW, 0);
+    g.addColorStop(0, '#ffd3a6');
+    g.addColorStop(0.35, '#f6a25e');
+    g.addColorStop(0.7, '#c96a2e');
+    g.addColorStop(1, '#8f4418');
+    rr(CUX - EL_HW, EL_TOP, EL_HW * 2, EL_BOT - EL_TOP, 4);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,220,190,0.5)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // --- deposited copper layer on the inner (left) face ---
+    const th = 12 * p;
+    if (th > 0.25) {
+      const y0 = SURF_Y + 6, y1 = EL_BOT;
+      const M = 26;
+      ctx.beginPath();
+      for (let i = 0; i <= M; i++) {
+        const y = y0 + (y1 - y0) * i / M;
+        const x = cuSurfaceX(y, p) - 0; // outer edge of deposit
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(CUX - EL_HW + 3, y1);
+      ctx.lineTo(CUX - EL_HW + 3, y0);
+      ctx.closePath();
+      const dg = ctx.createLinearGradient(CUX - EL_HW - th, 0, CUX - EL_HW, 0);
+      dg.addColorStop(0, '#ffcf9a');
+      dg.addColorStop(0.5, '#f08a45');
+      dg.addColorStop(1, '#b85a22');
+      ctx.fillStyle = dg;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,225,190,0.4)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ============================================================
+   *  Solution ions
+   * ============================================================ */
+  const CU_L = 4.6, CU_N = 7;
+  function cuSlot(j, ft) {
+    const ph = ft / CU_L + j / CU_N;
+    const cyc = Math.floor(ph);
+    const u = ph - cyc;
+    const b = j * 13.7;
+    return {
+      cyc, u,
+      x0: 856 + rnd(b + 1) * 40,
+      y0: 444 + rnd(b + 2) * 56,
+      ye: 402 + rnd(b + 3) * 100,
+    };
+  }
+
+  function drawSolutionIons(S) {
+    const { t, ft, p, cuConc } = S;
+
+    /* ---------- left beaker: ZnSO4 ---------- */
+    ctx.save();
+    liquidPath(LX, B_RY + 3); ctx.clip();
+
+    // ambient ions (already in the solution)
+    drawIon(216 + 3 * Math.sin(t * 0.9 + 1), 512 + 3 * Math.cos(t * 1.1), 'Zn²⁺', C.zn, 0.6, 14, 10.5);
+    drawIon(298 + 4 * Math.sin(t * 0.8 + 3), 534 + 3 * Math.cos(t * 0.95 + 2), 'SO₄²⁻', C.so4, 0.6, 15, 9.5);
+
+    // Zn2+ released from the zinc electrode once current flows
+    if (ft > 0) {
+      // spread successive Zn2+ ions over fixed lanes so they never pile up
+      const ZN_LANES = [[300, 412], [340, 416], [300, 450], [340, 454], [300, 488], [340, 492]];
+      for (let n = 0; n < 40; n++) {
+        const tb = 0.1 + n * 1.0, life = 4.8;
+        const age = ft - tb;
+        if (age < 0 || age >= life) continue;
+        const u = age / life;
+        const y0 = 408 + rnd(n * 3.1 + 1) * 92;
+        const x0 = 263;
+        const lane = ZN_LANES[n % ZN_LANES.length];
+        const x1 = lane[0] + (rnd(n * 7.3 + 2) - 0.5) * 8;
+        const y1 = lane[1] + (rnd(n * 5.7 + 3) - 0.5) * 8;
+        const e = easeOut(u);
+        const x = lerp(x0, x1, e) + 4 * Math.sin(t * 1.3 + n * 1.7);
+        const y = lerp(y0, y1, e) + 4 * Math.cos(t * 1.1 + n * 2.3);
+        const a = seg(u, 0, 0.07) * (1 - seg(u, 0.8, 1));
+        drawIon(x, y, 'Zn²⁺', C.zn, a, 13.5, 10);
+      }
+    }
+    ctx.restore();
+
+    /* ---------- right beaker: CuSO4 ---------- */
+    ctx.save();
+    liquidPath(RX, B_RY + 3); ctx.clip();
+
+    // SO4 2- near the salt bridge leg (slowly drifting toward it)
+    const drift = easeOut(clamp(ft / 14)) * 6;
+    const so4s = [[874, 414, 1.2], [842, 536, 2.6], [902, 546, 4.1]];
+    for (const [bx, by, ph] of so4s) {
+      const x = bx - drift + 3 * Math.sin(t * 0.9 + ph);
+      const y = by + 2.5 * Math.cos(t * 1.05 + ph * 1.7);
+      drawIon(x, y, 'SO₄²⁻', C.so4, 0.85, 15, 9.5);
+    }
+
+    // Cu2+ : drift, then accelerate into the copper electrode and get reduced
+    for (let j = 0; j < CU_N; j++) {
+      const { cyc, u, x0, y0, ye } = cuSlot(j, ft);
+      const xArr = cuSurfaceX(ye, p) - 12; // stop at the deposit surface, not behind the electrode
+      const e = u < 0.5 ? 0.28 * easeInOut(u / 0.5) : 0.28 + 0.72 * easeIn((u - 0.5) / 0.5);
+      const wob = 1 - e;
+      const x = lerp(x0, xArr, e) + 3.5 * Math.sin(t * 1.2 + j * 2.1) * wob;
+      const y = lerp(y0, ye, e) + 3.5 * Math.cos(t * 1.4 + j * 1.3) * wob;
+      const aIn = cyc === 0 ? 1 : seg(u, 0, 0.08);
+      const a = aIn * (1 - seg(u, 0.92, 1)) * (0.55 + 0.45 * cuConc);
+      drawIon(x, y, 'Cu²⁺', C.cu, a, 14, 10.5);
+    }
+    ctx.restore();
+  }
+
+  function drawCuFlashes(S) {
+    const { ft, p } = S;
+    if (ft <= 0) return;
+    const flowOn = clamp(ft / 0.15);
+    ctx.save();
+    liquidPath(RX, B_RY + 3); ctx.clip();
+    for (let j = 0; j < CU_N; j++) {
+      const { u, ye } = cuSlot(j, ft);
+      if (u < 0.86) continue;
+      const xArr = cuSurfaceX(ye, p);
+      const fa = Math.sin(clamp((u - 0.86) / 0.14) * PI) * flowOn;
+      if (fa <= 0.01) continue;
+      const fx = xArr - 4;
+      const g = ctx.createRadialGradient(fx, ye, 0, fx, ye, 26);
+      g.addColorStop(0, `rgba(255, 200, 130, ${0.8 * fa})`);
+      g.addColorStop(1, 'rgba(255, 160, 80, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(fx, ye, 26, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(255, 235, 200, ${0.85 * fa})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(fx - 9 * fa, ye); ctx.lineTo(fx + 5 * fa, ye);
+      ctx.moveTo(fx, ye - 9 * fa); ctx.lineTo(fx, ye + 9 * fa);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ============================================================
+   *  Salt bridge
+   * ============================================================ */
+  function drawBridge(S) {
+    const { ft, advSB } = S;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const strokePath = (w, color) => {
+      ctx.lineWidth = w;
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(SB_PTS[0][0], SB_PTS[0][1]);
+      for (let i = 1; i < SB_PTS.length; i++) ctx.lineTo(SB_PTS[i][0], SB_PTS[i][1]);
+      ctx.stroke();
+    };
+    strokePath(32, 'rgba(150,185,255,0.55)');
+    strokePath(28.5, 'rgba(12,22,44,0.96)');
+    strokePath(23, 'rgba(196,218,255,0.10)');
+    // glass highlight
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(SB_LX - 5, SB_BOT - 12);
+    ctx.lineTo(SB_LX - 5, SB_TOP - 6);
+    ctx.stroke();
+    ctx.restore();
+
+    // ions: K+ migrates right (to Cu side), Cl- migrates left (to Zn side)
+    const blend = clamp(ft / 1.2);
+    const N = 4;
+    for (let i = 0; i < N; i++) {
+      const uK = frac(advSB + i / N);
+      const [kx, ky] = sbPoint(uK);
+      const aK = lerp(1, seg(uK, 0, 0.035) * (1 - seg(uK, 0.965, 1)), blend);
+      drawIon(kx, ky, 'K⁺', C.k, aK, 10.5, 10);
+
+      const uC = frac(advSB + (i + 0.5) / N);
+      const [cx2, cy2] = sbPoint(1 - uC);
+      const aC = lerp(1, seg(uC, 0, 0.035) * (1 - seg(uC, 0.965, 1)), blend);
+      drawIon(cx2, cy2, 'Cl⁻', C.cl, aC, 10.5, 9.5);
+    }
+  }
+
+  /* ============================================================
+   *  External circuit
+   * ============================================================ */
+  function drawWire() {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const segs = [
+      [[ZNX, EL_TOP], [ZNX, WIRE_Y], [SW_HINGE[0], WIRE_Y]],
+      [[SW_CONTACT[0], WIRE_Y], [AMM.x - AMM.r + 6, WIRE_Y]],
+      [[AMM.x + AMM.r - 6, WIRE_Y], [CUX, WIRE_Y], [CUX, EL_TOP]],
+    ];
+    for (const pass of [0, 1]) {
+      ctx.lineWidth = pass === 0 ? 8 : 3.4;
+      ctx.strokeStyle = pass === 0 ? 'rgba(125,170,255,0.16)' : C.wire;
+      for (const s of segs) {
+        ctx.beginPath();
+        ctx.moveTo(s[0][0], s[0][1]);
+        for (let i = 1; i < s.length; i++) ctx.lineTo(s[i][0], s[i][1]);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawSwitch(S) {
+    const { swAngle } = S;
+    const len = 58;
+    const ex = SW_HINGE[0] + len * Math.cos(swAngle);
+    const ey = SW_HINGE[1] + len * Math.sin(swAngle);
+    ctx.save();
+    // lever
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(251,191,36,0.25)';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(SW_HINGE[0], SW_HINGE[1]); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 5.2;
+    ctx.beginPath(); ctx.moveTo(SW_HINGE[0], SW_HINGE[1]); ctx.lineTo(ex, ey); ctx.stroke();
+    // knob
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath(); ctx.arc(ex, ey, 5, 0, TAU); ctx.fill();
+    // terminals
+    for (const [tx, ty] of [SW_HINGE, SW_CONTACT]) {
+      ctx.fillStyle = '#0a1224';
+      ctx.beginPath(); ctx.arc(tx, ty, 6, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#dbe7fb';
+      ctx.beginPath(); ctx.arc(tx, ty, 4, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawElectrons(S) {
+    const { advE, eAlpha } = S;
+    if (eAlpha <= 0.003) return;
+    const N = 6;
+    for (let i = 0; i < N; i++) {
+      const s = frac(i / N + advE);
+      const [x, y] = pointOn(E_PATH, E_LENS, E_TOTAL, s);
+      drawElectronDot(x, y, eAlpha);
+    }
+  }
+
+  function drawAmmeter(cx, cy, cur, t) {
+    const r = AMM.r;
+    ctx.save();
+    // glow
+    if (cur > 0.01) {
+      const g = ctx.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 2.1);
+      g.addColorStop(0, `rgba(125,211,252,${0.35 * cur})`);
+      g.addColorStop(1, 'rgba(125,211,252,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 2.1, 0, TAU); ctx.fill();
+    }
+    // face
+    const bg = ctx.createRadialGradient(cx - 8, cy - 10, 4, cx, cy, r);
+    bg.addColorStop(0, '#ffffff');
+    bg.addColorStop(0.55, '#e2e8f2');
+    bg.addColorStop(1, '#a9b6cc');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // ticks (zero on the left, + on the right)
+    const a0 = -54 * PI / 180, a1 = 48 * PI / 180;
+    ctx.strokeStyle = 'rgba(15,25,45,0.75)';
+    for (let k = 0; k <= 10; k++) {
+      const a = lerp(a0, a1, k / 10);
+      const major = (k === 0 || k === 5 || k === 10);
+      ctx.lineWidth = major ? 1.8 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.sin(a) * 27.5, cy - Math.cos(a) * 27.5);
+      ctx.lineTo(cx + Math.sin(a) * (major ? 21.5 : 24), cy - Math.cos(a) * (major ? 21.5 : 24));
+      ctx.stroke();
+    }
+    // − A + marks
+    ctx.fillStyle = 'rgba(15,25,45,0.82)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = font(800, 12);
+    ctx.fillText('−', cx - 19, cy + 14);
+    ctx.fillText('+', cx + 19, cy + 14);
+    ctx.font = font(800, 13.5);
+    ctx.fillText('A', cx, cy + 14.5);
+
+    // needle
+    const jitter = cur > 0.01 ? 0.03 * Math.sin(t * 27) * cur : 0;
+    const na = lerp(a0, a1, clamp(cur) * 0.94) + jitter;
+    ctx.strokeStyle = '#e11d48';
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.sin(na) * 4, cy + Math.cos(na) * 4);
+    ctx.lineTo(cx + Math.sin(na) * 22, cy - Math.cos(na) * 22);
+    ctx.stroke();
+    // hub
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(cx, cy, 3.6, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ============================================================
+   *  Labels & callouts
+   * ============================================================ */
+  function drawLabels(S) {
+    const { t, ft } = S;
+    const tagA = seg(ft, 0.3, 1.0);
+    const extA = seg(t, T_FLOW + 0.1, T_FLOW + 0.8);
+    const totA = seg(t, T_FLOW + 0.9, T_FLOW + 1.7);
+    const blueNoteA = seg(t, PH.C + 1.0, PH.C + 1.8);
+
+    // ammeter caption
+    text('电流表', AMM.x, 48, { font: font(600, 14), color: '#93a4c6' });
+
+    // switch state
+    const openA = 1 - seg(t, T_CLOSE, T_CLOSE + 0.25);
+    const closedA = seg(t, T_CLOSE + 0.15, T_CLOSE + 0.45);
+    text('开关（断开）', 412, 138, { font: font(600, 13.5), color: '#fbbf24', alpha: openA });
+    text('开关（闭合）', 412, 138, { font: font(600, 13.5), color: '#86efac', alpha: closedA });
+
+    // electrode labels + reactions
+    text('锌（阳极，负极）', 226, 188, { font: font(600, 16), color: '#f1f5ff', align: 'right' });
+    arrow(228, 195, 241, 206, '#cbd5e1', 0.7, 1.4);
+    text('Zn → Zn²⁺ + 2e⁻', 130, 236, { font: font(700, 15), color: '#e9d5ff' });
+    text('氧化反应 · 失电子', 130, 260, { font: font(600, 13), color: '#86efac', alpha: tagA });
+
+    text('铜（阴极，正极）', 974, 188, { font: font(600, 16), color: '#f1f5ff', align: 'left' });
+    arrow(972, 195, 959, 206, '#cbd5e1', 0.7, 1.4);
+    text('Cu²⁺ + 2e⁻ → Cu', 1066, 236, { font: font(700, 15), color: '#bae6fd' });
+    text('还原反应 · 得电子', 1066, 260, { font: font(600, 13), color: '#86efac', alpha: tagA });
+
+    // beaker labels
+    text('硫酸锌溶液', 100, 458, { font: font(600, 15), color: '#dbe7fb' });
+    text('ZnSO₄', 100, 482, { font: font(500, 13), color: '#93a4c6' });
+    arrow(142, 462, 199, 469, '#93a4c6', 0.8);
+
+    text('硫酸铜溶液', 1104, 458, { font: font(600, 15), color: '#dbe7fb' });
+    text('CuSO₄', 1104, 482, { font: font(500, 13), color: '#93a4c6' });
+    arrow(1058, 462, 1001, 469, '#93a4c6', 0.8);
+    text('蓝色随 Cu²⁺ 消耗而变浅', 1104, 508, { font: font(500, 12.5), color: '#7dd3fc', alpha: blueNoteA });
+
+    // salt bridge label -> callout
+    const sbStaticA = 1 - seg(t, PH.C, PH.C + 0.7);
+    text('盐桥', 600, 199, { font: font(700, 17), color: '#f1f5ff', alpha: sbStaticA });
+    text('（内充 KCl 溶液）', 600, 222, { font: font(500, 12.5), color: '#93a4c6', alpha: sbStaticA });
+
+    const sbCallA = seg(t, PH.C + 0.15, PH.C + 0.9);
+    if (sbCallA > 0.003) {
+      ctx.save();
+      ctx.globalAlpha = sbCallA;
+      const w = 420, h = 56, cx = 600, cy = 197;
+      rr(cx - w / 2, cy - h / 2, w, h, 15);
+      ctx.fillStyle = 'rgba(30, 25, 8, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = rgba(C.k, 0.45);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      text('盐桥：离子迁移，维持两杯溶液电中性', cx, cy - 11, { font: font(700, 14), color: '#fde68a' });
+      text('Cl⁻ → 左杯（Zn 侧）', cx - 100, cy + 12, { font: font(600, 12.5), color: '#6ee7b7' });
+      text('K⁺ → 右杯（Cu 侧）', cx + 100, cy + 12, { font: font(600, 12.5), color: '#fda4af' });
+      ctx.restore();
+    }
+
+    // external circuit pill
+    if (extA > 0.003) {
+      ctx.save();
+      ctx.globalAlpha = extA;
+      drawPill(798, 146, '外电路：e⁻ 由 Zn → Cu', {
+        w: 200, h: 32, bg: 'rgba(8, 26, 42, 0.84)', border: rgba(C.electron, 0.5),
+        color: '#a5f3fc', font: font(700, 13.5),
+      });
+      ctx.restore();
+    }
+
+    // overall reaction pill
+    if (totA > 0.003) {
+      ctx.save();
+      ctx.globalAlpha = totA;
+      drawPill(600, 612, '总反应：Zn + Cu²⁺ → Zn²⁺ + Cu', {
+        w: 306, h: 36, bg: 'rgba(10, 24, 44, 0.86)', border: 'rgba(125,211,252,0.4)',
+        color: '#e0f2fe', font: font(700, 15),
+      });
+      ctx.restore();
+    }
+  }
+
+  /* ============================================================
+   *  Render one frame
+   * ============================================================ */
+  function render(t) {
+    ctx.setTransform(viewScale, 0, 0, viewScale, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* ---------- background ---------- */
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0b1428');
+    bg.addColorStop(0.55, '#0a1224');
+    bg.addColorStop(1, '#070e1d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, 330, 80, W / 2, 330, 680);
+    glow.addColorStop(0, 'rgba(56,120,255,0.10)');
+    glow.addColorStop(1, 'rgba(56,120,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    /* ---------- state ---------- */
+    const ft = Math.max(0, t - T_FLOW);
+    const p = clamp(ft / 26);
+    const cur = clamp(ft / 0.8);
+    const cuConc = 1 - 0.5 * p;
+    const S = {
+      t, ft, p, cur, cuConc,
+      advE: flowAdv(ft, 0.135),
+      advSB: flowAdv(ft, 0.06),
+      swAngle: lerp(-40 * PI / 180, 0, easeInOut(seg(t, T_CLOSE, T_CLOSE + 0.45))),
+      eAlpha: seg(t, T_FLOW - 0.1, T_FLOW + 0.35),
+    };
+
+    /* ---------- beakers & liquids ---------- */
+    drawBeakerBase(LX, t, '#8fb4ff', 0.10, '#4a7fd6', 0.16, '#bcd6ff', 0.16);
+    drawBeakerBase(RX, t, '#3f9bff', 0.16 + 0.42 * cuConc, '#1c58d8', 0.20 + 0.46 * cuConc, '#7dc4ff', 0.18 + 0.30 * cuConc);
+
+    /* ---------- ions, electrodes, flashes ---------- */
+    drawSolutionIons(S);
+    drawZnElectrode(S);
+    drawCuElectrode(S);
+    drawCuFlashes(S);
+
+    /* ---------- glass fronts ---------- */
+    drawGlassFront(LX);
+    drawGlassFront(RX);
+
+    /* ---------- salt bridge ---------- */
+    drawBridge(S);
+
+    /* ---------- external circuit ---------- */
+    drawWire();
+    drawSwitch(S);
+    drawElectrons(S);
+    drawAmmeter(AMM.x, AMM.y, cur, t);
+
+    /* ---------- labels ---------- */
+    drawLabels(S);
+
+    /* ---------- loop fade ---------- */
+    const fadeOut = seg(t, TOTAL - 1.1, TOTAL);
+    const fadeIn = 1 - seg(t, 0, 0.7);
+    const fade = Math.max(fadeOut, fadeIn);
+    if (fade > 0.002) {
+      ctx.fillStyle = rgba('#070d1a', fade);
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ============================================================
+   *  Narration panel
+   * ============================================================ */
+  const PHASES = {
+    a: {
+      kicker: '阶段 a · 断路，认识装置',
+      title: '铜锌电池：两个半电池 + 盐桥 + 外电路',
+      desc: '左边是浸在 ZnSO₄ 溶液里的锌电极（阳极，负极），右边是浸在 CuSO₄ 溶液里的铜电极（阴极，正极），中间用盐桥隔开两种溶液，上方导线经开关和电流表相连。此时开关断开，电子没有通路，所以没有净反应发生。',
+      points: [
+        '阳极（负极）Zn：Zn → Zn²⁺ + 2e⁻，失电子，发生氧化反应',
+        '阴极（正极）Cu：Cu²⁺ + 2e⁻ → Cu，得电子，发生还原反应',
+        '溶液里只有离子、没有自由电子；盐桥隔开两种溶液，防止 Cu²⁺ 直接与 Zn 反应',
+      ],
+      formula: '开关断开　⟹　电子无通路　⟹　无净反应',
+    },
+    b: {
+      kicker: '阶段 b · 接通外电路',
+      title: '电子由 Zn 经电流表流向 Cu，两极同时反应',
+      desc: '开关闭合后，锌原子失去电子变成 Zn²⁺ 进入溶液，锌电极逐渐被腐蚀变细；失去的电子沿导线经电流表流向铜电极；溶液中的 Cu²⁺ 在铜电极表面得到电子，被还原成铜原子沉积在电极上，铜电极逐渐变粗。',
+      points: [
+        '外电路：电子 e⁻ 由 Zn（负极）→ 电流表 → Cu（正极）；电流方向与电子流向相反',
+        'Zn 电极：Zn − 2e⁻ → Zn²⁺（氧化反应，电极被消耗）',
+        'Cu 电极：Cu²⁺ + 2e⁻ → Cu（还原反应，有铜析出）；CuSO₄ 溶液的蓝色逐渐变浅',
+      ],
+      formula: 'Zn → Zn<sup>2+</sup> + 2e<sup>−</sup>　<span class="dim">（阳极 / 负极）</span><span class="row2">Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu　<span class="dim">（阴极 / 正极）</span></span>',
+    },
+    c: {
+      kicker: '阶段 c · 盐桥与内电路',
+      title: '盐桥离子定向迁移，维持两杯溶液的电中性',
+      desc: '随着反应进行，左杯 Zn²⁺ 增多（正电荷过剩），盐桥中的 Cl⁻ 迁入左杯；右杯 Cu²⁺ 被消耗（正电荷减少），盐桥中的 K⁺ 迁入右杯。盐桥连通了内电路，使两杯溶液保持电中性，反应才能持续进行。',
+      points: [
+        '内电路：靠溶液中离子定向迁移导电——阴离子移向阳极区（Zn 侧），阳离子移向阴极区（Cu 侧）',
+        '外电路：电子从负极流向正极；电流从正极经负载流向负极，与电子流向相反',
+        '总反应 Zn + Cu²⁺ → Zn²⁺ + Cu 是自发的氧化还原反应，化学能转化为电能',
+      ],
+      formula: '总反应：Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu',
+    },
+  };
+
+  let curPhase = null;
+  function setPhaseUI(p) {
+    if (p === curPhase) return;
+    curPhase = p;
+    const d = PHASES[p];
+    narKicker.textContent = d.kicker;
+    narTitle.textContent = d.title;
+    narDesc.textContent = d.desc;
+    narList.innerHTML = d.points.map(s => `<li>${s}</li>`).join('');
+    narFormula.innerHTML = d.formula;
+    narration.dataset.phase = p;
+    narration.classList.remove('swap');
+    void narration.offsetWidth;
+    narration.classList.add('swap');
+    stepBtns.forEach(b => b.classList.toggle('active', b.dataset.phase === p));
+    tlParts.forEach(b => b.classList.toggle('active', b.dataset.phase === p));
+    tlLabelEls.forEach(b => b.classList.toggle('on', b.dataset.phase === p));
+  }
+
+  const phaseOf = t => (t < PH.B ? 'a' : t < PH.C ? 'b' : 'c');
+
+  function updateUI(t) {
+    setPhaseUI(phaseOf(t));
+    tlHead.style.left = (clamp(t / TOTAL, 0, 1) * 100) + '%';
+  }
+
+  /* ============================================================
+   *  Playback control
+   * ============================================================ */
+  let t = 0, playing = true, speed = 1, lastTs = null;
+
+  function frame(ts) {
+    if (lastTs == null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (playing) {
+      t += dt * speed;
+      if (t >= TOTAL) t -= TOTAL;
+    }
+    render(t);
+    updateUI(t);
+    requestAnimationFrame(frame);
+  }
+
+  function syncPlayBtn() {
+    btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+    btnPlay.setAttribute('aria-label', playing ? '暂停动画' : '播放动画');
+  }
+
+  btnPlay.addEventListener('click', () => { playing = !playing; syncPlayBtn(); });
+  btnReplay.addEventListener('click', () => { t = 0; playing = true; syncPlayBtn(); });
+
+  const SPEEDS = [0.5, 1, 1.5, 2];
+  let speedIdx = 1;
+  btnSpeed.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speed = SPEEDS[speedIdx];
+    btnSpeed.textContent = `速度 ${speed}×`;
+  });
+
+  stepBtns.forEach(b => b.addEventListener('click', () => {
+    t = PH[b.dataset.phase.toUpperCase()];
+    playing = true;
+    syncPlayBtn();
+  }));
+
+  // timeline scrubbing
+  let scrubbing = false;
+  function seekFromEvent(e) {
+    const r = timeline.getBoundingClientRect();
+    const ratio = clamp((e.clientX - r.left) / r.width, 0, 0.9999);
+    t = ratio * TOTAL;
+  }
+  timeline.addEventListener('pointerdown', e => {
+    scrubbing = true;
+    try { timeline.setPointerCapture(e.pointerId); } catch (_) {}
+    seekFromEvent(e);
+  });
+  timeline.addEventListener('pointermove', e => { if (scrubbing) seekFromEvent(e); });
+  timeline.addEventListener('pointerup', () => { scrubbing = false; });
+  timeline.addEventListener('pointercancel', () => { scrubbing = false; });
+
+  // keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.code === 'Space') {
+      if (tag === 'BUTTON') return;
+      e.preventDefault();
+      playing = !playing;
+      syncPlayBtn();
+    } else if (e.key === 'r' || e.key === 'R') {
+      t = 0; playing = true; syncPlayBtn();
+    } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+      t = [PH.A, PH.B, PH.C][Number(e.key) - 1];
+      playing = true;
+      syncPlayBtn();
+    }
+  });
+
+  /* ============================================================
+   *  Boot ( ?t=12.5&play=1 for deep-linking / debugging )
+   * ============================================================ */
+  const params = new URLSearchParams(location.search);
+  if (params.has('t')) {
+    const v = parseFloat(params.get('t'));
+    if (isFinite(v)) {
+      t = clamp(v, 0, TOTAL - 0.001);
+      if (params.get('play') !== '1') playing = false;
+    }
+  }
+  syncPlayBtn();
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
