@@ -97,14 +97,75 @@
     .wrap { padding: 30px 14px 40px; }
     .grid { grid-template-columns: 1fr; }
   }
+  header .eyebrow::before {display:none}
+  .brand {display:inline-flex;align-items:center;gap:10px}
+  .brand svg {width:33px;height:33px;filter:drop-shadow(0 0 7px #49bfff66)}
+  .wrap {padding-top:36px}
+  header h1 {margin:8px 0}
+  header p {font-size:16px;color:#b1c2dd}
+  .grid {margin-top:27px}
+  .thumb {position:relative;overflow:hidden}
+  .thumb::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#62baff11,transparent 70%);opacity:0;transition:opacity .3s}
+  .card:is(:hover,:focus-visible) .thumb::after {opacity:1}
+  .meta,.start {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .duration {font-size:13px;font-variant-numeric:tabular-nums;color:#afc5e0;white-space:nowrap}
+  .body {gap:12px;padding:20px 22px}
+  .body p {font-size:15px;line-height:1.75;color:#b4c6df}
+  .start {margin-top:auto;padding-top:6px;flex-wrap:wrap}
+  .chips {gap:6px;margin:0}
+  .go {margin:0;color:#9be2ff;border-radius:20px;background:#1a3e60;padding:9px 16px;transition:background .22s,color .22s}
+  .card:is(:hover,:focus-visible) .go {background:#84dcff;color:#081d37}
+  .go i {font-size:16px}
+  footer {border-top:1px solid var(--border);padding-top:18px;margin-top:26px;color:#94aac8}
+  @keyframes turn {to{transform:rotate(360deg)}}
+  @keyframes water {to{transform:translateY(-9px) rotate(7deg)}}
+  @keyframes pulse {to{opacity:.55;transform:scale(1.13)}}
+  @keyframes charge {from{transform:translateX(-22px);opacity:0}20%,80%{opacity:1}to{transform:translateX(22px);opacity:0}}
+  @keyframes drift {from{transform:translateX(0);opacity:0}25%,80%{opacity:1}to{transform:translateX(var(--dx));opacity:0}}
+  @keyframes needle {to{transform:rotate(-11deg)}}
+  .orbit {transform-origin:292px 128px;animation:turn 18s linear infinite}
+  .water {transform-box:fill-box;transform-origin:center;animation:water 2.5s ease-in-out infinite alternate}
+  .pair {transform-origin:222px 128px;animation:pulse 1.4s ease-in-out infinite alternate}
+  .charge {animation:charge 1.4s linear infinite}
+  .drift {animation:drift 2.7s ease-in-out infinite}
+  .needle {transform-origin:240px 52px;animation:needle 1.55s ease-in-out infinite alternate}
+  .card .motion {animation-play-state:paused}
+  .card:is(:hover,:focus-visible) .motion {animation-play-state:running}
+  @media (hover:none) {
+    .card .motion {animation-play-state:running;animation-iteration-count:2}
+    .card .orbit {animation-iteration-count:.25}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .card .motion {animation:none}
+    a.card,.go,.go i,.thumb::after {transition:none}
+    a.card:is(:hover,:focus-visible),a.card:hover .go i {transform:none}
+  }
+  @media (max-width:480px) {
+    .wrap {padding:24px 14px 32px}
+    .grid {gap:20px;margin-top:22px}
+    header p {font-size:14px}
+    .body {padding:16px;gap:10px}
+    .body h2 {font-size:18px}
+    .body p {font-size:14px}
+    .chips span {padding:3px 6px}
+    .go {font-size:13px;padding:8px 12px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">化学 · 微观过程动画</div>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#81d7ff" stroke-width="1.6" aria-hidden="true">
+        <ellipse cx="20" cy="20" rx="18" ry="7"/>
+        <ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(60 20 20)"/>
+        <ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-60 20 20)"/>
+        <circle cx="20" cy="20" r="3.3" fill="#c5efff"/><circle cx="30" cy="6" r="2.4" stroke="none" fill="#ffda82"/>
+      </svg>
+      <span class="eyebrow">化学 · 微观过程动画</span>
+    </div>
     <h1>看得见的微观世界</h1>
-    <p>把课本上的示意图变成可以播放、暂停、逐段回看的动画，右侧配同步讲解与原理卡片，适合课前预习和复习。</p>
+    <p>让课本上的每一幅静态示意图，都动起来。</p>
   </header>
 
   <main class="grid">
@@ -135,35 +196,33 @@
           <circle cx="168" cy="128" r="30" fill="url(#gH)"/>
           <text x="168" y="135" text-anchor="middle" font-size="20" font-weight="800" fill="#f2fbff" font-family="system-ui">H</text>
           <!-- shared pair -->
-          <circle cx="222" cy="128" r="16" fill="rgba(252,211,77,.20)"/>
+          <circle class="motion pair" cx="222" cy="128" r="16" fill="rgba(252,211,77,.20)"/>
           <circle cx="215" cy="128" r="4.2" fill="#fcd34d" filter="url(#glow)"/>
           <circle cx="229" cy="128" r="4.2" fill="#fcd34d" filter="url(#glow)"/>
-          <!-- electrons on shells -->
-          <g fill="#7dd3fc">
-            <circle cx="230" cy="128" r="3" opacity=".9"/>
-          </g>
-          <g fill="#86efac" opacity=".85">
-            <circle cx="292" cy="36" r="3"/><circle cx="357" cy="92" r="3"/><circle cx="340" cy="182" r="3"/>
+          <g class="motion orbit" fill="#86efac">
+            <circle cx="292" cy="36" r="3"/><circle cx="384" cy="128" r="3"/>
+            <circle cx="292" cy="220" r="3"/><circle cx="354" cy="128" r="2.8"/>
           </g>
           <!-- water -->
-          <g transform="translate(96 208)">
+          <g transform="translate(96 208)"><g class="motion water" style="animation-delay:0s">
             <circle cx="0" cy="0" r="12" fill="url(#gW)"/>
             <circle cx="-15" cy="10" r="7" fill="#dbeafe"/><circle cx="15" cy="10" r="7" fill="#dbeafe"/>
             <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="system-ui">O</text>
-          </g>
-          <g transform="translate(394 208)">
+          </g></g>
+          <g transform="translate(394 208)"><g class="motion water" style="animation-delay:-1.35s">
             <circle cx="0" cy="0" r="12" fill="url(#gW)"/>
             <circle cx="-15" cy="10" r="7" fill="#dbeafe"/><circle cx="15" cy="10" r="7" fill="#dbeafe"/>
             <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="system-ui">O</text>
-          </g>
+          </g></g>
         </svg>
       </div>
       <div class="body">
-        <span class="tag">图 2-7</span>
-        <h2>正、负离子是怎样形成的？</h2>
-        <p>氢原子与氯原子共用一对电子形成 HCl 分子；溶于水后，共用电子对完全偏向氯原子，生成 H⁺ 和 Cl⁻。</p>
-        <div class="chips"><span>共价键</span><span>共用电子对</span><span>电离</span></div>
-        <span class="go">播放动画 <i>→</i></span>
+        <div class="meta"><span class="tag">图 2-7</span><span class="duration">29 秒　·　3 个阶段</span></div>
+        <h2>氯化氢溶于水，离子怎样形成？</h2>
+        <p>跟着一对电子，看氢和氯如何成键，再观察 HCl 溶于水后，电子对留在了哪一侧。</p>
+        <div class="start"><div class="chips"><span>共价键</span><span>共用电子对</span><span>电离</span></div>
+          <span class="go">播放动画 <i>→</i></span>
+        </div>
       </div>
     </a>
 
@@ -189,19 +248,22 @@
           </defs>
           <!-- wires -->
           <path d="M128 118 V52 H352 V118" fill="none" stroke="rgba(148,180,255,.55)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- electrons -->
+          <!-- Moving dots follow the two visible portions of the wire. -->
           <g fill="#7dd3fc" filter="url(#glow2)">
-            <circle cx="176" cy="52" r="6"/><circle cx="216" cy="52" r="6"/><circle cx="264" cy="52" r="6"/><circle cx="304" cy="52" r="6"/>
+            <circle class="motion charge" cx="159" cy="52" r="5"/>
+            <circle class="motion charge" cx="197" cy="52" r="5"/>
+            <circle class="motion charge" cx="283" cy="52" r="5"/>
+            <circle class="motion charge" cx="321" cy="52" r="5"/>
           </g>
           <!-- ammeter -->
           <circle cx="240" cy="52" r="20" fill="#0c1730" stroke="rgba(148,180,255,.6)" stroke-width="2.5"/>
-          <line x1="240" y1="52" x2="252" y2="38" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
+          <line class="motion needle" x1="240" y1="52" x2="252" y2="38" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>
           <text x="240" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#c7d4ee" font-family="system-ui">A</text>
           <!-- salt bridge -->
           <path d="M150 176 V112 H330 V176" fill="none" stroke="rgba(150,185,255,.55)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M150 176 V112 H330 V176" fill="none" stroke="#0c162c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="192" cy="112" r="6" fill="#34d399" filter="url(#glow2)"/>
-          <circle cx="288" cy="112" r="6" fill="#fb7185" filter="url(#glow2)"/>
+          <circle class="motion drift" style="--dx:-36px" cx="192" cy="112" r="6" fill="#34d399" filter="url(#glow2)"/>
+          <circle class="motion drift" style="--dx:36px" cx="288" cy="112" r="6" fill="#fb7185" filter="url(#glow2)"/>
           <!-- left beaker -->
           <path d="M82 160 H174 V226 A46 12 0 0 1 82 226 Z" fill="url(#gPale)" opacity=".9"/>
           <path d="M82 160 V226 A46 12 0 0 0 174 226 V160" fill="none" stroke="rgba(185,210,255,.55)" stroke-width="2.5"/>
@@ -229,17 +291,18 @@
         </svg>
       </div>
       <div class="body">
-        <span class="tag amber">图 2-10</span>
-        <h2>铜锌电池是怎样把化学能变成电能的？</h2>
-        <p>锌电极失电子被氧化，电子经外电路流向铜电极，Cu²⁺ 得电子被还原；盐桥中的离子迁移，维持两杯溶液的电中性。</p>
-        <div class="chips"><span>原电池</span><span>氧化还原</span><span>盐桥</span></div>
-        <span class="go">播放动画 <i>→</i></span>
+        <div class="meta"><span class="tag amber">图 2-10</span><span class="duration">33 秒　·　3 个阶段</span></div>
+        <h2>铜锌电池怎样把化学能变成电能？</h2>
+        <p>合上开关，跟随电子从锌极走向铜极。再看看盐桥里的离子如何维持两杯溶液的电中性。</p>
+        <div class="start"><div class="chips"><span>原电池</span><span>氧化还原</span><span>盐桥</span></div>
+          <span class="go">播放动画 <i>→</i></span>
+        </div>
       </div>
     </a>
   </main>
 
   <footer>
-    全部动画均为纯前端单文件 HTML，不依赖外部资源，可离线播放；已适配电脑与手机浏览器。
+    支持暂停、调速和分段回看。保存单个动画页面后，也可以离线播放。
   </footer>
 </div>
 </body>

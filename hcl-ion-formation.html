@@ -166,15 +166,133 @@
   }
   .summary b { color: #fff; white-space: nowrap; }
   .footnote { margin-top: 14px; font-size: 12.5px; color: #6f80a1; line-height: 1.8; }
+  /* Same controls and narration in both layouts. */
+  .course-nav, .stage-heading, .readout, .nar-row, .lesson-end {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .course-nav, .lesson-end { font-size:14px; color:#aabedc; }
+  .course-nav { margin-bottom:12px; }
+  .lesson-end { margin-top:20px; padding-top:12px; border-top:1px solid var(--border); }
+  .course-nav a, .lesson-end a, .action {
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0;
+    color:var(--cyan); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer;
+  }
+  .course-nav a:hover,.lesson-end a:hover,.action:hover {color:#fff}
+  .action {font-size:13px;font-weight:600}
+  .action svg {width:16px;height:16px}
+  :focus-visible {outline:2px solid var(--cyan);outline-offset:3px}
+  .stage {min-width:0}
+  .stage-heading {font-size:14px;color:#c9dcf5;margin:-9px 2px 3px}
+  .stage-actions {display:flex;gap:14px}
+  .readout {font-size:13px;color:#b5c8e3;margin:10px 6px 0}
+  #clock {font-variant-numeric:tabular-nums;color:#a6e2fc}
+  .timeline {padding:12px 0 6px;margin:0 8px;touch-action:none}
+  .tl-head {top:8px}
+  .tl-track {gap:0}
+  .tl-part {border-radius:0}
+  .tl-part:first-child {border-radius:10px 0 0 10px}
+  .tl-part:last-child {border-radius:0 10px 10px 0}
+  .hint {color:#a7bad9}
+  .narration {padding-top:10px}
+  .narration h2 {margin-top:5px}
+  .step-short,.brief,#focusMode,.fold,.more-btn,.mobile-name,.course-nav .figure-id {display:none}
+  .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .card .eq {overflow-wrap:anywhere;max-width:100%}
+  @media(max-width:1080px) {
+    .wrap {max-width:820px;padding:8px 16px 36px}
+    .layout {grid-template-columns:minmax(0,1fr);gap:12px}
+    .panel {display:contents}
+    .steps {grid-row:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#111e34;border-radius:14px}
+    .step {text-align:center;justify-content:center;min-height:44px;padding:6px 0;border-radius:10px;border-color:transparent;background:none}
+    .step.active {background:#253e60;color:#a6e6ff;border-color:#375575;box-shadow:none}
+    .step .letter,.step .step-text,.hint,.spacer,.tl-labels,.top .sub,.top .eyebrow,.legend-top,.desktop-name {display:none}
+    .step-short {display:block;font-weight:600;font-size:14px}
+    .course-nav {margin:0 0 4px;font-size:13px}
+    .course-nav .figure-id {display:inline;color:#96aecf}
+    .top {display:block;margin-bottom:12px}
+    h1 {margin:0;line-height:1.35;letter-spacing:-.03em;font-size:clamp(19px,5.7vw,26px);text-wrap:balance}
+    .mobile-name {display:inline}
+    .stage {padding:10px 12px 12px;border-radius:18px}
+    .stage-heading {margin:-6px 2px 1px;font-size:13px}
+    .stage-actions {gap:12px}
+    .controls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+    .controls .btn {padding:0 2px;min-width:0;justify-content:center;min-height:44px;border-radius:24px}
+    .btn.primary {background:#81d9ff}
+    .timeline {padding:16px 0}
+    .tl-head {top:12px}
+    .readout {margin-top:8px}
+    .narration {padding:9px 15px 13px}
+    .narration .brief {display:block;margin-bottom:3px;font-size:15px;line-height:1.75}
+    .narration h2 {font-size:18px}
+    .more-btn,.fold {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:14px;min-height:44px}
+    .more-btn {min-height:36px;margin-top:5px}
+    .fold {margin:6px 0 0;padding:0 4px}
+    .more-btn:after,.fold:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:5px}
+    [aria-expanded="true"]:after {transform:rotate(225deg)}
+    .more-btn[aria-expanded="false"] + .more-body,.fold[aria-expanded="false"] + .principles {display:none}
+    .principles {margin-top:6px}
+    .principles .sec-head h2 {display:none}
+    .summary {flex-wrap:wrap;gap:6px}
+    .lesson-end {margin-top:8px;font-size:13px}
+  }
+  #loop {min-height:32px;font-size:13px;color:#b8d7f0;padding:0 6px}
+  #loop[aria-pressed="true"] {color:#ffdc80}
+  .readout {margin-top:5px}
+  @media(max-width:700px), (orientation:landscape) and (max-width:1080px) and (max-height:560px) {
+    #focusMode {display:inline-flex}
+    .stage:not(.overview) canvas {aspect-ratio:360/236}
+    .stage.overview canvas {aspect-ratio:1200/600}
+    .stage.overview .canvas-wrap {display:flex;align-items:center;aspect-ratio:360/236}
+  }
+  @media(max-width:359px) {
+    .wrap {padding-inline:10px}
+    .step-short,.controls .btn,.lesson-end {font-size:13px}
+    .stage-actions {gap:9px}
+    .stage-heading,.action {font-size:12px}
+  }
+  body.expanded {overflow:hidden}
+  .stage.expanded {
+    position:fixed;inset:0;z-index:10;overflow:auto;background:#080f1f;border:none;border-radius:0;
+    display:flex;flex-direction:column;justify-content:safe center;
+    padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  }
+  .stage.expanded > * {width:100%;max-width:1400px;align-self:center;flex:none}
+  .stage.expanded .canvas-wrap {display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
+  .stage.expanded canvas {width:min(100%,calc((100dvh - 200px) * 2))}
+  @media(max-width:700px) {
+    .stage.expanded:not(.overview) canvas {width:min(100%,calc((100dvh - 200px) * 1.525))}
+  }
+  @media(orientation:landscape) and (max-height:560px) {
+    .stage.expanded {padding-block:3px;display:grid;grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:auto 1fr auto auto;gap:2px 12px}
+    .stage.expanded .canvas-wrap {grid-column:1;grid-row:1/5}
+    .stage.expanded .stage-heading {margin:0;flex-direction:column;gap:0}
+    .stage.expanded .stage-actions {gap:8px}
+    .stage.expanded .controls {display:grid;grid-template-columns:1fr;gap:6px}
+    .stage.expanded .controls .btn {min-height:38px;justify-content:center}
+    .stage.expanded .spacer,.stage.expanded .hint,.stage.expanded .tl-labels {display:none}
+    .stage.expanded .readout {font-size:12px;flex-direction:column;gap:1px;margin:0}
+    .stage.expanded .timeline {width:90%}
+    .stage.expanded canvas {width:min(100%,calc((100dvh - 16px) * 2))}
+    .stage.expanded:not(.overview) canvas {width:min(100%,calc((100dvh - 16px) * 1.525))}
+    @media (max-height:350px) {
+      .stage.expanded .stage-heading strong,.stage.expanded #part {display:none}
+      .stage.expanded .controls {gap:3px}
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .narration.swap > * {animation:none}
+    .step,.btn,.tl-part {transition:none}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <nav class="course-nav" aria-label="课程导航"><a href="index.html">‹ 动画目录</a><span class="figure-id">图 2-7</span><a rel="next" href="cu-zn-cell.html">下一课 · 铜锌电池 ›</a></nav>
   <header class="top">
     <div>
       <div class="eyebrow">图 2-7 · 正、负离子的形成过程</div>
-      <h1>氯化氢（HCl）溶于水，怎样变成 H⁺ 和 Cl⁻？</h1>
+      <h1><span class="desktop-name">氯化氢（HCl）溶于水，怎样变成 H⁺ 和 Cl⁻？</span><span class="mobile-name">氯化氢溶于水，离子怎样形成？</span></h1>
       <p class="sub">从两个中性原子出发，看共用电子对如何形成，又如何在水中“归氯”，生成正、负离子。</p>
     </div>
     <div class="legend-top" aria-hidden="true">
@@ -187,11 +305,22 @@
 
   <main class="layout">
     <section class="stage" aria-label="动画舞台">
+      <div class="stage-heading">
+        <strong id="stageName"></strong>
+        <div class="stage-actions">
+          <button type="button" class="action" id="focusMode" aria-pressed="false">完整视图</button>
+          <button type="button" class="action" id="expand" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            <span id="expandText">全屏</span>
+          </button>
+        </div>
+      </div>
       <div class="canvas-wrap">
         <canvas id="scene" role="img" aria-label="氢原子与氯原子形成 HCl，溶于水后生成 H⁺ 和 Cl⁻ 的动画示意"></canvas>
       </div>
 
-      <div class="timeline" id="timeline" title="点击或拖动可跳到任意时刻">
+      <div class="readout"><span id="part"></span><button type="button" class="action" id="loop" aria-pressed="false">循环本段</button><span id="clock"></span></div>
+      <div class="timeline" id="timeline" role="slider" aria-label="播放进度" aria-valuemin="0" tabindex="0" title="点击或拖动可跳到任意时刻">
         <div class="tl-track">
           <div class="tl-part a" data-phase="a" style="width:24.14%"></div>
           <div class="tl-part b" data-phase="b" style="width:29.31%"></div>
@@ -217,30 +346,41 @@
     <aside class="panel">
       <div class="steps" aria-label="三个阶段">
         <button class="step" data-phase="a" type="button">
+          <span class="step-short">中性原子</span>
           <span class="letter">a</span>
           <span class="step-text"><b>中性原子</b><small>氢原子 · 氯原子（质子数 = 电子数）</small></span>
         </button>
         <button class="step" data-phase="b" type="button">
+          <span class="step-short">共用电子对</span>
           <span class="letter">b</span>
           <span class="step-text"><b>共用电子对</b><small>两原子结合成气态 HCl 分子</small></span>
         </button>
         <button class="step" data-phase="c" type="button">
+          <span class="step-short">溶于水</span>
           <span class="letter">c</span>
           <span class="step-text"><b>溶于水，离子形成</b><small>生成 H⁺ 与 Cl⁻，形成盐酸</small></span>
         </button>
       </div>
 
       <div class="narration" id="narration" data-phase="a">
-        <div class="kicker" id="narKicker">阶段 a</div>
-        <h2 id="narTitle"></h2>
-        <p id="narDesc"></p>
-        <ul id="narList"></ul>
-        <div class="formula" id="narFormula"></div>
+        <div class="nar-row">
+          <div class="kicker" id="narKicker"></div>
+          <button type="button" class="action" id="again">↻ 重看本段</button>
+        </div>
+        <h2><span class="desktop-name" id="narTitle"></span><span class="mobile-name" id="shortTitle"></span></h2>
+        <p class="brief" id="brief"></p>
+        <button type="button" id="more" class="action more-btn" aria-controls="details" aria-expanded="false" data-label="要点与公式">展开要点与公式</button>
+        <div class="more-body" id="details">
+          <p id="narDesc"></p>
+          <ul id="narList"></ul>
+          <div class="formula" id="narFormula"></div>
+        </div>
       </div>
     </aside>
   </main>
 
-  <section class="principles">
+  <button type="button" class="action fold" id="fold" aria-expanded="false" aria-controls="principles" data-label="原理讲解 · 7 个要点">展开原理讲解 · 7 个要点</button>
+  <section class="principles" id="principles">
     <div class="sec-head">
       <h2>原理讲解</h2>
       <span>为什么 HCl 在气态是分子，溶于水却变成正、负离子？</span>
@@ -305,6 +445,7 @@
       注：图中“+1”“+17”表示原子核内的质子数；电子按壳层作示意性绘制，不表示真实的轨道形状、运动速度与大小比例。为便于理解，按教材简写为 H⁺，实际水溶液中主要为 H₃O⁺。
     </p>
   </section>
+  <nav class="lesson-end" aria-label="课后导航"><a href="index.html">‹ 动画目录</a><a rel="next" href="cu-zn-cell.html">下一课 · 铜锌电池 ›</a></nav>
 </div>
 
 <script>
@@ -605,7 +746,9 @@
   }
 
   function drawWaterLayer(t, alpha, hx, clx, chargeH, chargeCl) {
-    for (const w of WATERS) {
+    const pocketWater = [{x:416,y:124,ph:0},{x:445,y:380,ph:1},{x:638,y:180,ph:2},
+      {x:700,y:350,ph:3},{x:960,y:97,ph:4},{x:1033,y:352,ph:5}];
+    for (const w of focused() ? pocketWater : WATERS) {
       const wx = w.x + 16 * Math.sin(0.29 * t + w.ph * 1.7);
       const wy = w.y + 11 * Math.cos(0.23 * t + w.ph * 1.1);
       // base slow rotation
@@ -629,7 +772,7 @@
    * ============================================================ */
   function render(t) {
     ctx.setTransform(viewScale, 0, 0, viewScale, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, 800);
 
     /* ---------- background ---------- */
     const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -637,12 +780,12 @@
     bg.addColorStop(0.55, '#0a1224');
     bg.addColorStop(1, '#070e1d');
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, W, focused() ? 800 : H);
     const glow = ctx.createRadialGradient(W / 2, ATOM_Y, 60, W / 2, ATOM_Y, 640);
     glow.addColorStop(0, 'rgba(56,120,255,0.10)');
     glow.addColorStop(1, 'rgba(56,120,255,0)');
     ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, W, focused() ? 800 : H);
 
     /* ---------- timeline state ---------- */
     const inA = t < PH.B;
@@ -671,6 +814,14 @@
     const pairGlow = clamp(pairForm * pairFade * (t > T_TX1 ? pairPulse : 1));
     const rot = wOut * Math.max(0, t - T_BRK0);
 
+    // Follow the midpoint of the atoms without changing their orbit geometry.
+    if (focused()) {
+      const bond = inB ? approachU : inC ? 1 - brkU : 0;
+      const scale = canvas.width / lerp(898, 510, bond);
+      const cx = (hx + clx) / 2 + 25;
+      ctx.setTransform(scale,0,0,scale,canvas.width/2 - cx*scale,canvas.height*.45 - ATOM_Y*scale);
+    }
+
     /* ---------- water: tint + molecules + legend ---------- */
     if (waterA > 0.001) {
       const wg = ctx.createLinearGradient(0, 0, 0, H);
@@ -678,11 +829,12 @@
       wg.addColorStop(0.5, `rgba(36, 100, 180, ${0.10 * waterA})`);
       wg.addColorStop(1, `rgba(30, 110, 200, ${0.22 * waterA})`);
       ctx.fillStyle = wg;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, W, focused() ? 800 : H);
 
       drawWaterLayer(t, waterA, hx, clx, chargeH, chargeCl);
 
       // legend
+      if (!focused()) {
       ctx.save();
       drawWaterShape(56, 562, -0.5, waterA * 0.9, 0.85);
       ctx.globalAlpha = waterA * 0.85;
@@ -692,6 +844,7 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('水分子 H₂O', 82, 563);
       ctx.restore();
+      }
     }
 
     /* ---------- Cl- atmosphere ---------- */
@@ -831,6 +984,36 @@
     drawBadge(hx + NUC_H + 16, ATOM_Y - NUC_H - 14, '+', C.red, chargeH);
     drawBadge(clx + NUC_CL + 18, ATOM_Y - NUC_CL - 16, '−', C.blue, chargeCl);
 
+    if (focused()) {
+      const k = canvas.width / 360;
+      ctx.setTransform(k,0,0,k,0,0);
+      ctx.save();
+      const label = (msg,x,y,color,size=15) => {
+        ctx.fillStyle = color;ctx.font=font(650,size);ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(msg,x,y);
+      };
+      if (inA) {
+        label('氢原子 H',62,182,'#d8edff');
+        label('氯原子 Cl',281,182,'#d8edff');
+        label('1 个电子',62,207,'#98cfff',14);
+        label('2、8、7',281,207,'#98cfff',14);
+      } else if (inB) {
+        label(t<T_TX0?'两个原子靠近':t<T_TX1?'共用电子对形成中':'共用电子对',85,33,'#ffdc80',14);
+        if(t>T_TX1) {
+          ctx.strokeStyle='#ffdc80';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);
+          ctx.beginPath();ctx.moveTo(86,47);ctx.lineTo(121,85);ctx.stroke();
+        }
+        label(t<T_TX1?'H  +  Cl':'H–Cl  ·  极性共价键',180,217,'#ffe9ac');
+      } else if (brkU < .85) {
+        label('水分子靠近，H–Cl 键逐渐断裂',180,216,'#c7e6ff');
+      } else {
+        label('氢离子 H⁺',58,202,'#ffacac');
+        label('氯离子 Cl⁻',282,202,'#9bceff');
+      }
+      ctx.restore();
+      return;
+    }
+
     /* ---------- canvas labels ---------- */
     const neutralA = 1 - seg(t, PH.B, PH.B + 0.9);
     const ionA = seg(t, PH.C + 2.3, PH.C + 3.5);
@@ -909,7 +1092,7 @@
     const fade = Math.max(fadeOut, fadeIn);
     if (fade > 0.002) {
       ctx.fillStyle = rgba('#070d1a', fade);
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, W, focused() ? 800 : H);
     }
   }
 
@@ -952,10 +1135,120 @@
     },
   };
 
+  const stage = document.querySelector('.stage');
+  const compact = matchMedia('(max-width:700px), (orientation:landscape) and (max-width:1080px) and (max-height:560px)');
+  const byId = id => document.getElementById(id);
+  const focusMode = byId('focusMode'), expand = byId('expand');
+  const clock = byId('clock'), stageName = byId('stageName');
+  const focused = () => compact.matches && !stage.classList.contains('overview');
+  let loopPhase = false;
+  const loopButton = byId('loop');
+  loopButton.addEventListener('click', () => {
+    loopPhase = !loopPhase;
+    loopButton.setAttribute('aria-pressed',String(loopPhase));
+    loopButton.textContent = loopPhase ? '取消循环' : '循环本段';
+  });
+  const stamp = seconds => String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
+  const phaseNames = {
+      "a": "电子排布",
+      "b": "成键过程",
+      "c": "电离过程"
+    };
+  const overviewName = '模型全景';
+
+  function syncView() {
+    stageName.textContent = focused() ? phaseNames[phaseOf(t)] : overviewName;
+    focusMode.textContent = focused() ? '完整视图' : '阶段聚焦';
+    focusMode.setAttribute('aria-pressed',String(!focused()));
+    resize();
+  }
+  focusMode.addEventListener('click', () => {
+    stage.classList.toggle('overview');
+    syncView();
+  });
+  compact.addEventListener('change', syncView);
+  for (const id of ['fold','more']) {
+    const button = byId(id);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = (open ? '收起' : '展开') + button.dataset.label;
+    });
+  }
+  byId('again').addEventListener('click', () => {
+    t = PH[phaseOf(t).toUpperCase()];
+    playing = true;
+    syncPlayBtn();
+  });
+  const surroundings = document.querySelectorAll('.course-nav, .top, .panel, #fold, .principles, .lesson-end');
+  function setExpanded(on) {
+    document.body.classList.toggle('expanded',on);
+    stage.classList.toggle('expanded',on);
+    for (const el of surroundings) el.inert = on;
+    expand.setAttribute('aria-pressed',String(on));
+    byId('expandText').textContent = on ? '退出' : '全屏';
+    expand.focus({preventScroll:true});
+    resize();
+  }
+  function leaveStage() {
+    if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => setExpanded(false));
+    else setExpanded(false);
+  }
+  expand.addEventListener('click', () => {
+    if (stage.classList.contains('expanded')) return leaveStage();
+    setExpanded(true);
+    // Keep an in-page immersive view on browsers without element fullscreen.
+    if (stage.requestFullscreen && document.fullscreenEnabled) stage.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) setExpanded(false);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && stage.classList.contains('expanded')) leaveStage();
+  });
+  timeline.setAttribute('aria-valuemax',TOTAL);
+  timeline.addEventListener('keydown', e => {
+    const keys = {ArrowLeft:t-1, ArrowRight:t+1, Home:0, End:TOTAL-0.1};
+    if (!Object.hasOwn(keys,e.key)) return;
+    e.preventDefault();
+    t = clamp(keys[e.key],0,TOTAL-0.1);
+  });
+  let shownSecond = -1;
+  function showTime(seconds) {
+    const n = Math.floor(seconds);
+    if (n === shownSecond) return;
+    shownSecond = n;
+    clock.textContent = stamp(n) + ' / ' + stamp(TOTAL);
+    timeline.setAttribute('aria-valuenow', n);
+    timeline.setAttribute('aria-valuetext', n + ' 秒，共 ' + TOTAL + ' 秒');
+  }
+  function updatePhase(p) {
+    const copy = {
+      "a": [
+        "为什么原子不带电？",
+        "氢原子有 1 个电子，氯原子有 17 个电子。各自的电子数和质子数相等，正负电荷恰好抵消。"
+      ],
+      "b": [
+        "两个原子如何结合？",
+        "氢和氯各提供 1 个电子。观察核之间的<b style=\"color:#ffda82\">金色电子对</b>，它受到两个原子核吸引，形成共价键。"
+      ],
+      "c": [
+        "共用电子对留在了哪一侧？",
+        "H–Cl 键断裂，共用电子对留给氯，形成 <b style=\"color:#9dc8ff\">Cl⁻</b>。质子转移给水分子形成 H₃O⁺，图中简写为 <b style=\"color:#ffabab\">H⁺</b>。"
+      ]
+    };
+    byId('part').textContent = '第 ' + ('abc'.indexOf(p)+1) + ' / 3 阶段';
+    byId('brief').innerHTML = copy[p][1];
+    byId('shortTitle').textContent = copy[p][0];
+    stageName.textContent = focused() ? phaseNames[p] : overviewName;
+    for (const b of stepBtns) b.setAttribute('aria-pressed',String(b.dataset.phase === p));
+  }
+
   let curPhase = null;
   function setPhaseUI(p) {
     if (p === curPhase) return;
     curPhase = p;
+    updatePhase(p);
     const d = PHASES[p];
     narKicker.textContent = d.kicker;
     narTitle.textContent = d.title;
@@ -975,6 +1268,7 @@
 
   function updateUI(t) {
     setPhaseUI(phaseOf(t));
+    showTime(t);
     tlHead.style.left = (clamp(t / TOTAL, 0, 1) * 100) + '%';
   }
 
@@ -987,9 +1281,11 @@
     if (lastTs == null) lastTs = ts;
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
-    if (playing) {
+    if (playing && !scrubbing) {
+      const phase = phaseOf(t);
       t += dt * speed;
-      if (t >= TOTAL) t -= TOTAL;
+      if (loopPhase && (t >= TOTAL || phaseOf(t) !== phase)) t = PH[phase.toUpperCase()];
+      else if (t >= TOTAL) t -= TOTAL;
     }
     render(t);
     updateUI(t);
@@ -1064,7 +1360,9 @@
     }
   }
   syncPlayBtn();
-  resize();
+  syncView();
+  render(t);
+  updateUI(t);
   requestAnimationFrame(frame);
 })();
 </script>

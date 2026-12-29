@@ -168,15 +168,133 @@
   }
   .summary b { color: #fff; white-space: nowrap; }
   .footnote { margin-top: 14px; font-size: 12.5px; color: #6f80a1; line-height: 1.8; }
+  /* Same controls and narration in both layouts. */
+  .course-nav, .stage-heading, .readout, .nar-row, .lesson-end {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .course-nav, .lesson-end { font-size:14px; color:#aabedc; }
+  .course-nav { margin-bottom:12px; }
+  .lesson-end { margin-top:20px; padding-top:12px; border-top:1px solid var(--border); }
+  .course-nav a, .lesson-end a, .action {
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0;
+    color:var(--cyan); text-decoration:none; background:none; border:none; font:inherit; cursor:pointer;
+  }
+  .course-nav a:hover,.lesson-end a:hover,.action:hover {color:#fff}
+  .action {font-size:13px;font-weight:600}
+  .action svg {width:16px;height:16px}
+  :focus-visible {outline:2px solid var(--cyan);outline-offset:3px}
+  .stage {min-width:0}
+  .stage-heading {font-size:14px;color:#c9dcf5;margin:-9px 2px 3px}
+  .stage-actions {display:flex;gap:14px}
+  .readout {font-size:13px;color:#b5c8e3;margin:10px 6px 0}
+  #clock {font-variant-numeric:tabular-nums;color:#a6e2fc}
+  .timeline {padding:12px 0 6px;margin:0 8px;touch-action:none}
+  .tl-head {top:8px}
+  .tl-track {gap:0}
+  .tl-part {border-radius:0}
+  .tl-part:first-child {border-radius:10px 0 0 10px}
+  .tl-part:last-child {border-radius:0 10px 10px 0}
+  .hint {color:#a7bad9}
+  .narration {padding-top:10px}
+  .narration h2 {margin-top:5px}
+  .step-short,.brief,#focusMode,.fold,.more-btn,.mobile-name,.course-nav .figure-id {display:none}
+  .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .card .eq {overflow-wrap:anywhere;max-width:100%}
+  @media(max-width:1080px) {
+    .wrap {max-width:820px;padding:8px 16px 36px}
+    .layout {grid-template-columns:minmax(0,1fr);gap:12px}
+    .panel {display:contents}
+    .steps {grid-row:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#111e34;border-radius:14px}
+    .step {text-align:center;justify-content:center;min-height:44px;padding:6px 0;border-radius:10px;border-color:transparent;background:none}
+    .step.active {background:#253e60;color:#a6e6ff;border-color:#375575;box-shadow:none}
+    .step .letter,.step .step-text,.hint,.spacer,.tl-labels,.top .sub,.top .eyebrow,.legend-top,.desktop-name {display:none}
+    .step-short {display:block;font-weight:600;font-size:14px}
+    .course-nav {margin:0 0 4px;font-size:13px}
+    .course-nav .figure-id {display:inline;color:#96aecf}
+    .top {display:block;margin-bottom:12px}
+    h1 {margin:0;line-height:1.35;letter-spacing:-.03em;font-size:clamp(19px,5.7vw,26px);text-wrap:balance}
+    .mobile-name {display:inline}
+    .stage {padding:10px 12px 12px;border-radius:18px}
+    .stage-heading {margin:-6px 2px 1px;font-size:13px}
+    .stage-actions {gap:12px}
+    .controls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+    .controls .btn {padding:0 2px;min-width:0;justify-content:center;min-height:44px;border-radius:24px}
+    .btn.primary {background:#81d9ff}
+    .timeline {padding:16px 0}
+    .tl-head {top:12px}
+    .readout {margin-top:8px}
+    .narration {padding:9px 15px 13px}
+    .narration .brief {display:block;margin-bottom:3px;font-size:15px;line-height:1.75}
+    .narration h2 {font-size:18px}
+    .more-btn,.fold {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:14px;min-height:44px}
+    .more-btn {min-height:36px;margin-top:5px}
+    .fold {margin:6px 0 0;padding:0 4px}
+    .more-btn:after,.fold:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:5px}
+    [aria-expanded="true"]:after {transform:rotate(225deg)}
+    .more-btn[aria-expanded="false"] + .more-body,.fold[aria-expanded="false"] + .principles {display:none}
+    .principles {margin-top:6px}
+    .principles .sec-head h2 {display:none}
+    .summary {flex-wrap:wrap;gap:6px}
+    .lesson-end {margin-top:8px;font-size:13px}
+  }
+  #loop {min-height:32px;font-size:13px;color:#b8d7f0;padding:0 6px}
+  #loop[aria-pressed="true"] {color:#ffdc80}
+  .readout {margin-top:5px}
+  @media(max-width:700px), (orientation:landscape) and (max-width:1080px) and (max-height:560px) {
+    #focusMode {display:inline-flex}
+    .stage:not(.overview) canvas {aspect-ratio:360/236}
+    .stage.overview canvas {aspect-ratio:1200/640}
+    .stage.overview .canvas-wrap {display:flex;align-items:center;aspect-ratio:360/236}
+  }
+  @media(max-width:359px) {
+    .wrap {padding-inline:10px}
+    .step-short,.controls .btn,.lesson-end {font-size:13px}
+    .stage-actions {gap:9px}
+    .stage-heading,.action {font-size:12px}
+  }
+  body.expanded {overflow:hidden}
+  .stage.expanded {
+    position:fixed;inset:0;z-index:10;overflow:auto;background:#080f1f;border:none;border-radius:0;
+    display:flex;flex-direction:column;justify-content:safe center;
+    padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  }
+  .stage.expanded > * {width:100%;max-width:1400px;align-self:center;flex:none}
+  .stage.expanded .canvas-wrap {display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
+  .stage.expanded canvas {width:min(100%,calc((100dvh - 200px) * 1.875))}
+  @media(max-width:700px) {
+    .stage.expanded:not(.overview) canvas {width:min(100%,calc((100dvh - 200px) * 1.525))}
+  }
+  @media(orientation:landscape) and (max-height:560px) {
+    .stage.expanded {padding-block:3px;display:grid;grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:auto 1fr auto auto;gap:2px 12px}
+    .stage.expanded .canvas-wrap {grid-column:1;grid-row:1/5}
+    .stage.expanded .stage-heading {margin:0;flex-direction:column;gap:0}
+    .stage.expanded .stage-actions {gap:8px}
+    .stage.expanded .controls {display:grid;grid-template-columns:1fr;gap:6px}
+    .stage.expanded .controls .btn {min-height:38px;justify-content:center}
+    .stage.expanded .spacer,.stage.expanded .hint,.stage.expanded .tl-labels {display:none}
+    .stage.expanded .readout {font-size:12px;flex-direction:column;gap:1px;margin:0}
+    .stage.expanded .timeline {width:90%}
+    .stage.expanded canvas {width:min(100%,calc((100dvh - 16px) * 1.875))}
+    .stage.expanded:not(.overview) canvas {width:min(100%,calc((100dvh - 16px) * 1.525))}
+    @media (max-height:350px) {
+      .stage.expanded .stage-heading strong,.stage.expanded #part {display:none}
+      .stage.expanded .controls {gap:3px}
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .narration.swap > * {animation:none}
+    .step,.btn,.tl-part {transition:none}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <nav class="course-nav" aria-label="课程导航"><a href="index.html">‹ 动画目录</a><span class="figure-id">图 2-10</span><a rel="prev" href="hcl-ion-formation.html">‹ 上一课 · 离子形成</a></nav>
   <header class="top">
     <div>
       <div class="eyebrow">图 2-10 · 铜锌电池的工作原理</div>
-      <h1>铜锌电池是怎样把化学能变成电能的？</h1>
+      <h1><span class="desktop-name">铜锌电池是怎样把化学能变成电能的？</span><span class="mobile-name">铜锌电池怎样把化学能变成电能？</span></h1>
       <p class="sub">锌电极失电子被氧化，电子经外电路流向铜电极，Cu²⁺ 得电子被还原；盐桥中的离子迁移维持两杯溶液的电中性。</p>
     </div>
     <div class="legend-top" aria-hidden="true">
@@ -191,20 +309,31 @@
 
   <main class="layout">
     <section class="stage" aria-label="动画舞台">
+      <div class="stage-heading">
+        <strong id="stageName"></strong>
+        <div class="stage-actions">
+          <button type="button" class="action" id="focusMode" aria-pressed="false">完整视图</button>
+          <button type="button" class="action" id="expand" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            <span id="expandText">全屏</span>
+          </button>
+        </div>
+      </div>
       <div class="canvas-wrap">
         <canvas id="scene" role="img" aria-label="铜锌电池动画：锌电极失电子被氧化，电子经外电路流向铜电极，Cu²⁺ 得电子沉积为铜，盐桥中 K⁺ 与 Cl⁻ 定向迁移"></canvas>
       </div>
 
-      <div class="timeline" id="timeline" title="点击或拖动可跳到任意时刻">
+      <div class="readout"><span id="part"></span><button type="button" class="action" id="loop" aria-pressed="false">循环本段</button><span id="clock"></span></div>
+      <div class="timeline" id="timeline" role="slider" aria-label="播放进度" aria-valuemin="0" tabindex="0" title="点击或拖动可跳到任意时刻">
         <div class="tl-track">
           <div class="tl-part a" data-phase="a" style="width:21.21%"></div>
           <div class="tl-part b" data-phase="b" style="width:36.36%"></div>
-          <div class="tl-part c" data-phase="c" style="width:42.42%"></div>
+          <div class="tl-part c" data-phase="c" style="width:42.43%"></div>
         </div>
         <div class="tl-labels">
           <span data-phase="a" style="width:21.21%">a 断路 · 认识装置</span>
           <span data-phase="b" style="width:36.36%">b 接通 · 电子流动</span>
-          <span data-phase="c" style="width:42.42%">c 盐桥 · 离子迁移</span>
+          <span data-phase="c" style="width:42.43%">c 盐桥 · 离子迁移</span>
         </div>
         <div class="tl-head" id="tlHead"></div>
       </div>
@@ -221,30 +350,41 @@
     <aside class="panel">
       <div class="steps" aria-label="三个阶段">
         <button class="step" data-phase="a" type="button">
+          <span class="step-short">认识装置</span>
           <span class="letter">a</span>
           <span class="step-text"><b>断路：认识装置</b><small>Zn 阳极 · Cu 阴极 · 盐桥 · 电流表</small></span>
         </button>
         <button class="step" data-phase="b" type="button">
+          <span class="step-short">电子流动</span>
           <span class="letter">b</span>
           <span class="step-text"><b>接通外电路：电子流动</b><small>Zn 被氧化，Cu²⁺ 被还原</small></span>
         </button>
         <button class="step" data-phase="c" type="button">
+          <span class="step-short">离子迁移</span>
           <span class="letter">c</span>
           <span class="step-text"><b>盐桥与内电路</b><small>离子迁移，维持两杯电中性</small></span>
         </button>
       </div>
 
       <div class="narration" id="narration" data-phase="a">
-        <div class="kicker" id="narKicker">阶段 a</div>
-        <h2 id="narTitle"></h2>
-        <p id="narDesc"></p>
-        <ul id="narList"></ul>
-        <div class="formula" id="narFormula"></div>
+        <div class="nar-row">
+          <div class="kicker" id="narKicker"></div>
+          <button type="button" class="action" id="again">↻ 重看本段</button>
+        </div>
+        <h2><span class="desktop-name" id="narTitle"></span><span class="mobile-name" id="shortTitle"></span></h2>
+        <p class="brief" id="brief"></p>
+        <button type="button" id="more" class="action more-btn" aria-controls="details" aria-expanded="false" data-label="要点与公式">展开要点与公式</button>
+        <div class="more-body" id="details">
+          <p id="narDesc"></p>
+          <ul id="narList"></ul>
+          <div class="formula" id="narFormula"></div>
+        </div>
       </div>
     </aside>
   </main>
 
-  <section class="principles">
+  <button type="button" class="action fold" id="fold" aria-expanded="false" aria-controls="principles" data-label="原理讲解 · 7 个要点">展开原理讲解 · 7 个要点</button>
+  <section class="principles" id="principles">
     <div class="sec-head">
       <h2>原理讲解</h2>
       <span>为什么电子一定要走外电路？盐桥又为什么必不可少？</span>
@@ -310,6 +450,7 @@
       注：图中离子、电子按示意绘制，未按真实数量与比例；盐桥以 KCl 溶液为例（也可用 KNO₃ 等，实际常用琼脂-饱和 KCl 盐桥）。真实溶液中离子同时在做无规则热运动，动画只画出定向迁移的趋势。
     </p>
   </section>
+  <nav class="lesson-end" aria-label="课后导航"><a href="index.html">‹ 动画目录</a><a rel="prev" href="hcl-ion-formation.html">‹ 上一课 · 离子形成</a></nav>
 </div>
 
 <script>
@@ -716,18 +857,11 @@
   /* ============================================================
    *  Solution ions
    * ============================================================ */
-  const CU_L = 4.6, CU_N = 7;
+  const CU_L = 4.6, CU_N = 3;
   function cuSlot(j, ft) {
-    const ph = ft / CU_L + j / CU_N;
-    const cyc = Math.floor(ph);
-    const u = ph - cyc;
-    const b = j * 13.7;
-    return {
-      cyc, u,
-      x0: 856 + rnd(b + 1) * 40,
-      y0: 444 + rnd(b + 2) * 56,
-      ye: 402 + rnd(b + 3) * 100,
-    };
+    const ph = ft / CU_L + (j + 0.3) / CU_N;
+    const row = 423 + 38 * j;
+    return { cyc: Math.floor(ph), u: frac(ph), x0: 860 + 3*j, y0: row, ye: row };
   }
 
   function drawSolutionIons(S) {
@@ -738,26 +872,18 @@
     liquidPath(LX, B_RY + 3); ctx.clip();
 
     // ambient ions (already in the solution)
-    drawIon(216 + 3 * Math.sin(t * 0.9 + 1), 512 + 3 * Math.cos(t * 1.1), 'Zn²⁺', C.zn, 0.6, 14, 10.5);
+    drawIon(224 + 3 * Math.sin(t * 0.9 + 1), 512 + 3 * Math.cos(t * 1.1), 'Zn²⁺', C.zn, 0.6, 14, 10.5);
     drawIon(298 + 4 * Math.sin(t * 0.8 + 3), 534 + 3 * Math.cos(t * 0.95 + 2), 'SO₄²⁻', C.so4, 0.6, 15, 9.5);
 
     // Zn2+ released from the zinc electrode once current flows
     if (ft > 0) {
       // spread successive Zn2+ ions over fixed lanes so they never pile up
-      const ZN_LANES = [[300, 412], [340, 416], [300, 450], [340, 454], [300, 488], [340, 492]];
-      for (let n = 0; n < 40; n++) {
-        const tb = 0.1 + n * 1.0, life = 4.8;
-        const age = ft - tb;
+      for (let n = 0; n < 32; n++) {
+        const age = ft - 0.1 - n * 1.25, life = 3.65;
         if (age < 0 || age >= life) continue;
         const u = age / life;
-        const y0 = 408 + rnd(n * 3.1 + 1) * 92;
-        const x0 = 263;
-        const lane = ZN_LANES[n % ZN_LANES.length];
-        const x1 = lane[0] + (rnd(n * 7.3 + 2) - 0.5) * 8;
-        const y1 = lane[1] + (rnd(n * 5.7 + 3) - 0.5) * 8;
-        const e = easeOut(u);
-        const x = lerp(x0, x1, e) + 4 * Math.sin(t * 1.3 + n * 1.7);
-        const y = lerp(y0, y1, e) + 4 * Math.cos(t * 1.1 + n * 2.3);
+        const x = lerp(278, 335, easeOut(u)) + 2 * Math.sin(t * 1.3 + n);
+        const y = 422 + (n % 3) * 38 + 2 * Math.cos(t * 1.1 + n);
         const a = seg(u, 0, 0.07) * (1 - seg(u, 0.8, 1));
         drawIon(x, y, 'Zn²⁺', C.zn, a, 13.5, 10);
       }
@@ -770,9 +896,9 @@
 
     // SO4 2- near the salt bridge leg (slowly drifting toward it)
     const drift = easeOut(clamp(ft / 14)) * 6;
-    const so4s = [[874, 414, 1.2], [842, 536, 2.6], [902, 546, 4.1]];
+    const so4s = [[978, 427, 1.2], [850, 539, 2.6], [902, 541, 4.1]];
     for (const [bx, by, ph] of so4s) {
-      const x = bx - drift + 3 * Math.sin(t * 0.9 + ph);
+      const x = bx > 960 ? 980 + Math.sin(t + ph) : bx - drift + 3 * Math.sin(t * 0.9 + ph);
       const y = by + 2.5 * Math.cos(t * 1.05 + ph * 1.7);
       drawIon(x, y, 'SO₄²⁻', C.so4, 0.85, 15, 9.5);
     }
@@ -780,7 +906,7 @@
     // Cu2+ : drift, then accelerate into the copper electrode and get reduced
     for (let j = 0; j < CU_N; j++) {
       const { cyc, u, x0, y0, ye } = cuSlot(j, ft);
-      const xArr = cuSurfaceX(ye, p) - 12; // stop at the deposit surface, not behind the electrode
+      const xArr = cuSurfaceX(ye, p) - 14; // stop at the deposit surface, not behind the electrode
       const e = u < 0.5 ? 0.28 * easeInOut(u / 0.5) : 0.28 + 0.72 * easeIn((u - 0.5) / 0.5);
       const wob = 1 - e;
       const x = lerp(x0, xArr, e) + 3.5 * Math.sin(t * 1.2 + j * 2.1) * wob;
@@ -1075,7 +1201,104 @@
   /* ============================================================
    *  Render one frame
    * ============================================================ */
+  // A phone-sized diagram uses the same reaction clock as the full cell.
+  function renderCompactCell(t) {
+    const k = canvas.width / 360;
+    ctx.setTransform(k,0,0,k,0,0);
+    ctx.clearRect(0,0,360,237);
+    const mode = phaseOf(t), salt = mode === 'c', flow = mode === 'b';
+    const ft = Math.max(0,t-T_FLOW), p = clamp(ft/26), closed = t >= T_FLOW;
+    const green = '#64efbd', rose = '#ff93a9', sky = '#84dfff', gold = '#ffda82';
+    const caption = (str,x,y,color='#e0edff',size=15) => text(str,x,y,{font:font(650,size),color});
+    function line(points,color,width) {
+      ctx.beginPath();
+      for (const [i,[x,y]] of points.entries()) i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke();
+    }
+    function dot(x,y,r,color) {
+      ctx.save();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=k*5;
+      ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();
+    }
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    const rim = salt ? 88 : 109, water = rim+21, bottom=195;
+    for (const right of [false,true]) {
+      const x = right ? 276 : 84, plate=right ? 315 : 45;
+      const glass = ctx.createLinearGradient(x-68,0,x+68,0);
+      glass.addColorStop(0,'#bedcff44');glass.addColorStop(.5,'#92b9ec0a');glass.addColorStop(1,'#bedcff33');
+      const outline = () => {
+        ctx.beginPath();ctx.moveTo(x-68,rim);ctx.lineTo(x-68,bottom);
+        ctx.quadraticCurveTo(x,bottom+15,x+68,bottom);ctx.lineTo(x+68,rim);
+      };
+      outline();ctx.fillStyle=glass;ctx.fill();ctx.strokeStyle='#89a8d1';ctx.lineWidth=1.5;ctx.stroke();
+      ctx.save();outline();ctx.clip();
+      ctx.fillStyle=right ? rgba('#2d8dfe',.58-.24*p) : '#637ab44d';
+      ctx.fillRect(x-68,water,136,90);
+      ctx.fillStyle=right ? '#77c9ff77' : '#93acd956';
+      ctx.beginPath();ctx.ellipse(x,water,68,5,0,0,TAU);ctx.fill();
+      ctx.restore();
+      ctx.beginPath();ctx.ellipse(x,rim,68,6,0,0,TAU);ctx.stroke();
+      const metal = ctx.createLinearGradient(plate-8,0,plate+8,0);
+      metal.addColorStop(0,right?'#ffc999':'#ecf5ff'); metal.addColorStop(1,right?'#b95622':'#7f99bb');
+      ctx.fillStyle=metal;rr(plate-8,62,16,water-55,2);ctx.fill();
+      const hw=8+(right ? 5 : -5)*p;
+      rr(plate-hw,water,hw*2,185-water,2);ctx.fill();
+      caption(right?'铜极 · 正极':'锌极 · 负极',x,221,right?'#ffc197':'#dceaff');
+      const species = right ? 'Cu²⁺' : 'Zn²⁺', color= right ? '#96e9ff' : '#dfb9ff';
+      if (salt) caption(species,x+(right?4:-4),156,color,15);
+      else {
+        for(let i=0;i<2;i++) {
+          const u = frac(ft/3.6 + i*.5 + .18);
+          const cx = right ? lerp(262,plate-hw-16,u) : lerp(plate+hw+16,98,u);
+          const y = 148+32*i, alpha=closed ? Math.min(seg(u,0,.12),1-seg(u,.88,1)) : 1;
+          text(species,cx,y,{color,font:font(700,14),alpha});
+        }
+      }
+    }
+    const yTop = salt ? 54 : 86, depth=163-yTop, half=55;
+    const bridge=[[125,163],[125,yTop],[235,yTop],[235,163]];
+    line(bridge,'#7a98c5',salt?29:19);line(bridge,'#13223c',salt?26:16);
+    for(const dir of [-1,1]) {
+      const count=salt?3:2;
+      for(let j=0;j<count;j++) {
+        const u=frac(flowAdv(ft,.115)+(.5+j)/count);
+        const [x,y]=pointOn([[180,yTop],[180+dir*half,yTop],[180+dir*half,163]],[half,depth],half+depth,u);
+        dot(x,y,salt?5.5:3.6,dir<0?green:rose);
+      }
+    }
+    if (salt) {
+      caption('Cl⁻',64,24,green,17);arrow(152,24,94,24,green,1,2.4);
+      caption('K⁺',296,24,rose,17);arrow(208,24,266,24,rose,1,2.4);
+      caption('盐桥',180,99);caption('KCl',180,119,'#a4b9d6',13);
+    } else {
+      const wire='#97b5da';
+      line([[45,62],[45,39],[94,39]],wire,3);
+      line([[132,39],[315,39],[315,62]],wire,3);
+      const angle = -.72*(1-easeInOut(seg(t,T_CLOSE,T_FLOW)));
+      line([[94,39],[94+38*Math.cos(angle),39+38*Math.sin(angle)]],gold,3);
+      for(const x of [94,132]) dot(x,39,3,gold);
+      if (closed) {
+        for(let i=0;i<5;i++){
+          const [x,y]=pointOn([[45,62],[45,39],[315,39],[315,62]],[23,270,23],316,frac(i/5+flowAdv(ft,.135)));
+          dot(x,y,4.4,sky);
+        }
+      }
+      ctx.fillStyle='#132545';ctx.beginPath();ctx.arc(180,39,18,0,TAU);ctx.fill();
+      ctx.strokeStyle='#a5c4e3';ctx.lineWidth=1.6;ctx.stroke();
+      line([[180,41],[180+10*seg(ft,0,.6),28]],'#ff918a',2);
+      caption('A',180,48,'#ecf4ff',11);
+      if(flow) {
+        caption('电子 e⁻',237,18,sky,14);arrow(275,18,314,18,sky);
+        caption('失电子',81,68,'#dfb9ff',14);caption('得电子',279,68,'#96e9ff',14);
+      } else {
+        caption('开关断开',103,63,gold,14);caption('电流表',240,17,'#adc7e6',14);
+      }
+      caption('盐桥',180,116,'#c9ddf9',14);
+    }
+    ctx.restore();
+  }
+
   function render(t) {
+    if (focused()) return renderCompactCell(t);
     ctx.setTransform(viewScale, 0, 0, viewScale, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
@@ -1180,10 +1403,120 @@
     },
   };
 
+  const stage = document.querySelector('.stage');
+  const compact = matchMedia('(max-width:700px), (orientation:landscape) and (max-width:1080px) and (max-height:560px)');
+  const byId = id => document.getElementById(id);
+  const focusMode = byId('focusMode'), expand = byId('expand');
+  const clock = byId('clock'), stageName = byId('stageName');
+  const focused = () => compact.matches && !stage.classList.contains('overview');
+  let loopPhase = false;
+  const loopButton = byId('loop');
+  loopButton.addEventListener('click', () => {
+    loopPhase = !loopPhase;
+    loopButton.setAttribute('aria-pressed',String(loopPhase));
+    loopButton.textContent = loopPhase ? '取消循环' : '循环本段';
+  });
+  const stamp = seconds => String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
+  const phaseNames = {
+      "a": "完整装置",
+      "b": "外电路",
+      "c": "盐桥局部"
+    };
+  const overviewName = '装置全景';
+
+  function syncView() {
+    stageName.textContent = focused() ? phaseNames[phaseOf(t)] : overviewName;
+    focusMode.textContent = focused() ? '完整视图' : '阶段聚焦';
+    focusMode.setAttribute('aria-pressed',String(!focused()));
+    resize();
+  }
+  focusMode.addEventListener('click', () => {
+    stage.classList.toggle('overview');
+    syncView();
+  });
+  compact.addEventListener('change', syncView);
+  for (const id of ['fold','more']) {
+    const button = byId(id);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = (open ? '收起' : '展开') + button.dataset.label;
+    });
+  }
+  byId('again').addEventListener('click', () => {
+    t = PH[phaseOf(t).toUpperCase()];
+    playing = true;
+    syncPlayBtn();
+  });
+  const surroundings = document.querySelectorAll('.course-nav, .top, .panel, #fold, .principles, .lesson-end');
+  function setExpanded(on) {
+    document.body.classList.toggle('expanded',on);
+    stage.classList.toggle('expanded',on);
+    for (const el of surroundings) el.inert = on;
+    expand.setAttribute('aria-pressed',String(on));
+    byId('expandText').textContent = on ? '退出' : '全屏';
+    expand.focus({preventScroll:true});
+    resize();
+  }
+  function leaveStage() {
+    if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => setExpanded(false));
+    else setExpanded(false);
+  }
+  expand.addEventListener('click', () => {
+    if (stage.classList.contains('expanded')) return leaveStage();
+    setExpanded(true);
+    // Keep an in-page immersive view on browsers without element fullscreen.
+    if (stage.requestFullscreen && document.fullscreenEnabled) stage.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) setExpanded(false);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && stage.classList.contains('expanded')) leaveStage();
+  });
+  timeline.setAttribute('aria-valuemax',TOTAL);
+  timeline.addEventListener('keydown', e => {
+    const keys = {ArrowLeft:t-1, ArrowRight:t+1, Home:0, End:TOTAL-0.1};
+    if (!Object.hasOwn(keys,e.key)) return;
+    e.preventDefault();
+    t = clamp(keys[e.key],0,TOTAL-0.1);
+  });
+  let shownSecond = -1;
+  function showTime(seconds) {
+    const n = Math.floor(seconds);
+    if (n === shownSecond) return;
+    shownSecond = n;
+    clock.textContent = stamp(n) + ' / ' + stamp(TOTAL);
+    timeline.setAttribute('aria-valuenow', n);
+    timeline.setAttribute('aria-valuetext', n + ' 秒，共 ' + TOTAL + ' 秒');
+  }
+  function updatePhase(p) {
+    const copy = {
+      "a": [
+        "开关断开时，电子能流动吗？",
+        "锌极和铜极分别浸在各自的盐溶液中。盐桥连接两杯溶液，但开关断开，电子无法沿导线持续流动。"
+      ],
+      "b": [
+        "电子沿哪条路移动？",
+        "锌原子失去电子，变成 Zn²⁺。电子沿导线从<b style=\"color:#dfb9ff\">锌极</b>流向<b style=\"color:#96e9ff\">铜极</b>，Cu²⁺ 得到电子后沉积为铜。"
+      ],
+      "c": [
+        "盐桥里的离子往哪边走？",
+        "左杯的 Zn²⁺ 增多，<b style=\"color:#64efbd\">Cl⁻ 向左移</b>。右杯的 Cu²⁺ 被消耗，<b style=\"color:#ff93a9\">K⁺ 向右移</b>。这样，两杯溶液都能保持电中性，反应得以继续。"
+      ]
+    };
+    byId('part').textContent = '第 ' + ('abc'.indexOf(p)+1) + ' / 3 阶段';
+    byId('brief').innerHTML = copy[p][1];
+    byId('shortTitle').textContent = copy[p][0];
+    stageName.textContent = focused() ? phaseNames[p] : overviewName;
+    for (const b of stepBtns) b.setAttribute('aria-pressed',String(b.dataset.phase === p));
+  }
+
   let curPhase = null;
   function setPhaseUI(p) {
     if (p === curPhase) return;
     curPhase = p;
+    updatePhase(p);
     const d = PHASES[p];
     narKicker.textContent = d.kicker;
     narTitle.textContent = d.title;
@@ -1203,6 +1536,7 @@
 
   function updateUI(t) {
     setPhaseUI(phaseOf(t));
+    showTime(t);
     tlHead.style.left = (clamp(t / TOTAL, 0, 1) * 100) + '%';
   }
 
@@ -1215,9 +1549,11 @@
     if (lastTs == null) lastTs = ts;
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
-    if (playing) {
+    if (playing && !scrubbing) {
+      const phase = phaseOf(t);
       t += dt * speed;
-      if (t >= TOTAL) t -= TOTAL;
+      if (loopPhase && (t >= TOTAL || phaseOf(t) !== phase)) t = PH[phase.toUpperCase()];
+      else if (t >= TOTAL) t -= TOTAL;
     }
     render(t);
     updateUI(t);
@@ -1292,7 +1628,9 @@
     }
   }
   syncPlayBtn();
-  resize();
+  syncView();
+  render(t);
+  updateUI(t);
   requestAnimationFrame(frame);
 })();
 </script>
