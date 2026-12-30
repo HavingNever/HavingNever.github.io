@@ -283,12 +283,16 @@
     .narration.swap > * {animation:none}
     .step,.btn,.tl-part {transition:none}
   }
+  @media(max-width:700px) {
+    .course-nav .figure-id,.long-nav {display:none}
+    .lesson-end,.course-nav {gap:4px;font-size:13px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <nav class="course-nav" aria-label="课程导航"><a href="index.html">‹ 动画目录</a><span class="figure-id">图 2-7</span><a rel="next" href="cu-zn-cell.html">下一课 · 铜锌电池 ›</a></nav>
+  <nav class="course-nav" aria-label="课程导航"><a href="index.html">‹ 动画目录</a><span class="figure-id">图 2-7</span><a rel="prev" href="atom-shells-bands.html">‹ <span class="long-nav">上一课 · </span>原子壳层</a><a rel="next" href="cu-zn-cell.html"><span class="long-nav">下一课 · </span>铜锌电池 ›</a></nav>
   <header class="top">
     <div>
       <div class="eyebrow">图 2-7 · 正、负离子的形成过程</div>
@@ -445,7 +449,7 @@
       注：图中“+1”“+17”表示原子核内的质子数；电子按壳层作示意性绘制，不表示真实的轨道形状、运动速度与大小比例。为便于理解，按教材简写为 H⁺，实际水溶液中主要为 H₃O⁺。
     </p>
   </section>
-  <nav class="lesson-end" aria-label="课后导航"><a href="index.html">‹ 动画目录</a><a rel="next" href="cu-zn-cell.html">下一课 · 铜锌电池 ›</a></nav>
+  <nav class="lesson-end" aria-label="课后导航"><a href="index.html">‹ 动画目录</a><a rel="prev" href="atom-shells-bands.html">‹ <span class="long-nav">上一课 · </span>原子壳层</a><a rel="next" href="cu-zn-cell.html"><span class="long-nav">下一课 · </span>铜锌电池 ›</a></nav>
 </div>
 
 <script>

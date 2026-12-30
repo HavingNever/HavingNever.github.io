@@ -104,6 +104,10 @@
   header h1 {margin:8px 0}
   header p {font-size:16px;color:#b1c2dd}
   .grid {margin-top:27px}
+  @media(min-width:1060px) {
+    .wrap {max-width:1260px}
+    .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   .thumb {position:relative;overflow:hidden}
   .thumb::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#62baff11,transparent 70%);opacity:0;transition:opacity .3s}
   .card:is(:hover,:focus-visible) .thumb::after {opacity:1}
@@ -129,6 +133,10 @@
   .charge {animation:charge 1.4s linear infinite}
   .drift {animation:drift 2.7s ease-in-out infinite}
   .needle {transform-origin:240px 52px;animation:needle 1.55s ease-in-out infinite alternate}
+  @keyframes escape-shell {0%,15%{transform:translate(0,0)}60%,82%{transform:translate(46px,-22px)}100%{transform:translate(0,0)}}
+  @keyframes excitation {0%,15%{transform:translateY(0)}60%,82%{transform:translateY(-98px)}100%{transform:translateY(0)}}
+  .escape-shell {animation:escape-shell 3.2s ease-in-out infinite}
+  .excitation {animation:excitation 3.2s ease-in-out infinite}
   .card .motion {animation-play-state:paused}
   .card:is(:hover,:focus-visible) .motion {animation-play-state:running}
   @media (hover:none) {
@@ -169,6 +177,45 @@
   </header>
 
   <main class="grid">
+    <a class="card" href="atom-shells-bands.html">
+      <div class="thumb">
+        <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="atomCopper" cx=".35" cy=".28" r=".75"><stop stop-color="#ffe2b7"/><stop offset="1" stop-color="#df7848"/></radialGradient>
+            <radialGradient id="atomHalo"><stop stop-color="#3b8aff" stop-opacity=".25"/><stop offset="1" stop-color="#368fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="130" cy="135" r="127" fill="url(#atomHalo)"/>
+          <circle cx="130" cy="135" r="23" fill="url(#atomCopper)"/>
+          <text x="130" y="142" text-anchor="middle" fill="#502515" font-size="20" font-weight="bold">Cu</text>
+          <circle cx="130" cy="135" r="38" stroke="#81dfff" stroke-opacity=".46" stroke-width="1.5" fill="none"/>
+          <g fill="#81dfff"><circle cx="143.8" cy="99.6" r="3.7"/><circle cx="116.2" cy="170.4" r="3.7"/></g>
+          <circle cx="130" cy="135" r="57" stroke="#81dfff" stroke-opacity=".46" stroke-width="1.5" fill="none"/>
+          <g fill="#81dfff"><circle cx="184.5" cy="151.8" r="3.7"/><circle cx="156.6" cy="185.4" r="3.7"/><circle cx="113.2" cy="189.5" r="3.7"/><circle cx="79.6" cy="161.6" r="3.7"/><circle cx="75.5" cy="118.2" r="3.7"/><circle cx="103.4" cy="84.6" r="3.7"/><circle cx="146.8" cy="80.5" r="3.7"/><circle cx="180.4" cy="108.4" r="3.7"/></g>
+          <circle cx="130" cy="135" r="76" stroke="#81dfff" stroke-opacity=".46" stroke-width="1.5" fill="none"/>
+          <g fill="#81dfff"><circle cx="204.5" cy="150.1" r="3.7"/><circle cx="194.8" cy="174.7" r="3.7"/><circle cx="177.4" cy="194.4" r="3.7"/><circle cx="154.2" cy="207.1" r="3.7"/><circle cx="128.1" cy="211.0" r="3.7"/><circle cx="102.2" cy="205.7" r="3.7"/><circle cx="79.7" cy="192.0" r="3.7"/><circle cx="63.2" cy="171.3" r="3.7"/><circle cx="54.8" cy="146.3" r="3.7"/><circle cx="55.5" cy="119.9" r="3.7"/><circle cx="65.2" cy="95.3" r="3.7"/><circle cx="82.6" cy="75.6" r="3.7"/><circle cx="105.8" cy="62.9" r="3.7"/><circle cx="131.9" cy="59.0" r="3.7"/><circle cx="157.8" cy="64.3" r="3.7"/><circle cx="180.3" cy="78.0" r="3.7"/><circle cx="196.8" cy="98.7" r="3.7"/><circle cx="205.2" cy="123.7" r="3.7"/></g>
+          <circle cx="130" cy="135" r="95" stroke="#ffda74" stroke-opacity=".46" stroke-width="1.5" fill="none"/>
+          <g fill="#ffda74" class="motion escape-shell"><circle cx="211.0" cy="85.3" r="6"/></g>
+          <path d="M250 135h32m-10 -9 10 9-10 9" fill="none" stroke="#90bad8" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="304" y="57" width="144" height="58" rx="6" fill="#81dfff" fill-opacity=".12" stroke="#81dfff" stroke-opacity=".65"/>
+          <g stroke="#81dfff" opacity=".5"><path d="M309 65h134"/><path d="M309 72h134"/><path d="M309 79h134"/><path d="M309 86h134"/><path d="M309 93h134"/><path d="M309 100h134"/><path d="M309 107h134"/></g>
+          <rect x="304" y="155" width="144" height="58" rx="6" fill="#ffda74" fill-opacity=".12" stroke="#ffda74" stroke-opacity=".65"/>
+          <g stroke="#ffda74" opacity=".5"><path d="M309 163h134"/><path d="M309 170h134"/><path d="M309 177h134"/><path d="M309 184h134"/><path d="M309 191h134"/><path d="M309 198h134"/><path d="M309 205h134"/></g>
+          <circle cx="380" cy="184" r="6" fill="#122441" stroke="#ffa5cc" stroke-width="2"/>
+          <g fill="#ffda74"><circle cx="324" cy="184" r="6"/><circle cx="352" cy="184" r="6"/><circle cx="408" cy="184" r="6"/><circle cx="433" cy="184" r="6"/></g>
+          <path d="M380 172v-70l-6 7m6-7 6 7" fill="none" stroke="#c4e7ff" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle class="motion excitation" cx="380" cy="184" r="6" fill="#ffda74"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="tag">图 2-1</span><span class="duration">32 秒　·　3 个阶段</span></div>
+        <h2>从原子壳层到能带，铜为什么容易导电？</h2>
+        <p>移走铜原子最外层的电子，再看分立能级如何形成能带。调节温度和掺杂，比较三种材料的导电性。</p>
+        <div class="start"><div class="chips"><span>电离能</span><span>带隙</span><span>载流子</span></div>
+          <span class="go">播放动画 <i>→</i></span>
+        </div>
+      </div>
+    </a>
+
     <a class="card" href="hcl-ion-formation.html">
       <div class="thumb">
         <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
