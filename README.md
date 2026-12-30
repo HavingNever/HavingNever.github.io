@@ -8,7 +8,7 @@
 
 | 页面 | 内容 |
 | --- | --- |
-| [学习主页](index.html) | 按教材章节和小节浏览，默认展开第 2 章。可搜索知识点、图号或公式，也可按类型筛选 |
+| [学习主页](index.html) | 按教材章节和小节浏览，所有章节默认折叠。可搜索知识点、图号或公式，也可按类型筛选 |
 | [第 2 章综合实验](formulas/2-voltage-current-power.html) | 固定总能量 50 J，对照电压、电流和功率 |
 | [电荷量与库仑](quantities/charge.html) · [能量与焦耳](quantities/energy.html) · [电流与安培](quantities/current.html) | 量符号、数值、单位、常用词头换算 |
 | [式 2-1](formulas/2-01-charge.html) | 电荷量大小与电子数，区分大小和正负号 |
