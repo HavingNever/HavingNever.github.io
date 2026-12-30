@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>基本电路的测量 · 万用表接线与读数 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--mint:#74e3c2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a,summary,output,.kicker{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav,.row,.choices,.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:12px;margin-top:24px}
+header{margin:24px 0 20px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.8vw,36px);line-height:1.35;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:21px;line-height:1.5;margin:5px 0 10px}
+h3{font-size:17px}
+p{color:#c3d2e8}
+p+p,.panel>*+*,.stage>*+*{margin-top:12px}
+.small,.kicker{font-size:14px}
+.small{color:var(--muted)}
+.kicker{letter-spacing:.05em}
+strong{color:var(--text)}
+.links{gap:4px 20px;margin-top:12px;font-size:15px}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.45fr 1fr}
+.stage,.panel{min-width:0;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.stage{background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{border-left:1px solid var(--line)}
+button,select{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:6px 13px;border-radius:10px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:var(--cyan)}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.choices button{flex:auto;font-size:15px}
+.value{font-size:clamp(23px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650}
+.reading{border-top:1px solid var(--line);padding-top:12px}
+.group{margin:36px 0 14px;scroll-margin-top:14px}
+details{margin-top:16px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer}
+details p{margin-top:10px}
+svg{display:block;width:100%;height:auto}
+.wire,.lead{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3.5;stroke:#c8e3ff}
+.lead{stroke-width:5}
+svg text{fill:currentColor;font:600 19px "Microsoft YaHei",system-ui,sans-serif}
+.flow{stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 26;animation:travel 1.4s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-54}}
+#dial,#needle{transition:transform .32s ease-out}
+#dial{transform-origin:449px 205px}
+#needle{transform-origin:260px 333px}
+#status{color:var(--mint)}
+#feedback{color:#ffbc9b}
+#quiz label{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0}
+#quiz select{max-width:70%}
+[hidden]{display:none!important}
+.symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.symbols article{padding:14px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.symbols svg{width:128px;max-width:100%;margin:0 auto 10px}
+.symbols p{font-size:14px;margin-top:4px}
+input[type=range]{width:100%;margin:0;height:36px;accent-color:var(--cyan);cursor:pointer}
+#digital + section svg{max-width:420px;margin:0 auto}
+#analog + section svg{max-width:550px;margin:0 auto}
+button:disabled{opacity:.5;cursor:default}
+#scale text{font:600 16px system-ui,sans-serif}
+#answer{min-height:104px}
+@media(max-width:850px){
+ .experiment{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ .stage>svg{max-width:520px;align-self:center}
+ .symbols{grid-template-columns:1fr 1fr}
+ header{margin:18px 0}
+}
+@media(max-width:480px){
+ body{font-size:15px}
+ .stage,.panel,.symbols article{padding:12px}
+ nav,.small,.kicker{font-size:13px}
+ nav,.choices{gap:5px}
+ button,select,.choices button{font-size:14px;padding:6px 8px}
+ h2{font-size:19px}
+ .group{margin:26px 0 10px}
+ .symbols{gap:8px}
+ #modes button{padding-inline:3px}
+ #scale text{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}#dial,#needle{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-27">‹ 2.7 目录</a><a href="ground.html">‹ 地与参考电位</a><a href="../formulas/2-voltage-current-power.html">综合实验 ›</a></nav>
+<header>
+ <div class="kicker">2.7　基本电路的测量 · 第 39–44 页</div>
+ <h1>同一只电阻，万用表怎么接？</h1>
+ <p>用一节 9 V 电池和一只 2.2 kΩ 电阻，依次测电流、电压和电阻。留意红表笔插在哪个孔，电流又从哪里经过。</p>
+ <div class="links"><a href="#symbols">电表符号</a><a href="#wiring">接线练习</a><a href="#digital">数字表分辨率</a><a href="#analog">模拟表读数</a></div>
+</header>
+<section class="experiment" id="wiring" aria-label="万用表接线练习">
+ <div class="stage">
+  <div class="choices" id="modes" role="group" aria-label="选择测量任务">
+   <button data-mode="i">测电流</button><button data-mode="v">测电压</button><button data-mode="r">测电阻</button>
+  </div>
+  <svg id="circuit" viewBox="0 0 540 310" role="img" text-anchor="middle">
+   <defs>
+    <linearGradient id="rubber" x2="0" y2="1"><stop stop-color="#ffe294"/><stop offset="1" stop-color="#eea82e"/></linearGradient>
+    <linearGradient id="shell" x2=".8" y2="1"><stop stop-color="#374a63"/><stop offset="1" stop-color="#142139"/></linearGradient>
+    <linearGradient id="lcd" x2=".2" y2="1"><stop stop-color="#a1b99d"/><stop offset="1" stop-color="#d5e5bb"/></linearGradient>
+    <path id="dot" d="M0 -6A6 6 0 1 0 .01 -6" fill="#74e3c2"/>
+   </defs>
+   <g class="wire">
+    <path d="M42 150V76H132M42 174V248H132M18 150H66M29 174H55"/>
+    <path id="top" d="M132 76H214"/>
+    <path id="bottom" d="M132 248H214"/>
+    <path d="M214 76V119l-12 6 24 12 -24 12 24 12 -24 12 24 12 -24 12 12 6V248"/>
+    <path id="flow" class="flow" d="M214 222V248H42V185"/>
+   </g>
+   <text x="21" y="136">+</text><text x="21" y="199">−</text><text x="84" y="169">9 V</text>
+   <text x="153" y="169">2.2 kΩ</text>
+   <g id="direction" fill="#fcd34d"><path d="M110 248l16 -9v18z"/><text x="120" y="282" style="fill:#fcd34d">I</text></g>
+   <use href="#dot" x="132" y="76"/><use href="#dot" x="214" y="76"/><use href="#dot" x="214" y="248"/>
+   <g id="gap"><text x="91" y="55">A</text><text x="214" y="55">B</text></g>
+   <g id="isolate" style="color:#7dd3fc"><text x="133" y="55">断开</text><text x="133" y="282">断开</text></g>
+   <rect x="310" y="15" width="222" height="280" rx="24" fill="url(#rubber)"/>
+   <rect x="318" y="23" width="206" height="264" rx="18" fill="url(#shell)" stroke="#192637" stroke-width="2"/>
+   <rect x="329" y="37" width="184" height="74" rx="7" stroke="#101c29" stroke-width="6" fill="url(#lcd)"/>
+   <g id="meterDigits" transform="translate(345 52) scale(1.05)"></g>
+   <text x="489" y="91" id="unit" style="fill:#182d25"></text>
+   <g stroke-width="4" fill="#08101d">
+    <circle cx="343" cy="146" r="10" stroke="#ff7777"/><circle cx="343" cy="198" r="10" stroke="#ff7777"/><circle cx="343" cy="250" r="10" stroke="#afc7df"/>
+   </g>
+   <g text-anchor="start"><text x="360" y="152">mA</text><text x="360" y="204">VΩ</text><text x="360" y="256">COM</text></g>
+   <text x="428" y="137">V</text><text x="487" y="158">Ω</text><text x="482" y="270">mA</text>
+   <circle cx="449" cy="205" r="45" fill="#111e30" stroke="#8293a5" stroke-dasharray="2 6" stroke-width="5"/>
+   <circle cx="449" cy="205" r="36" fill="url(#shell)" stroke="#506379" stroke-width="2"/>
+   <g id="dial"><rect x="438" y="167" width="22" height="76" rx="8" fill="#0b1626" stroke="#516277" stroke-width="2"/><path d="M449 168l-6 17h12z" fill="#ffda74"/></g>
+   <g id="leads">
+    <g class="lead">
+     <path id="blackRim" style="stroke:#95a9c5;stroke-width:8"/><path id="black" style="stroke:#101622"/>
+     <path id="redRim" style="stroke:#351c2d;stroke-width:9"/><path id="red" style="stroke:#ff6b70"/>
+    </g>
+    <circle cx="343" cy="250" r="7" fill="#0c101a" stroke="#c6d9eb" stroke-width="2"/>
+    <circle id="plug" cx="343" r="7" fill="#ff626c" stroke="#ffd0c9" stroke-width="2"/>
+    <circle id="blackTip" r="6" fill="#111624" stroke="#d0dfef" stroke-width="2"/>
+    <circle id="redTip" r="6" fill="#ff6b70" stroke="#ffcdc6" stroke-width="2"/>
+   </g>
+  </svg>
+  <div class="row"><span id="status"></span><button id="swap">交换表笔</button></div>
+ </div>
+ <div class="panel">
+  <div id="figure" class="kicker"></div>
+  <div id="demo" aria-live="polite">
+   <h2 id="method"></h2>
+   <div class="value" id="result"></div>
+   <p id="reason"></p>
+   <p class="reading" id="ports"></p>
+  </div>
+  <div id="quiz" hidden>
+   <h2 id="task"></h2>
+   <p>电源已断开。黑表笔应插 COM，红表笔插哪里？选好插孔和接法，再检查。</p>
+   <label>红表笔<select id="jack"><option value="">选插孔</option><option>mA</option><option>VΩ</option></select></label>
+   <label>接法<select id="connection"><option value="">选接法</option><option value="v">跨接电阻两端</option><option value="i">串入支路断口</option><option value="r">隔离电阻后跨接</option></select></label>
+   <p id="feedback" role="status"></p>
+  </div>
+  <div class="choices"><button class="primary" id="try">自己接表</button><button id="reset">恢复示范</button></div>
+ </div>
+</section>
+<p class="small" style="margin-top:12px">按图 2-50 至 2-52 的读数合成一个理想直流电路。金点表示约定电流方向，速度仅作示意。换挡、换插孔、交换表笔前，模拟器会先断电，接好后仅在测电流或电压时恢复供电。</p>
+<details><summary>为什么三种接法不能互换？</summary>
+ <p>理想电流表内阻为零，串入支路时几乎不改变电流。把电流挡直接跨在电源两端会造成短路。理想电压表内阻无限大，并联时不分走电流。若把它串进支路，回路就相当于开路。</p>
+ <p>欧姆表靠内部电源施加测试信号。测量前切断外部电源，确认无电压并按要求释放储能，至少断开电阻的一端，避免其他并联通路影响读数。</p>
+ <p>这里只模拟低压直流。实际使用须按说明书核对仪表、表笔的测量类别和额定值，预估量程并留出余量。测完电流后断电拆表，把红表笔移回 VΩ 孔。不要用本图指导市电操作。</p>
+</details>
+<h2 class="group" id="symbols">图 2-49　同一台表，四种画法</h2>
+<div class="symbols">
+ <article><svg viewBox="0 0 128 80" aria-hidden="true"><rect x="14" y="8" width="100" height="64" rx="8" fill="#243d55" stroke="#9bc5e4" stroke-width="2"/><rect x="21" y="15" width="86" height="31" rx="3" fill="#bcd4ad"/><text x="64" y="38" text-anchor="middle" style="fill:#1b3529">9.00 V</text><circle cx="33" cy="59" r="6" fill="#ff7379"/><circle cx="95" cy="59" r="6" stroke="#bfd3eb" fill="#111624"/></svg>
+ <h3>数字式</h3><p>直接读出数值和单位。</p></article>
+ <article><svg viewBox="0 0 128 80" aria-hidden="true"><path d="M17 51Q64 -13 111 51" fill="none" stroke="#445a78" stroke-width="16" stroke-dasharray="4 3"/><path d="M17 51Q64 -13 111 51" fill="none" stroke="#74e3c2" stroke-width="16" stroke-dasharray="4 3" pathLength="112" style="clip-path:inset(0 32% 0 0)"/><text x="64" y="67" text-anchor="middle">V</text></svg>
+ <h3>柱状图式</h3><p>比较亮起的格数，看大小和趋势。</p></article>
+ <article><svg viewBox="0 0 128 80" aria-hidden="true"><path class="wire" d="M18 40Q64 -5 110 40"/><path d="M18 40Q64 -5 110 40" fill="none" stroke="#c8e3ff" stroke-width="12" stroke-dasharray="2 8"/><path d="M64 70L82 21" stroke="#ffda74" stroke-width="3"/><circle cx="64" cy="70" r="5" fill="#ffda74"/></svg>
+ <h3>模拟式</h3><p>看指针偏转，跟踪变化方向。</p></article>
+ <article><svg viewBox="0 0 128 80" aria-hidden="true"><g class="wire"><circle cx="64" cy="40" r="28"/><path d="M8 40H36M92 40H120"/></g><text x="64" y="48" text-anchor="middle" style="font-size:24px">V</text></svg>
+ <h3>通用符号</h3><p>圆内的 V、A、Ω 指明测量功能。</p></article>
+</div>
+<h2 class="group" id="digital">2.7.5　为什么 1.999 V 再加 1&nbsp;mV，显示成了 2.00&nbsp;V？</h2>
+<section class="experiment">
+ <div class="stage">
+  <svg viewBox="0 0 330 126" role="img" aria-label="三位半七段数字显示屏">
+   <rect x="4" y="5" width="322" height="116" rx="12" fill="url(#lcd)" stroke="#526982" stroke-width="6"/>
+   <g id="digits" transform="translate(24 22) scale(2)"></g>
+   <g style="color:#203525"><text x="270" y="51">DC</text><text x="268" y="94" style="font-size:32px">V</text></g>
+  </svg>
+  <label for="mv" class="row">输入电压 <output id="inputV" for="mv"></output></label>
+  <input id="mv" type="range" min="990" max="2020" step="1" value="1999">
+  <div class="choices"><button id="minus">−1 mV</button><button id="plus">+1 mV</button><button id="restore">回到 1.999 V</button></div>
+ </div>
+ <div class="panel">
+  <div class="kicker">图 2-54、2-55 · 3½ 位数字万用表</div>
+  <div aria-live="polite">
+   <h3 id="range"></h3>
+   <div class="value" id="resolution"></div>
+   <p id="digitsNote"></p>
+  </div>
+  <div class="choices" id="presets" role="group" aria-label="图 2-55 的四个输入值">
+   <button data-mv="999">0.999 V</button><button data-mv="1000">1.000 V</button><button data-mv="1999">1.999 V</button><button data-mv="2000">2.000 V</button>
+  </div>
+  <p class="small">七段组成一个数字，小数点单独点亮。最高位只能显示 1 或留空，其余三位都能显示 0–9。这里按最接近的显示值取整。</p>
+ </div>
+</section>
+<details><summary>图 2-53　便携表和台式表怎么选？分辨率高就一定准吗？</summary>
+ <p>便携式数字万用表（DMM）适合现场使用，台式表适合固定工作台上的精密测量。常见功能有直流和交流电压、电流及电阻测量。具体量程、精度与可用功能要查对应型号的规格。</p>
+ <p>LCD 液晶屏省电，弱光下常需背光，低温下响应可能变慢。LED 发光二极管和 VFD 真空荧光屏亮度高、响应快，通常更耗电。</p>
+ <p>分辨率说的是能分辨多小的变化，准确度说的是读数有多接近参考值。一块表即便能显示到 0.001 V，也可能因校准偏差把 1.000 V 显示成 1.008 V。</p>
+</details>
+<h2 class="group" id="analog">2.7.6　看指针之前，先看挡位</h2>
+<section class="experiment">
+ <div class="stage">
+  <svg viewBox="0 0 520 293" text-anchor="middle" role="img" id="face">
+   <rect x="4" y="3" width="512" height="285" rx="20" fill="#102340" stroke="#465e7d" stroke-width="3"/>
+   <g id="scale"></g>
+   <defs>
+    <clipPath id="window"><rect x="6" y="5" width="508" height="280" rx="18"/></clipPath>
+    <mask id="clearLabels" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="293">
+     <rect width="520" height="293" fill="white"/>
+     <g fill="none" stroke="black" stroke-width="18"><circle cx="260" cy="333" r="191"/><circle cx="260" cy="333" r="130"/></g>
+    </mask>
+   </defs>
+   <g clip-path="url(#window)" mask="url(#clearLabels)"><path id="needle" d="M258 333L259 36H261L262 333Z" fill="#ff8379"/></g>
+   <path d="M210 286Q260 228 310 286" fill="#405878"/>
+   <text x="65" y="265" style="fill:#acbfdb">AC / DC</text>
+   <text x="455" y="265" style="fill:#acbfdb">Ω</text>
+  </svg>
+  <p class="small" id="scaleNote"></p>
+ </div>
+ <div class="panel">
+  <div class="kicker">图 2-56、2-57 · 例 2-9</div>
+  <div class="choices" id="ranges" role="group" aria-label="选择指针表挡位">
+   <button data-scale="v">60 V</button><button data-scale="i">12 mA</button><button data-scale="k">Ω ×1k</button><button data-scale="h">Ω ×100</button>
+  </div>
+  <div id="answer" aria-live="polite"><h3 id="scaleName"></h3><div class="value" id="reading" hidden></div><p id="math"></p></div>
+  <button id="reveal">核对读数</button>
+  <p class="small">前三挡分别演示教材的三个读数，按各自的刻度重绘。最后一挡是同步练习，保持被测电阻不变。</p>
+ </div>
+</section>
+<details><summary>指针表的欧姆刻度为什么左边密、右边疏？</summary>
+ <p>串联式欧姆表靠内部电池送出电流。被测电阻越大，电流越小，指针越靠左。开路时指向左端的 ∞，调零后表笔短接时指向右端的 0 Ω。刻度间隔不均匀，不能照搬电压刻度的等分读法。</p>
+ <p>本图用中点为 5 的串联式欧姆刻度示意。每次换欧姆倍率后，都要按仪表说明重新调零。测同一只 10 kΩ 电阻，从 ×1k 换到 ×100，指针从 10 向左移到 100，阻值保持不变。</p>
+</details>
+<details><summary>学习效果检测　3 V 挡看 0–300 刻度，指在 150，是多少伏？</summary>
+ <p>满刻度 300 代表 3 V。指针停在一半，所以读数为 150 ÷ 300 × 3 V = 1.5 V。先确认量程，再找它对应的那组刻度。</p>
+</details>
+<div class="links"><a href="symbols.html#meters">电路图中的 A 和 V ›</a><a href="../formulas/3-01-ohms-law.html">用欧姆定律复核 ›</a><a href="../notes/chapter-02.html#measurement">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-27">‹ 2.7 目录</a><a href="ground.html">‹ 地与参考电位</a><a href="../formulas/2-voltage-current-power.html">综合实验 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function label(id,value){el(id).textContent=value}
+function pressed(group,buttonKey,choice){
+ for(const btn of el(group).querySelectorAll('button')){
+  btn.setAttribute('aria-pressed',String(btn.dataset[buttonKey]===String(choice)));
+ }
+}
+
+// 两块屏共用七段笔画，首位留空时小数点仍可点亮。
+const segments=['M5 2H17','M20 5V17','M20 23V35','M5 38H17','M2 23V35','M2 5V17','M5 20H17'];
+const codes=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+function display(id,value){
+ const characters=value.replace('.','').padStart(4);
+ const dot=value.includes('.')?4-value.split('.')[1].length:-1;
+ let html='';
+ for(let i=0;i<4;i++){
+  const code=characters[i]==='-'?'g':codes[characters[i]]||'';
+  html+='<g transform="translate('+i*30+' 0)">';
+  segments.forEach((d,n)=>{
+   html+='<path d="'+d+'" stroke="#172c25" stroke-width="3.6" opacity="'+(code.includes('abcdefg'[n])?1:.065)+'"/>';
+  });
+  if(dot===i+1)html+='<circle cx="26" cy="38" r="2.1" fill="#172c25"/>';
+  html+='</g>';
+ }
+ el(id).innerHTML=html;
+}
+const tasks={
+ i:{name:'电流',fig:50,title:'断开支路，把表串进去',jack:'mA',unit:'mA',angle:153,
+    value:(9/2.2).toFixed(1),range:'200 mA',desc:'接好再通电。电流从电池正极流出，经过表和电阻，回到负极。9 V ÷ 2.2 kΩ ≈ 4.1 mA。'},
+ v:{name:'电压',fig:51,title:'保持回路，把表并在两端',jack:'VΩ',unit:'V',angle:-18,
+    value:'9.00',range:'20 V',desc:'电阻两端直接连着电池两极。表笔跨接这两点，读出红表笔所在点相对黑表笔所在点的电压。'},
+ r:{name:'电阻',fig:52,title:'先断电，单独测这只电阻',jack:'VΩ',unit:'kΩ',angle:36,
+    value:'2.20',range:'20 kΩ',desc:'这里把电阻两端都断开，表内电源提供测试电流。普通固定电阻没有极性，交换表笔后阻值相同。'}
+};
+let mode='v',reverse=false,practicing=false;
+function leads(){
+ const current=mode==='i',y=current?146:198;
+ const a=current?[132,76]:[214,76],b=current?[214,76]:[214,248];
+ const red=reverse?b:a,black=reverse?a:b;
+ for(const [color,tip,start] of [['red',red,y],['black',black,250]]){
+  const [x,end]=tip;
+  const d=x===132?'M343 '+start+'H310Q285 '+start+' 285 '+(start-25)+'V47Q285 24 262 24H155Q132 24 132 47V76':
+    'M343 '+start+'C274 '+start+' 290 '+end+' 214 '+end;
+  for(const name of [color,color+'Rim'])el(name).setAttribute('d',d);
+  el(color+'Tip').setAttribute('cx',x);
+  el(color+'Tip').setAttribute('cy',end);
+ }
+ el('plug').setAttribute('cy',y);
+}
+function showTask(){
+ const t=tasks[mode],on=!practicing&&mode!=='r';
+ pressed('modes','mode',mode);
+ label('figure','2.7.'+(t.fig-48)+' · 图 2-'+t.fig+' · '+(mode==='r'?'欧姆表':'直流'+t.name+'表'));
+ label('task','测'+t.name+'，怎样接线？');
+ el('demo').hidden=practicing;
+ el('quiz').hidden=!practicing;
+ el('swap').hidden=practicing;
+ label('try',practicing?'检查接线':'自己接表');
+ label('reset',practicing?'查看示范':'恢复示范');
+ el('top').style.display=on&&mode==='v'?'':'none';
+ el('bottom').style.display=mode==='r'&&!practicing?'none':'';
+ for(const id of ['flow','direction'])el(id).style.display=on?'':'none';
+ el('gap').style.display=mode==='i'&&!practicing?'':'none';
+ el('isolate').style.display=mode==='r'&&!practicing?'':'none';
+ el('leads').style.display=practicing?'none':'';
+ el('dial').style.transform='rotate('+t.angle+'deg)';
+ const negative=reverse&&mode!=='r';
+ const value=(negative?'-':'')+t.value;
+ display('meterDigits',practicing?'':value);
+ label('unit',practicing?'':t.unit);
+ label('status',practicing?'断电 · 等待接表':(mode==='r'?'电源已隔离':(mode==='i'?'串联 · A 与 B 之间':'并联 · 电阻两端'))+(reverse?' · 已交换':''));
+ label('method',t.title);
+ label('result',value.replace('-','−')+' '+t.unit);
+ label('reason',negative?(mode==='i'?'电流从 COM 端流入，表上出现负号。电路中的电流方向没有改变。':'红表笔现在接在低电位端。读数为 0 V − 9 V = −9 V，电池极性没有改变。'):t.desc);
+ label('ports','红表笔插 '+t.jack+'，黑表笔插 COM。示例量程为 '+t.range+'。'+(mode==='i'?'电流挡内阻很小，严禁跨接电源。':''));
+ el('circuit').setAttribute('aria-label',practicing?'电源断开，表笔未连接':t.title+'，'+el('status').textContent+'，读数 '+value+' '+t.unit);
+ leads();
+}
+function restart(practice){
+ practicing=practice;
+ reverse=false;
+ el('jack').value=el('connection').value='';
+ label('feedback','');
+ showTask();
+}
+for(const btn of el('modes').querySelectorAll('button'))btn.onclick=()=>{mode=btn.dataset.mode;restart(practicing)};
+el('swap').onclick=()=>{reverse=!reverse;showTask()};
+el('reset').onclick=()=>restart(false);
+el('try').onclick=()=>{
+ if(!practicing){restart(true);return}
+ const jack=el('jack').value,choice=el('connection').value;
+ if(!jack||!choice)label('feedback','先选好插孔和接法。');
+ else if(jack!==tasks[mode].jack)label('feedback',jack==='mA'?'mA 孔只用于测小电流，不能用来测电压或电阻。':'电流要流过表内的分流器，请选择对应的电流插孔。');
+ else if(choice!==mode)label('feedback',mode==='r'?'外部电源和其他通路会干扰测量。先断电并隔离电阻。':mode==='v'?'要测电阻工作时两端的电位差，需保留原回路。':choice==='v'?'危险！电流挡这样接会短路。已阻止通电，请让支路电流流过表。':'电阻已隔离，没有原来的支路电流。请让表接入回路。');
+ else{restart(false);label('method','接对了！'+tasks[mode].title)}
+};
+showTask();
+
+// 用整数毫伏切换量程，避免在 1.999 V 的边界引入浮点误差。
+function voltage(input){
+ const mv=el('mv');
+ mv.value=input;
+ const n=Number(mv.value),low=n<2000;
+ const shown=low?(n/1000).toFixed(3):(Math.round(n/10)/100).toFixed(2);
+ display('digits',shown.replace(/^0\./,'.'));
+ label('inputV',(n/1000).toFixed(3)+' V');
+ label('range',(low?'2 V':'20 V')+' 量程 · 显示 '+shown+' V');
+ label('resolution','分辨率 '+(low?'0.001':'0.01')+' V');
+ label('digitsNote',low?(n<1000?'最高位留空。加到 1.000 V 时，最高位的 1 亮起，小数位数不变。':'最高位已经是 1。到 1.999 V 时，这个量程的数字就用完了。'):'最高位不能显示 2，表自动切到 20 V 量程。现在末位代表 10 mV，再加 1 mV，显示值未必会变。');
+ pressed('presets','mv',n);
+ el('minus').disabled=n===Number(mv.min);
+ el('plus').disabled=n===Number(mv.max);
+}
+el('mv').oninput=e=>voltage(e.target.value);
+el('plus').onclick=()=>voltage(+el('mv').value+1);
+el('minus').onclick=()=>voltage(+el('mv').value-1);
+el('restore').onclick=()=>voltage(1999);
+for(const btn of el('presets').querySelectorAll('button'))btn.onclick=()=>voltage(btn.dataset.mv);
+voltage(1999);
+
+const scales={
+ v:{name:'直流电压 · 0–60',fraction:18/60,answer:'18 V',math:'每小格 1 V，指针在 20 左边两格。'},
+ i:{name:'直流电流 · 0–12',fraction:3.8/12,answer:'3.8 mA',math:'每小格 0.2 mA，指针在 4 左边一格。'},
+ k:{name:'电阻 · ×1k',multiplier:1000,answer:'10 kΩ',math:'刻度 10 × 1000 Ω = 10 000 Ω。'},
+ h:{name:'同一电阻 · ×100',multiplier:100,answer:'10 kΩ',math:'指针向左，刻度变为 100。100 × 100 Ω 仍是 10 kΩ。'}
+};
+const ohmPosition=mark=>5/(5+mark);
+const angle=f=>98*(f-.5);
+function point(f,r){
+ const a=angle(f)*Math.PI/180;
+ return [260+r*Math.sin(a),333-r*Math.cos(a)];
+}
+function drawScale(key){
+ let svg='';
+ for(const [name,radius] of [['ohm',282],['v',216],['i',155]]){
+  const ohm=name==='ohm',active=ohm?!!scales[key].multiplier:key===name;
+  const color=active?'#ffda74':'#8298b8';
+  const ends=[point(0,radius),point(1,radius)];
+  svg+='<g style="color:'+color+'"><path stroke="currentColor" fill="none" stroke-width="2" d="M'+ends[0]+' A'+radius+' '+radius+' 0 0 1 '+ends[1]+'"/>';
+  function tick(f,text,major){
+   const [x,y]=point(f,radius+(ohm?32:-25));
+   svg+='<path stroke="currentColor" stroke-width="'+(major?2.3:1.2)+'" d="M'+point(f,radius)+'L'+point(f,radius+(ohm?1:-1)*(major?12:6))+'"/>';
+   if(text!==null)svg+='<text x="'+x+'" y="'+(y+6)+'">'+text+'</text>';
+  }
+  if(ohm){
+   for(const n of [Infinity,100,50,30,20,15,12,10,9,8,7,6,5,4,3,2,1,0]){
+    const major=[Infinity,100,20,10,5,3,2,1,0].includes(n);
+    tick(ohmPosition(n),major?(isFinite(n)?n:'∞'):null,major);
+   }
+  }else{
+   for(let i=0;i<=60;i++)tick(i/60,i%10===0?i/(name==='i'?5:1):null,i%5===0);
+  }
+  svg+='</g>';
+ }
+ el('scale').innerHTML=svg;
+}
+let scale;
+function chooseScale(key){
+ scale=key;
+ const s=scales[key],f=s.multiplier?ohmPosition(10000/s.multiplier):s.fraction;
+ pressed('ranges','scale',key);
+ drawScale(key);
+ el('needle').style.transform='rotate('+angle(f)+'deg)';
+ label('scaleNote','金色为当前刻度。'+(s.multiplier?'最外圈从右往左读，再乘倍率。':'从左向右读。'+(key==='v'?'中圈满刻度 60 V。':'内圈满刻度 12 mA。')));
+ label('scaleName',s.name);
+ el('reading').hidden=true;
+ label('reading',s.answer);
+ label('math',key==='h'?'仍测原来的 10 kΩ。倍率缩小十倍，指针会移向哪边？':'先在金色刻度上读数，再核对单位。');
+ label('reveal','核对读数');
+ el('face').setAttribute('aria-label',s.name+'，'+el('scaleNote').textContent+' 指针位于全程的 '+(f*100).toFixed(1)+'%。');
+}
+for(const btn of el('ranges').querySelectorAll('button'))btn.onclick=()=>chooseScale(btn.dataset.scale);
+el('reveal').onclick=()=>{
+ if(!el('reading').hidden){chooseScale(scale);return}
+ el('reading').hidden=false;
+ label('math',scales[scale].math);
+ label('reveal','隐藏读数');
+};
+chooseScale('v');
+</script>
+</body>
+</html>

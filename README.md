@@ -22,6 +22,7 @@
 | [基本电路](circuit-switches.html) · [机械开关](circuit-switches.html?part=b) · [晶体管开关](circuit-switches.html?part=c) | 2.6 电路的三个动画阶段。手动选择七种机械开关、NPN 或 NMOS，观察电流与灯泡 |
 | [式 2-5、2-6](formulas/2-06-wire-resistance.html) | 圆导线截面积与电阻计算器，支持 AWG、英制和公制 |
 | [地与参考电位](components/ground.html) | 图 2-47、2-48 的地符号、节点电压与回流路径 |
+| [万用表接线练习](components/multimeter.html) · [数字表](components/multimeter.html#digital) · [模拟表](components/multimeter.html#analog) | 2.7 图 2-49 至 2-57，模拟接线与表笔反接、3½ 位分辨率和例 2-9 的指针读数 |
 | [式 3-1 至 3-3](formulas/3-01-ohms-law.html) | 欧姆定律和电流随电压变化的图线 |
 | [式 4-1、4-3](formulas/4-03-power.html) | 电功率 P = W/t = VI，恒定直流下的累计能量 |
 | [第 2 章](notes/chapter-02.html) · [Markdown](notes/chapter-02.md) | 电压、电流和电阻，物理量对照表与联动实验 |
