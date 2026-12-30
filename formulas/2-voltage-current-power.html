@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d1a">
+<title>电压、电流与功率的关系 · 第 2 章综合实验</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --panel: rgba(18, 29, 52, 0.9);
+    --panel2: rgba(11, 19, 36, 0.92);
+    --text: #e8eefc;
+    --muted: #93a4c4;
+    --border: rgba(148, 180, 255, 0.14);
+    --cyan: #7dd3fc;
+    --gold: #fcd34d;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --green: #86efac;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(56, 120, 255, 0.20), transparent 60%),
+      radial-gradient(900px 480px at 95% 8%, rgba(125, 211, 252, 0.12), transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, rgba(167, 139, 250, 0.10), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+main{width:min(1120px,93%);margin:auto;padding:26px 0 42px;line-height:1.75;font-variant-numeric:tabular-nums}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav,.between,.rail,.tracks{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--border)}
+nav:last-child{border-top:1px solid var(--border);border-bottom:0;margin-top:24px;padding-top:18px}
+h1,h2,p{margin:0}
+h2{font-size:19px;margin-bottom:8px}
+p{color:#c4d6ee}
+.kicker{margin:28px 0 0;color:var(--cyan);font-size:14px}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:26px 0}
+.hero{margin-top:18px;display:grid;grid-template-columns: .9fr 1.15fr;align-items:center;gap:34px;padding:28px;border-radius:20px;border:1px solid #284361;background:linear-gradient(110deg,#122844,#0a172a 58%)}
+.hero h1{font-size:clamp(25px,3vw,34px);line-height:1.43;margin:0 0 12px;text-wrap:balance}
+.hero p{font-size:15px;line-height:1.8}
+.results{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-variant-numeric:tabular-nums}
+.results a{display:grid;gap:4px;color:#b8cce8;font-size:14px}
+.results a:hover span{text-decoration:underline}
+.results strong{font-weight:600;font-size:clamp(20px,2.1vw,28px);color:var(--gold)}
+.results a:nth-child(2) strong{color:var(--cyan)}
+.results a:nth-child(3) strong{color:var(--green)}
+.bench{background:linear-gradient(#589dfe0b 1px,transparent 1px),linear-gradient(90deg,#589dfe0b 1px,transparent 1px),#091525;background-size:22px 22px;padding:20px 24px;border:1px solid #29415e;border-radius:14px;font-size:14px;color:#c6d9f4;font-variant-numeric:tabular-nums}
+#shares{display:flex;gap:3px;margin:12px 0 18px}
+#shares span{flex:1;background:var(--gold);height:22px;border-radius:4px}
+.pipe{position:relative;background:#193451;border-radius:22px;height:40px;margin:12px 0}
+#flow{height:24px;position:absolute;top:8px;display:flex}
+#flow span{flex:1;background:var(--cyan);box-shadow:inset 1px 0 #12243e}
+.pipe::after{content:"";position:absolute;left:50%;top:-6px;background:#fff2c6;width:2px;bottom:-6px}
+.tracks{margin-top:14px;gap:20px}
+.tracks label{flex:1}
+input{width:100%;margin:0;accent-color:var(--cyan);cursor:pointer;height:36px}
+button{color:#052037;background:var(--cyan);border:none;border-radius:10px;cursor:pointer;font:inherit;font-weight:bold;padding:10px 16px;min-height:44px}
+button:hover{background:#ace7ff}
+
+.results a:nth-child(3) strong{color:var(--green)}
+.hero .equation{margin-top:18px;color:var(--green);font-size:16px}
+.controls{margin-top:10px;gap:6px}
+.controls button,select{border:1px solid #35506e;background:#182c47;color:var(--text);border-radius:9px;min-height:44px;font:inherit;cursor:pointer;padding:7px 12px}
+.controls button:hover,select:hover{border-color:var(--cyan)}
+@media(max-width:900px){
+ .hero,.context{grid-template-columns:1fr;gap:22px}
+ .hero{padding:22px}
+ .results{margin-top:15px}
+ .hero h1{font-size:26px}
+}
+@media(max-width:520px){
+ main{padding-top:12px}
+ nav,.bench,.results a{font-size:13px}
+ .hero{padding:13px;gap:12px}
+ .hero h1{font-size:22px}
+ .bench{padding:12px}
+ .tracks{gap:14px}
+ .between{gap:5px}
+ .controls button,select,button{padding:6px 9px}
+ .results strong{font-size:19px}
+ .hero .equation{font-size:14px;margin-top:10px}
+}
+@media(max-width:370px){
+ .controls button,select{padding:5px 6px}
+ .bench,.results a{font-size:12px}
+ .rail{gap:5px}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="实验导航"><a href="../index.html#chapter-2">← 第 2 章目录</a><a href="../notes/chapter-02.html">本章笔记 ›</a></nav>
+  <p class="kicker">第 2 章综合实验 · 电压、电流与功率</p>
+    <div class="hero" id="demo">
+      <div>
+        <h1>同一批电荷，怎样看出电压和电流？</h1>
+        <p>总能量固定为 50 J。先保持用时不变，把电荷量减半。每库仑转移的能量和每秒通过的电荷量分别会怎样变？</p>
+        <div class="results" aria-live="polite">
+          <a href="2-02-voltage.html"><span>V = W/Q ›</span><strong id="volt">5 V</strong></a>
+          <a href="2-03-current.html"><span>I = Q/t ›</span><strong id="amp">5 A</strong></a>
+          <a href="4-03-power.html"><span>P = VI ›</span><strong id="watt">25 W</strong></a>
+        </div>
+        <p class="equation" id="equation"></p>
+      </div>
+      <div class="bench">
+        <div class="between"><span>总能量 50 J</span><span id="per"></span></div>
+        <div id="shares" aria-hidden="true"></div>
+        <div class="between"><span>每格 1 C　→</span><span>中央为观察截面</span></div>
+        <div class="pipe" aria-hidden="true"><div id="flow"></div></div>
+        <div class="rail"><span id="passed"></span><button id="play">播放</button></div>
+        <div class="tracks">
+          <label><span class="between">电荷量 Q<output id="qOut" for="charge">10 C</output></span>
+            <input id="charge" type="range" min="1" max="10" value="10">
+          </label>
+          <label><span class="between">用时 t<output id="tOut" for="time">2 s</output></span>
+            <input id="time" type="range" min="1" max="10" value="2">
+          </label>
+        </div>
+        <label><span class="between">观察时刻<span id="clock"></span></span>
+          <input id="seek" type="range" min="0" max="1000" value="0">
+        </label>
+        <div class="rail controls">
+          <button id="restart">从头播放</button>
+          <button id="reset">恢复初值</button>
+          <select id="speed" aria-label="播放速度">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  <section class="context">
+    <article>
+      <h2>怎样读图</h2>
+      <p>金色长条代表 50 J，每一份对应 1 C。蓝色每格表示 1 C，沿约定电流方向穿过白线。拖动观察时刻，检查一半时间内通过了多少电荷。</p>
+    </article>
+    <article>
+      <h2>为什么功率保持不变？</h2>
+      <p>每次实验中电压和电流恒定。只改变电荷量时，总能量和用时都没变，功率 P = W/t 就不变。不同实验允许负载变化，再试着把用时加倍。</p>
+    </article>
+  </section>
+  <nav aria-label="相关实验"><a href="../index.html#chapter-2">← 第 2 章目录</a><a href="4-03-power.html">第 4 章 · 电功率实验 ›</a></nav>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const play=get('play'),seek=get('seek'),flow=get('flow');
+let q,t,progress=0,frame=null,start,rate=1;
+function show(x){
+  const n=Number(x.toFixed(2));
+  return (n===x?'':'≈ ')+n;
+}
+function paint(){
+  flow.style.left=(50-4.7*q*(1-progress))+'%';
+  seek.value=Math.round(progress*1000);
+  get('clock').textContent=(progress*t).toFixed(2)+' / '+t+' s';
+  seek.setAttribute('aria-valuetext',get('clock').textContent);
+  get('passed').textContent='已通过 '+(progress*q).toFixed(2)+' C';
+  play.textContent=frame!==null?'暂停':progress>=1?'重播':progress>0?'继续':'播放';
+}
+function pause(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;
+}
+function update(){
+  pause();
+  progress=0;
+  q=get('charge').valueAsNumber;
+  t=get('time').valueAsNumber;
+  get('qOut').textContent=q+' C';
+  get('tOut').textContent=t+' s';
+  get('volt').textContent=show(50/q)+' V';
+  get('amp').textContent=show(q/t)+' A';
+  get('watt').textContent=show(50/t)+' W';
+  get('per').textContent='每库仑 '+show(50/q)+' J';
+  get('equation').textContent='P = W/t = 50 J ÷ '+t+' s '+(Number.isInteger(5000/t)?'= ':'≈ ')+Number((50/t).toFixed(2))+' W';
+  flow.style.width=(q*4.7)+'%';
+  for(const node of [flow,get('shares')]){
+    node.replaceChildren();
+    for(let i=0;i<q;i++)node.append(document.createElement('span'));
+  }
+  paint();
+}
+function tick(now){
+  progress=Math.max(0,Math.min(1,(now-start)*rate/(t*1000)));
+  frame=progress===1?null:requestAnimationFrame(tick);
+  paint();
+}
+play.onclick=()=>{
+  if(frame!==null){pause();paint();return}
+  if(progress>=1)progress=0;
+  start=performance.now()-progress*t*1000/rate;
+  frame=requestAnimationFrame(tick);
+  paint();
+};
+seek.oninput=()=>{pause();progress=seek.valueAsNumber/1000;paint()};
+get('charge').oninput=get('time').oninput=update;
+get('restart').onclick=()=>{pause();progress=0;play.click()};
+get('speed').onchange=()=>{
+  rate=Number(get('speed').value);
+  if(frame!==null)start=performance.now()-progress*t*1000/rate;
+};
+get('reset').onclick=()=>{
+  get('charge').value=10;
+  get('time').value=2;
+  get('speed').value='1';
+  rate=1;
+  update();
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('button,select,input,a,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();play.click()}
+  if(e.key.toLowerCase()==='r')get('restart').click();
+});
+update();
+const params=new URLSearchParams(location.search);
+progress=Math.min(1,Math.max(0,(Number(params.get('t'))||0)/t));
+paint();
+if(params.get('play')==='1')play.click();
+</script>
+</body>
+</html>

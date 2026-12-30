@@ -64,6 +64,7 @@ N 是电子个数，e 是元电荷大小。按教材近似值 e ≈ 1.6 × 10⁻
 
 ## 动手验证
 
+- [综合实验 · 电压、电流与功率的关系](../formulas/2-voltage-current-power.html)
 - [电荷量实验](../formulas/2-01-charge.html)
 - [电压实验](../formulas/2-02-voltage.html)
 - [电流实验](../formulas/2-03-current.html)
