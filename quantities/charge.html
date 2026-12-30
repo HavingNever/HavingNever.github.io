@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电荷量与库仑 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+.notation{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 32px;text-align:center;font:clamp(35px,6vw,78px)/1.35 Cambria,Georgia,serif}
+.notation small{display:block;font:14px/1.6 "Microsoft YaHei",sans-serif}
+.notation div:first-child{color:var(--cyan)}
+.notation div:last-child{color:var(--gold)}
+.convert{display:grid;grid-template-columns:1fr auto;gap:8px}
+#amount{min-width:0;width:100%}
+#converted{display:block;min-height:84px;overflow-wrap:anywhere;margin:14px 0;font-weight:500;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#quantities">← 物理量与单位</a><a rel="next" href="energy.html">能量 ›</a></nav>
+<header><div class="kicker">第 2 章 · 2.2.1</div><h1>电荷量与库仑</h1><p>电荷量描述物体带有多少电荷，也可以用来记录通过某个截面的净电荷。</p></header>
+<section class="experiment">
+  <div class="stage">
+    <div class="notation" aria-label="读作“电荷量等于十库仑”。Q 表示要测的物理量，C 是用来计量它的单位。">
+      <div><i>Q</i><small>量符号</small></div>
+      <div>=<small>等于</small></div>
+      <div>10<small>数值</small></div>
+      <div>C<small>单位符号</small></div>
+    </div>
+    <p>读作“电荷量等于十库仑”。Q 表示要测的物理量，C 是用来计量它的单位。</p>
+  </div>
+  <div class="panel">
+    <h2>换个单位试试</h2>
+    <label for="amount">输入电荷量的大小</label>
+    <div class="convert">
+      <input id="amount" type="number" step="any" min="0" value="10" inputmode="decimal">
+      <select id="scale" aria-label="输入单位">
+        <option value="1000">kC</option><option value="1" selected>C</option>
+        <option value="0.001">mC</option><option value="0.000001">μC</option>
+      </select>
+    </div>
+    <output id="converted" for="amount scale" aria-live="polite"></output>
+    <small>k 表示千，m 表示毫，μ 表示微。</small>
+  </div>
+</section>
+<section class="explain">
+  <article><h2>一个库仑有多少？</h2><p>1 A 的恒定电流持续 1 s，通过截面的电荷量为 1 C。按教材近似值，约 6.25 × 10¹⁸ 个电子所带电荷的大小合计为 1 C。</p></article>
+  <article><h2>容易混淆的地方</h2><p>电子数是非负整数，电荷有正负。一个电子的电荷约为 −1.6 × 10⁻¹⁹ C。物体得到电子时，净电荷向负方向变化。</p></article>
+</section>
+<details><summary>自己算一遍</summary><p>2 A 持续 3 s，通过多少电荷？用 Q = It 得到 6 C，也就是 6000 mC。</p></details>
+<div class="links"><a href="../formulas/2-01-charge.html">电荷量实验 ›</a><a href="../formulas/2-03-current.html">电流实验 ›</a><a href="../hcl-ion-formation.html">图 2-7 · 离子形成 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#quantities">← 物理量与单位</a><a rel="next" href="energy.html">能量 ›</a></nav>
+</main>
+<script>
+const amount=document.getElementById('amount');
+const scale=document.getElementById('scale');
+const answer=document.getElementById('converted');
+function convert(){
+  const n=amount.valueAsNumber;
+  const base=n*Number(scale.value);
+  if(!Number.isFinite(n)||n<0||!Number.isFinite(base*1e6)){
+    answer.textContent='请输入有效的非负数值。';
+    return;
+  }
+  answer.textContent=Array.from(scale.options)
+    .filter(option=>!option.selected)
+    .map(option=>'= '+Number((base/Number(option.value)).toPrecision(10))+' '+option.text)
+    .join('\n');
+}
+amount.oninput=scale.onchange=convert;
+convert();
+</script>
+</body>
+</html>

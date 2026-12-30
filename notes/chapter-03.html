@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>欧姆定律 · 章节笔记 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+main{max-width:780px}
+article{border-top:1px solid var(--line);padding:22px 0}
+p{margin:8px 0;line-height:1.9}
+.eq{font-size:18px;color:var(--gold);font-weight:600;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan)}
+@media(max-width:470px){table{font-size:13px}th,td{padding:7px 3px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#notes">← 章节笔记</a><a rel="prev" href="chapter-02.html">‹ 第 2 章</a></nav>
+<header>
+  <div class="kicker">第 3 章 · 学习笔记</div>
+  <h1>欧姆定律</h1>
+  <p>用同一个欧姆电阻做一次电压扫描，再保持电压不变，比较不同电阻。参考《电路原理》（原书第 10 版）第 57 至 59 页。</p>
+  <a href="chapter-03.md" download>下载 Markdown ↓</a>
+</header>
+<article>
+  <h2>3.1　三种写法，一条关系</h2>
+  <p class="eq">（3-1）I = V/R　　（3-2）V = IR　　（3-3）R = V/I</p>
+  <p>选用温度稳定、阻值 R &gt; 0 的欧姆电阻。电压 V 以伏特计，电流 I 以安培计，电阻 R 以欧姆计。求电阻时要求 I ≠ 0。零电压和零电流这一对读数无法单独确定阻值。</p>
+</article>
+<article>
+  <h2>固定电阻，改变电压</h2>
+  <p>横轴放电压，纵轴放电流。通过原点的直线斜率为 1/R，阻值越大，图线越平缓。以 10 Ω 为例。</p>
+  <table>
+    <tr><th>电压 V</th><th>电阻 R</th><th>电流 I</th></tr>
+    <tr><td>5 V</td><td>10 Ω</td><td>0.5 A</td></tr>
+    <tr><td>10 V</td><td>10 Ω</td><td>1 A</td></tr>
+    <tr><td>20 V</td><td>10 Ω</td><td>2 A</td></tr>
+  </table>
+</article>
+<article>
+  <h2>固定电压，改变电阻</h2>
+  <p>保持 10 V，电阻由 10 Ω 变到 20 Ω，电流就由 1 A 降到 0.5 A。此时横轴若改成电阻，纵轴仍用电流，会得到一条反比例曲线。实验页固定使用电压横轴，可以直接对比两条直线的斜率。</p>
+</article>
+<article>
+  <h2>例 3-1　先统一单位</h2>
+  <p>4.7 kΩ = 4700 Ω。在 10 V 下，I = 10 V ÷ 4700 Ω ≈ 2.13 mA。电压改为 30 V 后，电流约为 6.38 mA。用未取整的数值比较，电流正好变为三倍。</p>
+</article>
+<article>
+  <h2>延伸到第 4 章　功率和电阻</h2>
+  <p class="eq">P = VI = I²R = V²/R</p>
+  <p>对欧姆电阻，保持电压不变时，电阻加倍使功率减半。若保持电流不变，电阻加倍则使功率加倍。先说清哪个量固定，才能判断变化方向。</p>
+</article>
+<article>
+  <h2>自测　能不能直接套用欧姆定律？</h2>
+  <p>把电压加倍，电流一定加倍吗？仅在电阻保持不变的条件下才有这个结论。灯丝升温后阻值会发生变化，不能直接沿用冷态阻值。</p>
+</article>
+<h2>动手验证</h2>
+<div class="links"><a href="../formulas/3-01-ohms-law.html">欧姆定律实验 ›</a><a href="../formulas/4-03-power.html">电功率实验 ›</a><a href="../quantities/current.html">电流与单位 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#notes">← 章节笔记</a><a rel="prev" href="chapter-02.html">‹ 第 2 章</a></nav>
+</main>
+
+</body>
+</html>

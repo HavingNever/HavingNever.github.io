@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电压、电流和电阻 · 章节笔记 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+main{max-width:780px}
+article{border-top:1px solid var(--line);padding:22px 0}
+p{margin:8px 0;line-height:1.9}
+.eq{font-size:18px;color:var(--gold);font-weight:600;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan)}
+@media(max-width:470px){table{font-size:13px}th,td{padding:7px 3px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#notes">← 章节笔记</a><a rel="next" href="chapter-03.html">第 3 章 ›</a></nav>
+<header>
+  <div class="kicker">第 2 章 · 学习笔记</div>
+  <h1>电压、电流和电阻</h1>
+  <p>把例 2-2 和例 2-3 放在一起，区分每库仑转移的能量与每秒通过的电荷量。页码按《电路原理》（原书第 10 版）纸书标注。</p>
+  <a href="chapter-02.md" download>下载 Markdown ↓</a>
+</header>
+<article>
+  <h2>先分清量和单位</h2>
+  <p>Q = 10 C 读作“电荷量等于十库仑”。Q 是量符号，10 是数值，C 是单位符号。</p>
+  <table>
+    <tr><th>物理量</th><th>量符号</th><th>单位</th><th>单位关系</th></tr>
+    <tr><td>电荷量</td><td>Q</td><td>库仑 C</td><td>1 C = 1 A·s</td></tr>
+    <tr><td>能量、功</td><td>W</td><td>焦耳 J</td><td>1 J = 1 V·C</td></tr>
+    <tr><td>时间间隔</td><td>t</td><td>秒 s</td><td>1 s = 1000 ms</td></tr>
+    <tr><td>电压</td><td>V</td><td>伏特 V</td><td>1 V = 1 J/C</td></tr>
+    <tr><td>电流</td><td>I</td><td>安培 A</td><td>1 A = 1 C/s</td></tr>
+    <tr><td>电阻</td><td>R</td><td>欧姆 Ω</td><td>1 Ω = 1 V/A</td></tr>
+    <tr><td>功率</td><td>P</td><td>瓦特 W</td><td>1 W = 1 J/s</td></tr>
+  </table>
+  <p>W = 50 J 中的 W 表示能量，而 25 W 中的 W 是瓦特。V = 5 V 则同时用 V 表示电压和伏特，可从符号的位置区分。</p>
+</article>
+<article>
+  <h2>2.2　电子数和电荷量 · 第 17 页</h2>
+  <p class="eq">式（2-1）　|Q| = Ne</p>
+  <p>N 是电子个数，e 是元电荷大小。按教材近似值 e ≈ 1.6 × 10⁻¹⁹ C，约 6.25 × 10¹⁸ 个电子携带的电荷量大小合计为 1 C。计入负号时，电子的总电荷为 −Ne。</p>
+  <p>图 2-7 的离子形成过程可以用来判断电荷的正负。一个原本中性的原子失去一个电子，净电荷就变为 +e。</p>
+</article>
+<article>
+  <h2>2.3　每库仑转移多少焦耳 · 第 18 页</h2>
+  <p class="eq">式（2-2）　V = W/Q　　W = VQ</p>
+  <p>取大小，电压保持不变，Q 大于零。例 2-2 中，转移 10 C 电荷需要 50 J 能量，因此 50 J ÷ 10 C = 5 V。把 50 J 的能量条分成 10 份，每份就对应 5 J。</p>
+</article>
+<article>
+  <h2>2.4　每秒通过多少库仑 · 第 24 页</h2>
+  <p class="eq">式（2-3）　I = Q/t　　Q = It</p>
+  <p>在同一个导线截面上计量。例 2-3 中，2 s 内通过 10 C，平均电流为 5 A。若电流恒定，第一秒就通过 5 C。若电流随时间变化，仅凭总量无法判断第一秒通过了多少。</p>
+  <p>图 2-10 中，金属外电路的电子漂移方向与约定电流方向相反。计量时先选定一个正方向。</p>
+</article>
+<article>
+  <h2>2.5　电阻与实验条件</h2>
+  <p>电阻描述元件对电流的阻碍程度。对温度稳定的欧姆电阻，在相同电压下，阻值越大，电流越小。下一章用 I = V/R 定量比较。</p>
+</article>
+<article>
+  <h2>联动实验　只改变一个输入</h2>
+  <p>把两道例题设想为同一个恒压、恒流过程。下面每行都是一次独立实验。</p>
+  <table>
+    <tr><th>能量</th><th>电荷量</th><th>时间</th><th>电压</th><th>电流</th></tr>
+    <tr><td>50 J</td><td>10 C</td><td>2 s</td><td>5 V</td><td>5 A</td></tr>
+    <tr><td>50 J</td><td>5 C</td><td>2 s</td><td>10 V</td><td>2.5 A</td></tr>
+    <tr><td>50 J</td><td>10 C</td><td>4 s</td><td>5 V</td><td>2.5 A</td></tr>
+  </table>
+  <p>前两行总能量和用时相同，电荷量减半使电压加倍、电流减半。这里负载可以改变。若保持同一个欧姆电阻，电压加倍时电流也会加倍。</p>
+</article>
+<article>
+  <h2>延伸到第 4 章 · 第 73、76 页</h2>
+  <p class="eq">P = VI = (W/Q) × (Q/t) = W/t</p>
+  <p>对同一段恒压恒流过程，取 Q ≠ 0、t &gt; 0。每库仑转移 5 J，每秒通过 5 C，所以每秒转移 25 J，功率为 25 W。</p>
+</article>
+<h2>动手验证</h2>
+<div class="links"><a href="../formulas/2-01-charge.html">电荷量实验 ›</a><a href="../formulas/2-02-voltage.html">电压实验 ›</a><a href="../formulas/2-03-current.html">电流实验 ›</a><a href="../formulas/4-03-power.html">电功率实验 ›</a><a href="../quantities/charge.html">电荷量与单位 ›</a><a href="../quantities/energy.html">能量与单位 ›</a><a href="../quantities/current.html">电流与单位 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#notes">← 章节笔记</a><a rel="next" href="chapter-03.html">第 3 章 ›</a></nav>
+</main>
+
+</body>
+</html>

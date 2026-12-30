@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>欧姆定律实验 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#formulas">← 公式实验室</a><a rel="prev" href="2-03-current.html">‹ 电流</a><a rel="next" href="4-03-power.html">电功率 ›</a></nav>
+<header>
+  <div class="kicker">第 3 章 · 式（3-1）至（3-3） · 第 57 页</div>
+  <h1>电阻怎样影响电流？</h1>
+  <p>把电压从零逐渐升到设定值。换一个电阻再看，直线的斜率和终点会怎样变化？</p>
+</header>
+<section class="experiment" aria-label="欧姆定律实验">
+  <div class="stage">
+    <div class="row small"><span>电压扫描 · 示意播放</span><span id="clock"></span></div>
+    <svg id="diagram" class="diagram" viewBox="0 0 520 246" role="img"></svg>
+    <div id="caption"></div>
+    <input id="seek" type="range" min="0" max="1000" aria-label="动画进度">
+    <div class="row">
+      <button id="play" class="primary">播放</button>
+      <button id="replay">从头播放</button>
+      <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="formula">I = V / R</span><span class="number" id="result" aria-live="polite"></span></div>
+    <p id="calculation"></p>
+    <label for="x0"><span class="row"><span>目标电压 V</span><output id="x0Value" for="x0"></output></span>
+      <input class="knob" type="range" id="x0" min="0" max="20" step="1" value="10" data-unit="V">
+    </label>
+    <label for="x1"><span class="row"><span>电阻 R</span><output id="x1Value" for="x1"></output></span>
+      <input class="knob" type="range" id="x1" min="5" max="50" step="5" value="10" data-unit="Ω">
+    </label>
+    <button id="reset">恢复初值</button>
+  </div>
+</section>
+<section class="explain">
+  <article><h2>怎样读图</h2><p>这里使用温度稳定的理想欧姆电阻。金点表示当前读数，结果栏显示目标电压下的电流。两轴刻度固定，斜率为 1/R。播放时长只表示扫描进度。</p></article>
+  <article><h2>换个方向算</h2><p>V = IR，R = V/I（I ≠ 0）。1 Ω = 1 V/A。若电压是 10 V、电流是 0.5 A，则电阻是 20 Ω。电压和电流同为零时无法靠这对读数求电阻。</p></article>
+</section>
+<details><summary>固定 10 V，电阻从 10 Ω 调到 20 Ω 会怎样？</summary><p>终点电流从 1 A 降到 0.5 A，图线斜率也减半。再保持 20 Ω，把电压升到 20 V，电流回到 1 A。</p></details>
+<div class="links"><a href="../quantities/current.html">电流与单位 ›</a><a href="../formulas/4-03-power.html">电功率实验 ›</a><a href="../notes/chapter-03.html">第 3 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#formulas">← 公式实验室</a><a rel="prev" href="2-03-current.html">‹ 电流</a><a rel="next" href="4-03-power.html">电功率 ›</a></nav>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const play=byId('play'), seek=byId('seek'), diagram=byId('diagram');
+const knobs=Array.from(document.querySelectorAll('.knob'));
+const params=new URLSearchParams(location.search);
+const cyan='#7dd3fc', gold='#fcd34d', green='#86efac', pale='#c9dbf8';
+const fmt=x=>String(+x.toFixed(3));
+const sign=x=>Math.abs(x-Number(fmt(x)))>1e-8?' ≈ ':' = ';
+function rect(x,y,w,h,fill,r=4){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
+}
+function line(x,y,x2,y2,color,width=2){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+}
+function dot(x,y,r,fill){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+}
+function label(x,y,text,color=pale,anchor='middle',size=22){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+text+'</text>';
+}
+function duration(){return 5}
+function scene(p,v,r){
+  const i=v/r, x=60+410*v*p/20, y=203-42*i*p;
+  let svg='';
+  for(let k=0;k<=4;k++){
+    const u=60+102.5*k, w=203-42*k;
+    svg+=line(u,35,u,203,'#29415f',1)+line(60,w,470,w,'#29415f',1);
+    svg+=label(u,233,k*5)+label(42,w+6,k,pale,'end');
+  }
+  svg+=label(78,22,'I / A')+label(502,231,'V',pale);
+  svg+=line(60,35,60,203,pale)+line(60,203,470,203,pale);
+  svg+=line(60,203,470,203-42*20/r,'#416998',3);
+  svg+=line(60,y,x,y,gold)+line(x,y,x,203,gold)+line(60,203,x,y,cyan,4)+dot(x,y,7,gold);
+  return {svg,caption:'当前 '+fmt(v*p)+' V，电流'+sign(i*p)+fmt(i*p)+' A',
+    result:fmt(i)+' A',calc:'终点 '+v+' V ÷ '+r+' Ω'+sign(i)+fmt(i)+' A'};
+}
+function inputs(){
+  return knobs.map(input=>input.valueAsNumber);
+}
+const initialFraction=1;
+let length=duration(...inputs());
+let elapsed=params.has('t')?Math.max(0,Math.min(length,Number(params.get('t'))||0)):length*initialFraction;
+let raf=null, start=0, rate=1;
+function render(){
+  const p=elapsed/length;
+  const {svg,caption,result,calc}=scene(p,...inputs());
+  diagram.innerHTML=svg;
+  byId('caption').textContent=caption;
+  diagram.setAttribute('aria-label',caption);
+  byId('clock').textContent=elapsed.toFixed(2)+' / '+length+' s';
+  seek.value=Math.round(p*1000);
+  seek.setAttribute('aria-valuetext',byId('clock').textContent);
+  play.textContent=raf!==null?'暂停':p>=1?'重播':p>0?'继续':'播放';
+  if(byId('result').textContent!==result)byId('result').textContent=result;
+  byId('calculation').textContent=calc;
+}
+function stop(){
+  if(raf!==null)cancelAnimationFrame(raf);
+  raf=null;
+}
+function step(now){
+  elapsed=Math.min(length,Math.max(0,(now-start)*rate/1000));
+  raf=elapsed===length?null:requestAnimationFrame(step);
+  render();
+}
+function run(){
+  stop();
+  if(elapsed>=length)elapsed=0;
+  start=performance.now()-1000*elapsed/rate;
+  raf=requestAnimationFrame(step);
+  render();
+}
+function update(){
+  stop();
+  const fraction=elapsed/length;
+  length=duration(...inputs());
+  elapsed=fraction*length;
+  for(const k of knobs){
+    const value=k.value+' '+k.dataset.unit;
+    byId(k.id+'Value').textContent=value;
+    k.setAttribute('aria-valuetext',value);
+  }
+  render();
+}
+play.onclick=()=>{if(raf===null)run();else{stop();render()}};
+byId('replay').onclick=()=>{elapsed=0;run()};
+byId('reset').onclick=()=>{
+  knobs.forEach(k=>k.value=k.defaultValue);
+  byId('speed').value='1';rate=1;elapsed=length*initialFraction;update();
+};
+byId('speed').onchange=e=>{
+  rate=Number(e.target.value);
+  if(raf!==null)run();
+};
+seek.oninput=()=>{stop();elapsed=length*seek.valueAsNumber/1000;render()};
+knobs.forEach(k=>k.oninput=update);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,button,select,a,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();play.click()}
+  if(e.key.toLowerCase()==='r')byId('replay').click();
+});
+update();
+if(params.get('play')==='1')run();
+</script>
+</body>
+</html>
