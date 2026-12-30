@@ -309,6 +309,33 @@
     .practice .sec-head {gap:4px}
     .practice .sec-head span {font-size:13px}
   }
+  #bias {margin:8px 0 0;gap:4px;flex-wrap:nowrap}
+  #bias button {font-size:13px;min-height:36px;padding:3px 4px;min-width:0}
+  #bias[hidden],.stage.expanded #bias[hidden] {display:none}
+  .lab #niPlot {aspect-ratio:360/148}
+  .lab .model-note {font-size:13px;color:#a8bedb}
+  #resetLab {margin-left:auto}
+  .lab .compare {border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+  .lab .compare-row {display:grid;grid-template-columns:58px 1fr 90px;gap:8px;align-items:center;color:#bdd2ec;font-size:13px;margin:12px 0}
+  .compare-row i {height:7px;background:#1f385a;border-radius:4px;overflow:hidden}
+  .compare-row i b {display:block;height:100%;border-radius:4px;background:var(--bar)}
+  .compare-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .lab .preset {color:var(--cyan);font-size:13px}
+  @media(max-width:359px){#bias button{font-size:12px;padding:3px 0}}
+  @media(orientation:landscape) and (max-height:560px){
+    .stage.expanded:has(#bias:not([hidden])) {grid-template-rows:auto auto 1fr auto auto}
+    .stage.expanded:has(#bias:not([hidden])) .canvas-wrap {grid-row:1/6}
+    .stage.expanded #bias {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0}
+    .stage.expanded #bias button {font-size:12px;min-height:28px;padding:0}
+    .stage.expanded:has(#bias:not([hidden])) .readout {flex-direction:row;justify-content:center;flex-wrap:wrap;gap:0 6px}
+    .stage.expanded:has(#bias:not([hidden])) #part {display:none}
+  }
+  @media(orientation:landscape) and (max-height:370px){
+    .stage.expanded:has(#bias:not([hidden])) .stage-heading strong {display:none}
+    .stage.expanded:has(#bias:not([hidden])) .controls .btn {min-height:32px}
+    .stage.expanded:has(#bias:not([hidden])) .timeline {padding:10px 0}
+    .stage.expanded:has(#bias:not([hidden])) .tl-head {top:6px}
+  }
 </style>
 </head>
 <body>
@@ -319,7 +346,7 @@
     <div>
       <div class="eyebrow">图 2-1 · 原子壳层与能带</div>
       <h1><span class="desktop-name">从原子壳层到能带，铜为什么容易导电？</span><span class="mobile-name">原子壳层与能带</span></h1>
-      <p class="sub">跟踪铜原子最外层的一个电子，再比较铜、硅和金刚石中电子可以占据的状态。</p>
+      <p class="sub">先看孤立原子如何失去电子，再看固体中的电子如何响应电场。</p>
     </div>
     <div class="legend-top" aria-hidden="true">
       <span class="li" style="color:#81dfff"><i class="swatch"></i>内层或导带电子</span>
@@ -344,6 +371,13 @@
         <canvas id="scene" role="img" aria-label="动画依次展示铜原子电离、分立能级形成能带和三种固体的导电差异"></canvas>
       </div>
 
+      <div class="choices" id="bias" role="group" aria-label="第三阶段画面与外加电压" hidden>
+        <button data-bias="auto" aria-pressed="true">自动</button>
+        <button data-bias="bands" aria-pressed="false">看能带</button>
+        <button data-bias="0" aria-pressed="false">断开</button>
+        <button data-bias="1" aria-pressed="false">正接</button>
+        <button data-bias="-1" aria-pressed="false">反接</button>
+      </div>
       <div class="readout"><span id="part"></span><button type="button" class="action" id="loop" aria-pressed="false">循环本段</button><span id="clock"></span></div>
       <div class="timeline" id="timeline" role="slider" aria-label="播放进度" aria-valuemin="0" tabindex="0" title="点击或拖动可跳到任意时刻">
         <div class="tl-track">
@@ -372,7 +406,7 @@
       <div class="steps" aria-label="三个阶段">
         <button class="step" data-phase="a" type="button">
           <span class="step-short">原子电离</span><span class="letter">a</span>
-          <span class="step-text"><b>移走最外层电子</b><small>铜原子吸收能量，变成 Cu⁺</small></span>
+          <span class="step-text"><b>移走最外层电子</b><small>气态铜原子失去一个电子</small></span>
         </button>
         <button class="step" data-phase="b" type="button">
           <span class="step-short">能带形成</span><span class="letter">b</span>
@@ -380,7 +414,7 @@
         </button>
         <button class="step" data-phase="c" type="button">
           <span class="step-short">导电差异</span><span class="letter">c</span>
-          <span class="step-text"><b>对比三种材料</b><small>铜、硅和金刚石，哪些电子能导电？</small></span>
+          <span class="step-text"><b>对比三种材料</b><small>比较带隙，接通和反转电压</small></span>
         </button>
       </div>
 
@@ -402,7 +436,7 @@
   </main>
 
   <section class="practice" aria-label="互动实验">
-    <div class="sec-head"><h2>动手试一试</h2><span>改变一个条件，观察电子的位置和数量。</span></div>
+    <div class="sec-head"><h2>动手试一试</h2><span>改变一个条件，观察电子的位置和数量。</span><button type="button" class="action" id="resetLab">恢复初始状态</button></div>
     <div class="labs">
       <article class="lab">
         <h3><span>01</span> 哪个原子更容易失去电子？</h3>
@@ -416,6 +450,12 @@
         <input type="range" min="0" max="25" step="0.001" value="0" id="energy">
         <div class="facts" id="atomFacts"></div>
         <p id="atomStatus" aria-live="polite"></p>
+        <button class="action preset" id="hydrogen" type="button">切换到氢的 1s 电子云 →</button>
+        <div class="compare">
+          <div class="fields"><label for="contrast">对比第一电离能</label><select id="contrast"></select></div>
+          <div id="ionComparison" aria-live="polite"></div>
+        </div>
+        <p class="model-note">壳层图用点数表示电子排布。电子云用亮度表示概率密度，描述的是同一个电子在不同位置被发现的可能性。</p>
       </article>
       <article class="lab">
         <h3><span>02</span> 温度和掺杂怎样改变载流子？</h3>
@@ -431,6 +471,10 @@
           <button data-d="intrinsic" aria-pressed="true">本征</button><button data-d="n">N 型 · 掺磷</button><button data-d="p">P 型 · 掺硼</button>
         </div>
         <p id="bandStatus" aria-live="polite"></p>
+        <div id="siCurve">
+          <canvas id="niPlot" role="img" aria-label="本征硅载流子浓度估算"></canvas>
+          <p class="model-note">曲线只表示本征硅，纵轴为对数刻度，低于 1 cm⁻³ 的部分未画出。掺杂后仍以这条曲线作比较。上图放大了杂质能级与带边的距离，圆点数量只表示趋势。</p>
+        </div>
       </article>
     </div>
   </section>
@@ -449,7 +493,7 @@
       <article class="card" style="--acc:#fbbf24">
         <div class="num">02 · 第一电离能</div>
         <h3>移走一个电子需要多少能量？</h3>
-        <p>从基态气态原子移走第一个电子所需的最低能量叫第一电离能。铜约为 <em>7.726 eV</em>，氦约为 24.587 eV。把实验区的元素换成氦，比较两条阈值线的位置。</p>
+        <p>从基态气态原子移走第一个电子所需的最低能量叫第一电离能。铜约为 <em>7.726 eV</em>，氦约为 24.587 eV。试试选氦，比较它和铜的电离阈值。</p>
       </article>
       <article class="card" style="--acc:#a78bfa">
         <div class="num">03 · 电荷守恒</div>
@@ -459,12 +503,12 @@
       <article class="card" style="--acc:#60a5fa">
         <div class="num">04 · 能带</div>
         <h3>一条能级怎样变成一条带？</h3>
-        <p>许多相同原子靠近时，电子态相互影响。以每个原子贡献一个同类轨道为例，<em>N 个轨道组合出 N 个空间态</em>，它们的能量通常分裂，密集排列就形成能带。</p>
+        <p>许多相同原子靠近时，电子态相互影响。以每个原子贡献一个同类轨道为例，<em>N 个轨道组合出 N 个空间态</em>，它们的能量通常分裂，密集排列就形成能带。这里选用一维短链模型，每个原子只考虑一个轨道，且只计相邻原子间的相互作用。</p>
       </article>
       <article class="card" style="--acc:#f472b6">
         <div class="num">05 · 金属</div>
         <h3>铜线通电需要先电离每个原子吗？</h3>
-        <p>铜的能带只被部分填满，已占据态附近就有空态。电场使电子的运动出现定向偏移。<em>铜线导电无需把电子移到真空中</em>，也无需先为每个原子提供第一电离能。</p>
+        <p>铜的能带只被部分填满，已占据态附近就有空态。电场使电子的运动出现定向偏移。<em>铜线导电无需把电子移到真空中</em>，也无需先为每个原子提供第一电离能。电流密度公式中，q 为元电荷，n 和 p 为电子与空穴浓度，μ 为相应迁移率，E 为电场。</p>
       </article>
       <article class="card" style="--acc:#34d399">
         <div class="num">06 · 带隙</div>
@@ -478,7 +522,8 @@
       </article>
     </div>
     <div class="summary"><b>一句话总结</b><span>原子电离看移走电子需要多少能量，固体导电看有多少可移动的载流子，以及它们能否在电场作用下改变运动状态。</span></div>
-    <p class="footnote">示意图未按真实比例绘制。能量向上增大，分裂图只选取两组能级，带隙取室温近似值。能带图的点数、热激发和杂质电离只表示趋势，小圆点跨越带隙表示跃迁前后状态，带隙中没有可供电子停留的本征能级。实验区的中子数对应标明的同位素。</p>
+    <p class="footnote">读图说明　壳层圆环用于计数，不能代表真实轨迹。第三段能带图仅将硅和金刚石的带隙按同一纵轴比例绘制，价带顶对齐用于比较带隙，带宽不代表实测值。漂移图表示均匀材料在室温弱电场下的平均趋势，速度、点数与材料尺寸未按真实比例绘制。空穴是价带中缺少电子的状态。实验区中子数对应标注的同位素。</p>
+    <p class="footnote">估算方法　氢原子 1s 概率密度与 exp(−2r/a₀) 成正比。硅采用近似带隙 E<sub>g</sub>(T) = 1.17 − 4.73 × 10<sup>−4</sup>T²/(T + 636) eV，本征浓度按 T<sup>3/2</sup> exp[−E<sub>g</sub>/(2kT)] 估算，300 K 取约 10¹⁰ cm⁻³。低温段为模型外推，不能用于器件设计。</p>
   </section>
   <nav class="lesson-end" aria-label="课后导航"><a href="index.html">‹ 动画目录</a><a rel="next" href="hcl-ion-formation.html">下一课 · 离子形成 ›</a></nav>
 </div>
@@ -491,7 +536,7 @@
    *  DOM
    * ============================================================ */
   const canvas = document.getElementById('scene');
-  const ctx = canvas.getContext('2d');
+
   const timeline = document.getElementById('timeline');
   const tlHead = document.getElementById('tlHead');
   const btnPlay = document.getElementById('btnPlay');
@@ -515,6 +560,7 @@
   function ease(t,a,b){const p=ramp(t,a,b);return p*p*(3-2*p)}
   const mix=(a,b,p)=>a+(b-a)*p;
   const ELEMENTS = {
+    H: { name:"氢",Z:1,N:0,cfg:[1],ie:13.598 },
     He:{ name:"氦", Z:2,  N:2,   cfg:[2],                    ie:24.587 },
     Ne:{ name:"氖", Z:10, N:10,  cfg:[2,8],                  ie:21.565 },
     Cu:{ name:"铜", Z:29, N:34,  cfg:[2,8,18,1],             ie:7.726  },
@@ -611,12 +657,13 @@
   function atom(d,key,time,E,flight,lab=false){
     const {m,txt,box,line,w,h}=d, el=ELEMENTS[key],ion=E>=el.ie;
     const x=m?97:330,y=m?119:295,r=m?72:213;
-    shells(d,key,x,y,r,time,flight);
+    if(lab&&key==='H'&&!ion)hydrogenCloud(d,x,y,r);
+    else shells(d,key,x,y,r,time,flight);
     const left=m?218:710, right=m?346:1120, mid=(left+right)/2;
     const max=lab?25:10, bar=m?141:323, level=clamp(E/max);
     const cut=left+(right-left)*el.ie/max;
-    txt(ion?(key==='Cu'?'亚铜离子  Cu⁺':el.name+'  '+key+'⁺'):el.name+'原子  '+key,x,m?15:31,m?14:24,ink);
-    txt(ion?'电子数  '+(el.Z-1)+'    ·    净电荷 +e':el.cfg.join('  ·  '),x,m?220:562,m?13:23,ion?gold:sky);
+    txt(ion?(key==='Cu'?'亚铜离子  Cu⁺':el.name+'  '+key+'⁺'):el.name+'原子  '+key+(key==='H'?' · 1s':''),x,m?15:31,m?14:24,ink);
+    txt(ion?'电子数  '+(el.Z-1)+'    ·    净电荷 +e':key==='H'?'概率密度截面':el.cfg.join('  ·  '),x,m?220:562,m?13:23,ion?gold:sky);
     if(!m){
       box(660,95,510,410,26,'#09162ba6','#8bc2fc30');
       txt('第一电离能',mid,148,23,soft);
@@ -635,120 +682,222 @@
     txt('0',left,bar+(m?21:40),m?10:17,soft,500,'left');
     txt(max+' eV',right,bar+(m?21:40),m?10:17,soft,500,'right');
     txt(ion?key+' → '+key+'⁺ + e⁻':'电子仍受束缚',mid,m?196:422,m?15:31,ion?gold:sky,700);
-    if(!m)txt(ion?'失去 1 个电子，质子数不变':'外层金色亮点代表一个电子',mid,467,20,soft,500);
+    if(!m)txt(ion?'这是气态电离，铜线导电无需这一步':'外层金色亮点代表一个电子',mid,467,20,soft,500);
   }
 
-  // Two representative levels each split into a dense family of states.
+  // Finite open chain, one orbital per site, spin degeneracy suppressed.
+  const scaleGap = (gap,m) => gap*(m?18:43);
+  const levels = (n,j) => -Math.cos(Math.PI*(j+1)/(n+1));
   function spectrum(d,t){
-    const {g,m,txt,box,line,block,w}=d;
-    const X=m?[57,179,302]:[211,600,989], bw=m?76:232;
-    const Y=m?[77,155]:[202,383], thick=m?43:125;
-    const p=ease(t,8,12.5), q=ease(t,12.5,17.6);
-    const fan=(x1,x2,y,col,count,span,progress,initial)=>{
-      g.save();g.globalAlpha=.17+.6*progress;
-      for(let i=0;i<count;i++){
-        const offset=i/(count-1)-.5;
-        const a=y+offset*initial,b=y+offset*span;
-        line(x1,a,x2,b,col+'66',m?.65:1.4);
-        if(progress>0)line(x1,a,mix(x1,x2,progress),mix(a,b,progress),col,m?1:2);
-      }
-      g.restore();
-    };
-    for(let k=0;k<2;k++){
-      const col=k?gold:sky, y=Y[k];
-      const spread=thick*(.05+.81*p);
-      fan(X[0]+bw/2,X[1]-bw/2,y,col,5,spread,p,0);
-      fan(X[1]+bw/2,X[2]-bw/2,y,col,9,thick,q,spread);
-      line(X[0]-bw/2,y,X[0]+bw/2,y,col,m?3:6);
-      for(let i=0;i<5;i++){
-        const u=y+(i/4-.5)*spread;
-        line(X[1]-bw/2,u,X[1]+bw/2,u,col,m?1.8:3.6);
-      }
-      const n=5+Math.round(q*32);
-      for(let i=0;i<n;i++){
-        const u=y+(i/(n-1)-.5)*mix(spread,thick,q);
-        line(X[2]-bw/2,u,X[2]+bw/2,u,col+'ca',m?1.1:2.1);
-      }
-      if(q>0){g.save();g.globalAlpha=q;block(X[2]-bw/2,y-thick/2,bw,thick,col);g.restore()}
+    const {g,m,w,txt,box,ring,dot,line}=d;
+    const u=t-PH.B, group=Math.min(5,Math.floor(Math.max(0,u-.1)/1.8));
+    const n=[1,2,4,8,16,96][group], prev=group===5?16:Math.max(1,n/2);
+    const f=group===0?1:ease(u,.1+1.8*group,1.42+1.8*group);
+    const size=m?12:22, cx=w/2, y=m?59:150;
+    const count=Math.min(n,16), radius=Math.min(m?14:38,(m?278:840)/(2.65*count));
+    const pitch=radius*2.50;
+    txt(group===5?'大量原子 · 能级密集成带':n===1?'换一组中性原子 · 从一个轨道开始':n+' 个原子   →   '+n+' 个空间态',cx,m?19:46,m?15:31,ink,700);
+    // Each new group closes up laterally. The halos indicate orbital overlap.
+    for(let i=0;i<count;i++){
+      const side=i<count/2?-1:1;
+      const x=cx+(i-(count-1)/2)*pitch+(group>0&&group<5?side*(1-f)*(m?22:76):0);
+      const grad=g.createRadialGradient(x,y,0,x,y,2*radius);
+      grad.addColorStop(0,'#ffb860a8');grad.addColorStop(.55,'#ffb86048');grad.addColorStop(1,'#ffb86000');
+      ring(x,y,radius*2,'transparent',1,grad);
+      ring(x,y,radius,gold+'66',m?.9:1.6);
+      dot(x,y,radius*.42,'#ff9b60');
     }
-    ['孤立原子','少量原子','大量原子'].forEach((title,i)=>{
-      txt(title,X[i],m?21:55,m?14:26,ink);
-      txt(['分立能级','能级分裂','形成能带'][i],X[i],m?214:540,m?13:23,[sky,gold,mint][i]);
-    });
-    txt('带隙',X[2],m?116:293,m?12:21,pink);
-    if(!m) {
-      line(51,465,51,117,soft,2);line(42,130,51,117,soft,2);line(60,130,51,117,soft,2);
-      txt('能量',51,87,18,soft);
+    const a=m?32:100,b=m?91:306,c=m?220:750,e=m?326:1106;
+    const mid=m?144:371, spread=m?46:135;
+    const shape=group===5?(m?32:88):n;
+    line(a,mid,b,mid,gold,m?2.8:5);
+    for(let i=0;i<shape;i++){
+      const j=Math.round(i*(n-1)/Math.max(shape-1,1));
+      const from=levels(prev,Math.floor(j*prev/n)),to=levels(n,j);
+      const yy=mid-spread*mix(from,to,f);
+      const color=group===5?sky:gold;
+      g.beginPath();g.moveTo(b,mid);g.bezierCurveTo(b+(c-b)*.42,mid,b+(c-b)*.58,yy,c,yy);
+      g.strokeStyle=group===5?'#7dd3fc20':'#ffda746e';g.lineWidth=m?.95:1.8;g.stroke();
+      line(c,yy,e,yy,color,group===5?(m?1.4:2.5):(m?1.9:3.4));
     }
+    if(group===5)box(c,mid-spread,e-c,2*spread,4,'#7dd3fc26');
+    txt('能量 ↑',m?55:194,m?102:257,size,soft);
+    txt('孤立能级',(a+b)/2,m?215:558,size,gold);
+    txt(group===5?'能带 · 局部示意':n===1?'单个能级':'分裂后的能级',(c+e)/2,m?215:558,size,group===5?sky:ink);
   }
 
-  function compareBands(d,t){
-    const {m,w,txt,block,dot,line,ring}=d;
-    const xs=m?[61,180,299]:[221,600,979],bw=m?94:282;
-    const base=m?154:382, bh=m?42:105;
-    const p=ease(t,21.5,24.5),q=ease(t,26.8,29.3);
-    for(let i=0;i<3;i++){
-      const x=xs[i],left=x-bw/2;
-      txt(['铜','硅','金刚石'][i],x,m?17:47,m?15:28);
-      txt(['导体','半导体','绝缘体'][i],x,m?219:554,m?13:24,[mint,sky,pink][i]);
-      if(!i){
-        block(left,base-bh*1.7,bw,bh*2.7,mint);
-        line(left,base-bh*.46,left+bw,base-bh*.46,mint,m?1:2,[5,4]);
-        for(let j=0;j<3;j++)for(let k=0;k<4;k++){
-          const phase=((t-19)*.12+j*.11+k/4)%1;
-          dot(left+bw*(.08+.84*phase),base+bh*(.19+j*.31),m?3.65:8,gold);
-        }
-        txt('部分填充',x,base-bh*1.19,m?12:23,mint);
-        txt('有空态',x,base-bh*.8,m?11:19,ink);
+  function bands(d,t){
+    const {m,txt,block,dot,line,ring,g}=d;
+    const y=m?163:390, bh=m?33:72, bw=m?90:267;
+    const centers=m?[63,183,300]:[222,600,978];
+    const on=ease(t,21.1,22.4);
+    centers.forEach((x,i)=>{
+      const left=x-bw/2;
+      txt(['铜','硅','金刚石'][i],x,m?15:43,m?14:29,ink);
+      if(i===0){
+        block(left,y-2*bh,bw,3*bh,mint);
+        line(left,y-.47*bh,left+bw,y-.47*bh,mint,m?1:2,[4,4]);
+        txt('部分填充',x,y-bh*1.25,m?13:24,mint);
+        for(let j=0;j<3;j++)for(let k=0;k<4;k++)
+          dot(left+bw*(.14+.24*k),y+bh*(-.16+.42*j),m?3.7:8,gold);
       }else{
-        const top=base-(i===1?(m?43:117):(m?77:188));
-        block(left,top-bh,bw,bh,sky);block(left,base,bw,bh,gold);
-        const mid=(base+top)/2;
-        txt(i===1?'1.12 eV':'5.5 eV',x,mid,m?12:25,i===1?sky:pink,700);
-        if(!m){
-          txt('导带',x,top-bh*.74,21,sky);
-          txt('价带',x,base+bh*.76,21,gold);
-          line(left+19,top+9,left+19,base-9,soft,1.4);
-          for(const y of [top+9,base-9]) line(left+12,y,left+26,y,soft,1.4);
-        }else{
-          txt('导带',x,top-bh*.72,11,sky);
-          txt('价带',x,base+bh*.75,11,gold);
-        }
+        const gap=i===1?1.12:5.5,top=y-scaleGap(gap,m);
+        block(left,top-bh,bw,bh,sky);block(left,y,bw,bh,gold);
+        txt('导带',x,top-bh*.68,m?11:21,sky);
+        txt('价带',x,y+bh*.70,m?11:21,gold);
+        const mid=(top+y)/2, bar=left+(m?7:19);
+        line(bar,top+2,bar,y-2,soft,m?1.1:2);
+        for(const v of [top+2,y-2])line(bar-(m?3:7),v,bar+(m?3:7),v,soft,m?1.2:2);
+        txt(gap+' eV',x+(m?3:10),mid,m?11.8:23,i===1?sky:pink,700);
         for(let k=0;k<5;k++){
-          const u=left+bw*(.1+k*.2), y=base+bh*.29;
-          const a=i===1?(k===0?p:k===4?q:0):0;
-          if(a>.09)dot(u,y,m?3.6:8,pink,true);
-          dot(u,mix(y,top-bh*.29,a),m?3.6:8,a>.55?sky:gold);
+          const u=left+bw*(.10+k*.20), r=m?3.4:8;
+          if(i===1&&k===4){
+            // Occupancy changes at two allowed energies, no electronic state in the gap.
+            g.save();g.globalAlpha=1-on;dot(u,y+bh*.27,r,gold);g.globalAlpha=on;
+            dot(u,y+bh*.27,r,pink,true);dot(u,top-bh*.27,r,sky);g.restore();
+          }else dot(u,y+bh*.27,r,gold);
+        }
+      }
+    });
+    txt('室温近似值   ·   带隙同尺度   ·   能量 ↑',m?180:600,m?219:545,m?12:22,soft);
+  }
+
+  const fieldBar=document.getElementById('bias');
+  let bias='auto';
+  const biasAt=t=>bias==='auto'?(t<26?0:t<29.3?1:-1):Number(bias);
+  function drift(d,t){
+    const {g,m,w,txt,line,dot,ring,box}=d;
+    const dir=biasAt(t),left=m?87:277,right=m?343:1146,len=right-left;
+    const cw=m?61:187,h=m?43:111,step=m?54:139,top=m?75:183;
+    const title=dir===0?'无外加电压 · 无净漂移':dir>0?'左正右负 · 电场与电流向右':'左负右正 · 电场与电流向左';
+    txt(title,w/2,m?17:42,m?14:30,ink,700);
+    function arr(x,y,delta,col){
+      const sign=Math.sign(delta), tip=x+delta, a=m?5:12;
+      line(x,y,tip,y,col,m?1.8:3.5);
+      for(const s of [-1,1])line(tip-a*sign,y+s*a*.62,tip,y,col,m?1.8:3.5);
+    }
+    if(dir){
+      const y=m?39:101;
+      for(const side of [-1,1]){
+        const x=side<0?left:right;
+        txt(side*dir<0?'＋':'−',x,y,m?19:40,side*dir<0?pink:sky);
+      }
+      txt('电场 E',m?46:157,y,m?12:23,mint);
+      arr((left+right)/2-len*.38*dir,y,len*.76*dir,mint);
+    }else txt('电子和空穴仍有无规则运动',w/2,m?39:101,m?12:22,soft);
+    // Real-space samples. Thermal displacements are bounded functions of t.
+    const adv=bias==='auto'?clamp(t-26,0,3.3)-Math.max(0,t-29.3):dir*(t-PH.C);
+    for(let i=0;i<3;i++){
+      const y=top+i*step;
+      box(left-6,y-h/2,len+12,h,m?8:17,'#0a1a30','#324d6a');
+      txt(['铜','本征硅','金刚石'][i],cw*.62,y,m?13:25,[mint,sky,pink][i]);
+      if(i===2){txt('室温下几乎没有可移动载流子',(left+right)/2,y,m?12:23,soft,500);continue}
+      for(let j=0;j<2;j++){
+        const hole=i===1&&j===1, n=i===0?8:3;
+        for(let k=0;k<n;k++){
+          const z=k*7+j*19+3*i;
+          const frac=(v)=>v-Math.floor(v);
+          const dx=.012*Math.sin(6*t+z)+.009*Math.sin(13*t+1.2*z);
+          const u=frac((k+.45+.18*j)/n+dx+adv*(hole?.136:-.177));
+          const x=left+len*(.025+.95*u);
+          const v=y+h*((j-.5)*.45+.067*Math.sin(11*t+z)+.032*Math.sin(17*t-z));
+          dot(x,v,m?3.7:8,hole?pink:sky,hole);
         }
       }
     }
+    const y=m?222:562;
+    ['电子','空穴','电流'].forEach((tag,i)=>{
+      const x=(i+.5)*w/3, a=m?15:48, color=[sky,pink,mint][i];
+      txt(tag,x-a,y,m?12:23,color);
+      if(dir)arr(x+1.25*a-a*(i?dir:-dir),y,2*a*(i?dir:-dir),color);
+      else txt('—',x+1.25*a,y,m?13:26,soft);
+    });
   }
 
   function render(t){
-    const d=board(canvas,focused());
-    if(t<PH.B)atom(d,'Cu',t,Math.min(9,t/4.6*ELEMENTS.Cu.ie),ease(t,4.6,6.3));
+    const d=board(canvas,focused()),{g,w,h}=d;
+    const showDrift=bias==='auto'?t>=24:bias!=='bands';
+    if(t<PH.B) atom(d,'Cu',t,Math.min(9,t/4.6*ELEMENTS.Cu.ie),ease(t,4.6,6.3));
     else if(t<PH.C)spectrum(d,t);
-    else compareBands(d,t);
-    const fade=Math.max(1-ramp(t,0,.4),ramp(t,31.5,32));
-    if(fade){d.g.fillStyle='rgba(7,13,26,'+(.34*fade)+')';d.g.fillRect(0,0,d.w,d.h)}
+    else if(showDrift)drift(d,t);
+    else bands(d,t);
+    const fade=Math.max(...[PH.B,PH.C,...(bias==='auto'?[24]:[])].map(v=>1-clamp(Math.abs(t-v)/.38)));
+    g.fillStyle='rgba(7,13,26,'+(.34*Math.max(fade,1-ramp(t,0,.4),ramp(t,31.5,32)))+')';
+    g.fillRect(0,0,w,h);
+    if(t>=PH.C){
+      const name=showDrift?'载流子漂移':'能带对比';
+      if(stageName.textContent!==name)stageName.textContent=name;
+      const state=showDrift?biasAt(t):null;
+      const note=state===null?'两种带隙用同一把尺。看硅中的电子受激后，导带多了一个蓝点，价带留下一个粉色空穴。':
+        state===0?'此时没有外加电压。粒子仍在运动，但两边的平均通量相等，没有净电流。':
+        '电场向'+(state>0?'右':'左')+'。电子向'+(state>0?'左':'右')+'漂移，空穴沿电场方向漂移，两者贡献的电流方向相同。';
+      for(const target of [byId('brief'),narDesc])if(target.textContent!==note)target.textContent=note;
+    }
+  }
+  fieldBar.addEventListener('click',e=>{
+    if(!e.target.dataset.bias)return;
+    bias=e.target.dataset.bias;
+    for(const b of fieldBar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.bias===bias));
+    render(t);
+  });
+
+  // Hydrogen 1s: a section through the nucleus of the volume density, not 4πr²ρ.
+  function hydrogenCloud(d,x,y,r){
+    const {g,txt,line}=d,a0=r*.58, rad=2*a0;
+    const gradient=g.createRadialGradient(x,y,0,x,y,rad);
+    for(let i=0;i<=64;i++){
+      const u=i/64;
+      gradient.addColorStop(u,'rgba(107,211,255,'+Math.exp(-4*u)+')');
+    }
+    g.fillStyle=gradient;g.beginPath();g.arc(x,y,rad,0,TAU);g.fill();
+    g.fillStyle='#ffcb81';g.beginPath();g.arc(x,y,2.4,0,TAU);g.fill();
+    line(x,y+57,x+a0,y+57,ink,1.4);
+    for(const xx of [x,x+a0])line(xx,y+54,xx,y+60,ink);
+    txt('a₀',x+a0/2,y+69,12);
+  }
+  // Estimate n_i(T) relative to a 300 K reference. Band energies are in eV.
+  const kB=8.617333262e-5;
+  const EgSi=T=>1.17-4.73e-4*T*T/(T+636);
+  const logNi=T=>T<=0?-Infinity:10+1.5*Math.log10(T/300)
+    +(EgSi(300)/300-EgSi(T)/T)/(2*kB*Math.LN10);
+  function plotNi(T){
+    const c=byId('niPlot'),g=c.getContext('2d');
+    g.setTransform(c.width/360,0,0,c.height/148,0,0);
+    g.fillStyle='#0a162b';g.fillRect(0,0,360,148);
+    const X=t=>44+281*t/600,Y=v=>109-v*4.85;
+    g.font='12px "Microsoft YaHei",sans-serif';
+    function label(s,x,y,col=soft,align='center'){g.fillStyle=col;g.textAlign=align;g.fillText(s,x,y)}
+    label('本征硅  nᵢ  / cm⁻³',14,17,sky,'left');
+    const n=logNi(T);
+    const value=T===0?'0':n<0?'＜ 1':Math.pow(10,n).toExponential(2).replace(/e[+](\d+)/,(_,e)=>' × 10'+[...e].map(i=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[i]).join(''));
+    label(T+' K    '+value,344,17,gold,'right');
+    c.setAttribute('aria-label','本征硅载流子浓度估算，'+T+' K 时约 '+value+' 每立方厘米');
+    for(const [v,s] of [[0,'1'],[5,'10⁵'],[10,'10¹⁰'],[15,'10¹⁵']]){
+      g.fillStyle='#244064';g.fillRect(44,Y(v),281,1);label(s,38,Y(v)+4,soft,'right');
+    }
+    for(const t of [0,150,300,450,600])label(t+(t===600?' K':''),X(t),130);
+    g.beginPath();
+    for(let t=1;t<=600;t++)if(logNi(t)>=0)g.lineTo(X(t),Y(logNi(t)));
+    g.lineWidth=2;g.strokeStyle=sky;g.stroke();
+    g.fillStyle=gold;g.fillRect(X(T),26,1,84);
+    if(n>=0){g.beginPath();g.arc(X(T),Y(n),4,0,TAU);g.fill()}
   }
 
   const PHASES = {
     a:{kicker:'阶段 a · 原子电离',title:'金色电子什么时候能离开铜原子？',
-      brief:'铜有 29 个电子。输入能量达到 7.726 eV 时，最外层的金色电子可以脱离，留下 Cu⁺。',
+      brief:'气态铜原子吸收足够的能量后，最外层电子可以脱离，留下 Cu⁺。铜线导电无需先移走这个电子。',
       desc:'先看铜原子最外层的金色亮点，再看能量条。达到金色刻度时，一个电子可以脱离这个孤立的气态原子。',
       points:['四层电子的排布为 2、8、18、1。','移走第一个电子至少需要约 7.726 eV。','原子核不变，剩余 28 个电子，净电荷为 +e。'],
       formula:'Cu(g) → Cu<sup>+</sup>(g) + e<sup>−</sup>'},
-    b:{kicker:'阶段 b · 能带形成',title:'一条能级如何变成一条能带？',
-      brief:'从左往右看。许多原子靠近时，原来的能级分裂成密集的细线，形成能带。两带之间的空白是带隙。',
-      desc:'现在换一组中性原子。把同类原子逐渐靠近，沿着两组彩色线条，看原本分立的能级怎样分裂。',
-      points:['纵向表示能量高低，横向比较原子数。','原子越多，可组合出的电子态就越多。','两条允许带之间若没有可用状态，就形成带隙。'],
-      formula:'孤立原子能级 → 密集能级 → 能带'},
-    c:{kicker:'阶段 c · 导电差异',title:'哪种材料更容易产生电流？',
-      brief:'铜的能带里还有空位。硅中的电子受激进入导带，留下粉色空穴。金刚石带隙更宽，室温下几乎没有自由载流子。',
-      desc:'看中间的硅。电子从价带跃迁到导带，原处留下一个空穴。电子和空穴都能参与导电。',
-      points:['铜的能带部分填充，附近就有可用空态。','硅的带隙约为 1.12 eV，热激发能产生电子和空穴。','金刚石的带隙约为 5.5 eV，室温下热激发很少。'],
-      formula:'带隙 E<sub>g</sub> = 导带底能量 − 价带顶能量'}
+    b:{kicker:'阶段 b · 能带形成',title:'一个能级能分出多少个状态？',
+      brief:'换一组中性原子。每个原子贡献一个同类轨道。观察上方的原子数，再数下方分出的能级。',
+      desc:'这里从中性原子重新开始。原子靠近，原本能量相同的轨道相互作用。沿着金色线条，看一个能级怎样分裂。',
+      points:['先看两个原子，分出的两个状态一个能量低，一个能量高。','原子数加倍，空间态数也加倍。一个空间态最多容纳两个自旋相反的电子。','大量原子组成晶体时，许多紧邻的能级形成一条能带。'],
+      formula:'N 个同类原子轨道 → N 个空间态'},
+    c:{kicker:'阶段 c · 导电差异',title:'反转电压，哪些方向会改变？',
+      brief:'比较带隙，再观察加上电压后的漂移。',desc:'比较带隙，再观察加上电压后的漂移。',
+      points:['铜的能带只被部分填满，附近就有空态，不必先将铜原子电离。','硅的带隙约 1.12 eV。金刚石约 5.5 eV，室温下热激发极少。','电子带负电，漂移方向与电场相反。空穴带正电，漂移方向与电场相同。'],
+      formula:'弱电场下的电流密度　J = q(nμ<sub>n</sub> + pμ<sub>p</sub>)E'}
   };
 
   const stage = document.querySelector('.stage');
@@ -835,6 +984,7 @@
     timeline.setAttribute('aria-valuetext', n + ' 秒，共 ' + TOTAL + ' 秒');
   }
   function updatePhase(p) {
+    fieldBar.hidden=p!=='c';
     const copy = PHASES[p];
     byId('part').textContent = '第 ' + ('abc'.indexOf(p)+1) + ' / 3 阶段';
     byId('brief').innerHTML = copy.brief;
@@ -887,7 +1037,7 @@
       if (loopPhase && (t >= TOTAL || phaseOf(t) !== phase)) t = PH[phase.toUpperCase()];
       else if (t >= TOTAL) t -= TOTAL;
     }
-    if (t !== drawnTime) { render(t); updateUI(t); drawnTime = t; }
+    if (t !== drawnTime) { updateUI(t); render(t); drawnTime = t; }
     requestAnimationFrame(frame);
   }
 
@@ -897,7 +1047,7 @@
   }
 
   btnPlay.addEventListener('click', () => { playing = !playing; syncPlayBtn(); });
-  btnReplay.addEventListener('click', () => { t = 0; playing = true; syncPlayBtn(); });
+  btnReplay.addEventListener('click', () => { fieldBar.querySelector('[data-bias=auto]').click(); t = 0; playing = true; syncPlayBtn(); });
 
   const SPEEDS = [0.5, 1, 1.5, 2];
   let speedIdx = 1;
@@ -952,20 +1102,31 @@
    * ============================================================ */
   const el=byId('element'),energy=byId('energy'),temp=byId('temp');
   const atomLab=byId('atomLab'),bandLab=byId('bandLab');
-  for(const [name,keys] of [['稀有气体',['He','Ne']],['金属',['Cu','Ag','Au']],['半导体材料',['Si','Ge']],['常见掺杂元素',['B','P','As']]]){
+  for(const [name,keys] of [['单电子原子',['H']],['稀有气体',['He','Ne']],['金属',['Cu','Ag','Au']],['半导体材料',['Si','Ge']],['常见掺杂元素',['B','P','As']]]){
     const group=document.createElement('optgroup');group.label=name;
     for(const k of keys)group.append(new Option(ELEMENTS[k].name+'  '+k,k));
     el.append(group);
   }
   el.value='Cu';
+  const contrast=byId('contrast');
+  contrast.innerHTML=el.innerHTML;contrast.value='Ag';
+  function compareAtoms(){
+    byId('ionComparison').innerHTML=[el.value,contrast.value].map((symbol,i)=>{
+      const item=ELEMENTS[symbol];
+      return '<div class="compare-row"><span>'+item.name+' '+symbol+'</span><i><b style="--bar:'+(i?sky:gold)+';width:'+item.ie*4+'%"></b></i><span>'+item.ie.toFixed(3)+' eV</span></div>';
+    }).join('');
+  }
+  contrast.onchange=compareAtoms;
   let material='si',dopant='intrinsic';
   function drawAtomLab(){
     const k=el.value, a=ELEMENTS[k],E=Number(energy.value), ion=E>=a.ie;
+    compareAtoms();
     atom(board(atomLab,true),k,0,E,ion?1:0,true);
     byId('energyOut').textContent=E.toFixed(3)+' eV';
     byId('ionize').textContent=ion?'恢复中性':'达到阈值';
     byId('atomFacts').innerHTML=['质子 '+a.Z,'中子 '+a.N+'（'+k+'-'+(a.Z+a.N)+'）','中性时最外层 '+a.cfg.at(-1),'排布 '+a.cfg.join(' · ')].map(v=>'<span>'+v+'</span>').join('');
     const msg=ion?'达到第一电离能。剩下 '+(a.Z-1)+' 个电子，生成 '+k+'⁺。这里只演示移走第一个电子。':
+      k==='H'?'越亮表示单位体积内找到电子的概率越高。图示基态 1s 电子云的中心截面，a₀ 为玻尔半径。还差 '+(a.ie-E).toFixed(3)+' eV 可电离。':
       '还差 '+(a.ie-E).toFixed(3)+' eV。拖动滑块越过金色刻度，观察最外层电子。';
     byId('atomStatus').textContent=msg;
     atomLab.setAttribute('aria-label',a.name+'，'+a.cfg.join('、')+'。'+msg);
@@ -977,6 +1138,8 @@
     byId('doping').hidden=!si;
     byId('tempOut').textContent=T+' K（'+Math.round(T-273.15)+' °C）';
     const light=si?sky:pink;
+    byId('siCurve').hidden=!si;
+    if(si)plotNi(T);
     let msg;
     if(cu){
       block(20,30,219,176,mint);
@@ -988,12 +1151,12 @@
       txt('金属导体',297,146,13,soft);
       msg='铜的能带只被部分填满。电场可改变电子对相邻状态的占据，使电子产生定向漂移。';
     }else{
-      const bottom=si?166:186,top=si?73:51;
+      const bottom=si?166:186,top=si?166-93*EgSi(T)/EgSi(300):51;
       block(17,12,216,top-12,sky);block(17,bottom,216,224-bottom,gold);
       txt('导带',292,33,16,sky);txt('价带',292,205,16,gold);
-      txt('带隙',292,102,13,soft);txt(si?'1.12 eV':'5.5 eV',292,127,16,light);
+      txt('带隙',292,102,13,soft);txt(si?EgSi(T).toFixed(2)+' eV':'≈5.5 eV',292,127,16,light);
       const n=si&&dopant==='n',p=si&&dopant==='p',doped=n||p;
-      const pairs=si?(T<200?0:Math.min(5,1+Math.floor((T-200)/90))):0;
+      const pairs=si?Math.round(5*clamp((logNi(T)-4)/12)):0;
       const extra=doped?Math.round(3*ease(T,25,180)):0;
       if(doped){
         const y=n?top+19:bottom-19;
@@ -1015,6 +1178,13 @@
     byId('bandStatus').textContent=msg;
     bandLab.setAttribute('aria-label',msg);
   }
+  byId('resetLab').onclick=()=>{
+    el.value='Cu';contrast.value='Ag';energy.value=0;temp.value=300;
+    document.querySelector('[data-mat=si]').click();
+    document.querySelector('[data-d=intrinsic]').click();
+    drawLabs();
+  };
+  byId('hydrogen').onclick=()=>{el.value='H';el.onchange()};
   function drawLabs(){drawAtomLab();drawBandLab()}
   el.onchange=()=>{energy.value=0;drawAtomLab()};
   energy.oninput=drawAtomLab;
@@ -1023,7 +1193,7 @@
     energy.value=Number(energy.value)>=threshold?0:threshold;drawAtomLab();
   };
   temp.oninput=drawBandLab;
-  for(const b of document.querySelectorAll('.choices button'))b.onclick=()=>{
+  for(const b of document.querySelectorAll('.lab .choices button'))b.onclick=()=>{
     for(const btn of b.parentElement.children)btn.setAttribute('aria-pressed',String(btn===b));
     if(b.dataset.mat)material=b.dataset.mat;else dopant=b.dataset.d;
     drawBandLab();
@@ -1043,9 +1213,8 @@
     }
   }
   syncPlayBtn();
-  syncView();
-  render(t);
   updateUI(t);
+  syncView();
   requestAnimationFrame(frame);
 })();
 </script>
