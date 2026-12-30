@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>导线的电阻有多大？ · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+p+p{margin-top:10px}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:20px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.box svg{max-width:420px;margin:0 auto 12px}
+.panel>*+*{margin-top:14px}
+label{cursor:auto}
+input[type=range]{height:40px}
+input[type=number]{min-width:0;width:100%}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.field select{min-width:86px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:500}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .box{padding:14px}
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+ table{font-size:13px}
+}
+
+
+.panel label{margin:12px 0 4px;display:block}
+.panel select,.panel .field{margin:0;width:100%;min-width:0}
+.panel select{font-size:15px}
+.panel .field{grid-template-columns:minmax(0,1fr) 92px}
+.panel .field span{color:var(--cyan);font-size:14px}
+#answer{min-height:110px;overflow-wrap:anywhere}
+#areaText{color:var(--mint)}
+svg text,svg .sub{font-size:20px}
+@media(max-width:900px){.experiment{grid-template-columns:minmax(0,1fr)}.panel{border:0;border-top:1px solid var(--line)}}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-26">‹ 2.6 电路</a><a href="../circuit-switches.html">‹ 电路开关</a><a href="../components/ground.html">地与参考电位 ›</a></nav>
+<header>
+ <div class="kicker">2.6.4 导线 · 图 2-46 · 式 2-5、2-6 · 第 36–38 页</div>
+ <h1>导线的电阻有多大？</h1>
+ <p>导线加长一倍，电阻也加倍。直径加倍呢？选择例题或修改尺寸，观察截面积和电阻怎样一起变化。</p>
+</header>
+
+<div class="choices">
+  <button id="eg7">例 2-7 · 5 mil</button><button id="eg8">例 2-8 · 100 ft 铜线</button><button id="metric">公制 · 1 mm 铜线</button>
+</div>
+<section class="experiment">
+  <div class="stage">
+    <div class="row"><span class="formula" id="equation">R = ρℓ / A</span><span class="small">均匀圆导线 · 直流</span></div>
+    <svg viewBox="0 0 480 234" role="img" aria-label="圆导线的长度、直径和横截面">
+      <defs>
+        <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#903e20"/><stop offset=".29" stop-color="#ffce96"/><stop offset=".65" stop-color="#d07645"/><stop offset="1" stop-color="#6c3123"/>
+        </linearGradient>
+      </defs>
+      <g text-anchor="middle">
+        <path id="dim" stroke="#88b9d8" fill="none" stroke-width="2"/>
+        <text id="lengthText" y="26" class="cool"></text>
+        <path id="metalBody" fill="url(#metal)" stroke="#ffb881"/>
+        <ellipse id="end" cy="127" fill="#ed9761" stroke="#ffd19e" stroke-width="2"/>
+        <path id="projection" fill="none" stroke-dasharray="4 5" stroke="#92bbdf"/>
+        <circle id="face" cx="391" cy="127" r="44" stroke="#ffcb99" stroke-width="2" fill="#c77449"/>
+        <path id="diameter" stroke="#fff" stroke-width="2"/>
+        <text x="391" y="46" class="sub">横截面</text>
+        <text id="dText" x="391" y="214" class="warm"></text>
+      </g>
+    </svg>
+    <div id="answer" aria-live="polite">
+      <div class="value" id="result"></div>
+      <p id="areaText"></p><p id="math"></p>
+    </div>
+    <div class="choices"><button id="twiceL">长度 × 2</button><button id="twiceD">直径 × 2</button><button id="reset">恢复例题</button></div>
+    <small>铜色圆柱用于示意几何关系。为方便阅读，长度与粗细分别缩放，数值以计算结果为准。</small>
+  </div>
+  <div class="panel">
+    <div class="choices"><button id="findR" aria-pressed="true">求电阻 R</button><button id="findP" aria-pressed="false">求电阻率 ρ</button></div>
+    <label for="system">单位制</label>
+    <select id="system"><option value="us">教材 · ft、mil、CM</option><option value="si">公制 · m、mm、mm²</option></select>
+    <label for="gauge">表 2-3 · 常用圆铜线规格（20 °C）</label>
+    <select id="gauge"><option value="">自定义尺寸</option></select>
+    <label for="length">总导线长度 ℓ</label>
+    <div class="field"><input id="length" type="number" step="any" min="0" value="100"><span id="lu">ft</span></div>
+    <label for="size">已知尺寸</label>
+    <select id="size"><option value="d">直径 d</option><option value="a" selected>横截面积 A</option></select>
+    <div class="field"><input id="dimension" aria-label="横截面积或直径" type="number" min="0" step="any" value="810.1"><span id="du">CM</span></div>
+    <label for="rho" id="known">材料电阻率 ρ</label>
+    <div class="field"><input id="rho" type="number" step="any" min="0" value="10.37"><span id="ru">Ω·CM/ft</span></div>
+    <p class="small" id="modeHint"></p>
+  </div>
+</section>
+<section class="explain">
+  <article><h2>式 2-5　为什么 A = d²？</h2><p>直径为 1 mil 的圆面积定义为 1 圆密耳（CM）。用 mil 表示直径时，面积的数值就是直径数值的平方。CM 在这里是面积单位。1 mil = 0.001 in = 0.0254 mm。</p><p>例 2-7 中 0.005 in = 5 mil，所以 A = 25 CM。公制下要用 A = πd²/4，d 用 mm 时 A 用 mm²。</p></article>
+  <article><h2>式 2-6　电阻和电阻率</h2><p>R 是这段导线的电阻，单位为 Ω。ρ 是材料在给定温度下的电阻率。由 R = ρℓ/A 反算得 ρ = RA/ℓ。若用 m、m²，ρ 的单位为 Ω·m。计算器的公制面积用 mm²，电阻率相应采用 Ω·mm²/m。</p><p>例 2-8 用 100 ft、810.1 CM 和 10.37 Ω·CM/ft，得到约 1.280 Ω。若去、回两根同规格导线各长 100 ft，总长应填 200 ft。</p></article>
+</section>
+<details><summary>看懂美国线规 AWG</summary><p>常用 AWG 号数越大，线径越小。同温、同材质、等长时，较细的线电阻更大。下面摘取表 2-3 中几种圆铜线。表值和按例题电阻率计算的结果可能有舍入差异。</p>
+<table><thead><tr><th>AWG</th><th>面积 / CM</th><th>Ω / 1 000 ft</th></tr></thead><tbody id="awg"></tbody></table></details>
+
+<div class="links"><a href="../notes/chapter-02.html">第 2 章笔记 ›</a><a href="../index.html#tools">全部工具 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-26">‹ 2.6 电路</a><a href="../circuit-switches.html">‹ 电路开关</a><a href="../components/ground.html">地与参考电位 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const cm=Math.PI*.0254**2/4;
+const sizes=[[8,16509,.6282],[10,10381,.9989],[12,6529,1.588],[14,4106.8,2.525],[18,1624.3,6.385],[20,1021.5,10.15],[21,810.1,12.80],[22,642.4,16.14],[24,404.01,25.67],[30,100.5,103.2]];
+for(const [g,a,r] of sizes){
+  el('gauge').add(new Option('AWG '+g+'　'+a+' CM',a));
+  el('awg').insertAdjacentHTML('beforeend','<tr><td>'+g+'</td><td>'+a+'</td><td>'+r+'</td></tr>');
+}
+let si=false,area=true,inverse=false;
+const num=(n,p=7)=>String(Number(n.toPrecision(p)));
+const fields=['length','dimension','rho'];
+const L=()=>si ? .3048:1,D=()=>si ? .0254:1,A=()=>si?cm:1,P=()=>A()/L();
+function units(){
+  el('lu').textContent=si?'m':'ft';
+  el('du').textContent=area?(si?'mm²':'CM'):(si?'mm':'mil');
+  el('ru').textContent=inverse?'Ω':si?'Ω·mm²/m':'Ω·CM/ft';
+  el('known').textContent=inverse?'实测电阻 R':'材料电阻率 ρ';
+  el('equation').textContent=inverse?'ρ = RA / ℓ':'R = ρℓ / A';
+  el('modeHint').textContent=inverse?'输入该段导线的实测电阻。改变线长或面积时保持实测电阻不变，反推材料电阻率。':'默认采用例 2-8 的铜电阻率，选择线规会恢复此值。可按材料和温度修改。';
+  el('findR').setAttribute('aria-pressed',String(!inverse));
+  el('findP').setAttribute('aria-pressed',String(inverse));
+  el('twiceL').hidden=el('twiceD').hidden=inverse;
+  el('size').value=area?'a':'d';
+  el('system').value=si?'si':'us';
+}
+function inputs(){
+  const [length,size,known]=fields.map(id=>el(id).valueAsNumber);
+  const a=area?size/A():(size/D())**2;
+  const d=Math.sqrt(a);
+  const l=length/L(),p=inverse?known*a/l:known/P();
+  const r=inverse?known:p*l/a;
+  return {a,d,l,p,r,ok:[size,a,d,l,p,r,p*l,a*cm,d*.0254,l*.3048,p*cm/.3048].every(x=>x>0&&Number.isFinite(x))};
+}
+function draw(){
+  const {a,d,l,p,r,ok}=inputs();
+  el('answer').previousElementSibling.style.display=ok?'block':'none';
+  el('twiceD').disabled=el('twiceL').disabled=!ok;
+  el('areaText').textContent=el('math').textContent='';
+  if(!ok){el('result').textContent='请输入计算范围内的正数。';return}
+  const x=106+167*(l/(l+42)),radius=10+46*(d/(d+25));
+  el('dim').setAttribute('d','M25 67V37m0 9H'+x+'v-9m0 9v21');
+  el('lengthText').setAttribute('x',Math.max(112,(25+x)/2));
+  el('lengthText').textContent='ℓ = '+num(l*L(),5)+' '+el('lu').textContent;
+  el('metalBody').setAttribute('d','M25 '+(127-radius)+'H'+x+'v'+2*radius+'H25a14 '+radius+' 0 0 1 0 '+(-2*radius)+'Z');
+  el('end').setAttribute('cx',x);
+  el('end').setAttribute('rx',radius*.32);
+  el('end').setAttribute('ry',radius);
+  el('projection').setAttribute('d','M'+x+' '+(127-radius)+'H391M'+x+' '+(127+radius)+'H391');
+  el('face').setAttribute('r',radius);
+  el('diameter').setAttribute('d','M'+(391-radius)+' 127h'+2*radius);
+  const diam='d = '+num(d*D(),5)+(si?' mm':' mil');
+  el('dText').textContent=diam;
+  el('dText').setAttribute('textLength',Math.min(170,diam.length*11));
+  el('result').textContent='R ≈ '+(r>=.001&&r<1e6?r.toPrecision(6):num(r,6))+' Ω';
+  el('areaText').textContent=diam+'　 A ≈ '+num(a*A())+(si?' mm²':' CM');
+  el('math').textContent='R ≈ '+num(p*P())+' × '+num(l*L())+' / '+num(a*A())+' Ω';
+  if(inverse){
+    const unit=si?' Ω·mm²/m':' Ω·CM/ft';
+    el('result').textContent='ρ ≈ '+num(p*P())+unit;
+    el('math').textContent='ρ ≈ '+num(r)+' × '+num(a*A())+' / '+num(l*L())+unit;
+  }
+}
+function assign(l,a,p){
+  units();
+  el('length').value=num(l*L(),14);
+  el('dimension').value=num(area?a*A():Math.sqrt(a)*D(),14);
+  el('rho').value=num(inverse?p*l/a:p*P(),14);
+  draw();
+}
+function example(which){
+  inverse=false;
+  si=which==='metric';
+  area=which==='eg8';
+  el('gauge').value=area?'810.1':'';
+  assign(si?1/.3048:100,si?1/.0254**2:area?810.1:25,10.37);
+}
+for(const id of ['eg7','eg8','metric','reset'])el(id).onclick=()=>example(id==='reset'?'eg8':id);
+for(const id of fields)el(id).oninput=()=>{
+  if(id==='dimension'||(id==='rho'&&!inverse))el('gauge').value='';
+  draw();
+};
+function changeUnits(){
+  const {l,a,p,ok}=inputs();
+  if(!ok){units();return}
+  si=el('system').value==='si';
+  area=el('size').value==='a';
+  assign(l,a,p);
+}
+el('size').onchange=el('system').onchange=changeUnits;
+function switchMode(next){
+  if(inverse===next)return;
+  const {l,a,p,ok}=inputs();
+  inverse=next;
+  if(ok)assign(l,a,p);
+  else{units();el('rho').value='';draw()}
+}
+el('findR').onclick=()=>switchMode(false);
+el('findP').onclick=()=>switchMode(true);
+el('gauge').onchange=()=>{
+  if(!el('gauge').value)return;
+  const {l,r}=inputs();
+  const length=l>0&&Number.isFinite(l)?l:100;
+  const a=Number(el('gauge').value);
+  assign(length,a,inverse&&r>0&&Number.isFinite(r)?r*a/length:10.37);
+};
+el('twiceL').onclick=()=>{const {l,a,p}=inputs();assign(l*2,a,p)};
+el('twiceD').onclick=()=>{const {l,a,p}=inputs();el('gauge').value='';assign(l,a*4,p)};
+example('eg8');
+
+
+</script>
+</body>
+</html>

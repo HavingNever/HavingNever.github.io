@@ -152,6 +152,8 @@
     .brand svg {width:41px}
     summary h2 {font-size:15px}
   }
+  @keyframes switchBlade {0%,30%{transform:rotate(0)}70%,100%{transform:rotate(42deg)}}
+  .blade {transform-origin:53px 36px;animation:switchBlade 1.4s ease-in-out infinite alternate}
   @keyframes turn {to{transform:rotate(360deg)}}
   @keyframes water {to{transform:translateY(-9px) rotate(7deg)}}
   @keyframes pulse {to{opacity:.55;transform:scale(1.13)}}
@@ -225,7 +227,7 @@
       </div>
     </details>
     <details class="chapter" id="chapter-2" open>
-      <summary><h2><span>第 2 章</span>电压、电流和电阻</h2><span class="count">20 项</span></summary>
+      <summary><h2><span>第 2 章</span>电压、电流和电阻</h2><span class="count">25 项</span></summary>
       <div class="sections">
       <section class="topic">
         <h3><b>2.1</b>原子结构</h3>
@@ -467,6 +469,36 @@
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-33</span>
             <span class="label">电位器与变阻器<small>拖动滑片，比较分压和限流。</small></span>
             <span class="symbol">R₁₃　R₂₃</span>
+          </a>
+        </div>
+      </section>
+      <section class="topic" id="section-26">
+        <h3><b>2.6</b>电路</h3>
+        <div>
+          <a class="entry card" data-type="animations" data-numbers="图2-37 图2-38 图2-39" data-keywords="2.6.1 2.6.2 电源 负载 导线 电流方向 电子漂移 电路组成 原理图 闭合电路 开路电路 开合电路 断路 短路" href="circuit-switches.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>图 2-37</span>
+            <span class="label">基本电路与电流方向<small>33 秒 · 3 个阶段 · 比较通路和开路</small></span>
+            <span class="thumb"><svg viewBox="0 0 156 72" aria-hidden="true" fill="none" stroke="#bcd7f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M28 31V14H128V58H28V41M18 31H38M23 41H33"/><circle cx="128" cy="36" r="12" fill="#ffda82"/><path d="M120 28l16 16m0-16l-16 16" stroke="#80512c"/><path class="motion charge" stroke="#ffda82" d="M70 14H83l-5 -4m5 4l-5 4"/></svg></span>
+          </a>
+          <a class="entry card" data-type="animations" data-numbers="图2-40 图2-41 图2-42 图2-43" data-keywords="2.6.3 SPST SPDT DPST DPDT PB NOPB NCPB 单掷 双掷 按钮开关 旋钮 旋转开关 机械联动 拨杆 翘板" href="circuit-switches.html?part=b">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>图 2-41</span>
+            <span class="label">七种机械开关<small>单刀与双刀、常开与常闭按钮、六档旋转开关</small></span>
+            <span class="thumb"><svg viewBox="0 0 156 72" aria-hidden="true" fill="none" stroke="#bcd7f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 36H53M100 18H142M100 54H142"/><path class="motion blade" stroke="#74e3c2" stroke-width="3" d="M53 36L100 18"/><g fill="#132b42"><circle cx="53" cy="36" r="4"/><circle cx="100" cy="18" r="4"/><circle cx="100" cy="54" r="4"/></g></svg></span>
+          </a>
+          <a class="entry card" data-type="animations" data-numbers="图2-44 图2-45" data-keywords="2.6.3 BJT FET MOSFET 双极型晶体管 场效应晶体管 半导体开关 三极管 栅极 基极 电流驱动 电压驱动 保护 熔断器 断路器" href="circuit-switches.html?part=c">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>图 2-44</span>
+            <span class="label">晶体管开关<small>比较 NPN、NMOS 和等效机械触点</small></span>
+            <span class="thumb"><svg viewBox="0 0 156 72" aria-hidden="true" fill="none" stroke="#bcd7f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="83" cy="36" r="28"/><path d="M25 36H72M72 20V52M72 31L97 17V4M72 41L97 54V68"/><path d="M96 54l-10 -1 4 -8z" fill="#ffda82" stroke="#ffda82"/><circle class="motion charge" cx="46" cy="36" r="3" stroke="#74e3c2" fill="#74e3c2"/></svg></span>
+          </a>
+          <a class="entry card" data-type="formulas" data-tool data-numbers="式2-5 式2-6 图2-46" data-keywords="2.6.4 电阻率 导线电阻公式 圆密耳 密尔 mil CM 表2-3 例2-7 例2-8 铜线 ρ R=ρl/A A=d² 线径" href="formulas/2-06-wire-resistance.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>式 2-6</span>
+            <span class="label">导线电阻计算器<small>式 2-5 · 直径、横截面积与美国线规 AWG</small></span>
+            <span class="symbol">R = ρℓ / A</span>
+          </a>
+          <a class="entry card" data-type="quantities" data-numbers="图2-47 图2-48" data-keywords="2.6.5 参考地 机壳地 大地 公共地 GND COM 接地 底盘地 保护地 参考点 0V" href="components/ground.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2V12M4 12H20M7 16H17M10 20H14"/></svg>图 2-47</span>
+            <span class="label">地与参考电位<small>三种地符号 · 切换参考点，读出节点电压</small></span>
+            <span class="symbol">GND　0 V</span>
           </a>
         </div>
       </section>

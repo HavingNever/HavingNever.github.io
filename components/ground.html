@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电路中的地是什么？ · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+p+p{margin-top:10px}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:20px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.box svg{max-width:420px;margin:0 auto 12px}
+.panel>*+*{margin-top:14px}
+label{cursor:auto}
+input[type=range]{height:40px}
+input[type=number]{min-width:0;width:100%}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.field select{min-width:86px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:500}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .box{padding:14px}
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+ table{font-size:13px}
+}
+
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three svg{max-width:164px}
+.stage svg{max-width:490px;margin:auto}
+.stage svg text{font-size:19px}
+@media(max-width:720px){.three{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-26">‹ 2.6 电路</a><a href="../formulas/2-06-wire-resistance.html">‹ 导线电阻</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></nav>
+<header>
+ <div class="kicker">2.6.5 地 · 图 2-47、2-48 · 第 38 页</div>
+ <h1>电路中的地是什么？</h1>
+ <p>电压总是两个点之间的差。选一个点作 0 V，就能给其他节点标出相对于它的电压。换个参考点，看看灯泡两端的电压会不会变。</p>
+</header>
+
+<section class="experiment">
+  <div class="stage">
+    <svg viewBox="0 0 400 274" role="img" aria-label="12 V 电源接灯泡，比较不同参考点下的电压">
+      <defs><radialGradient id="glow"><stop stop-color="#f5ab37" stop-opacity=".6"/><stop offset="1" stop-color="#f5ab37" stop-opacity="0"/></radialGradient></defs>
+      <g class="wire">
+        <path d="M66 121V60H321V105M321 157V208M66 208V139M42 121H90M54 139H78"/>
+        <path id="return" d="M66 208H321"/>
+        <path id="ref" d="M189 208v23m-17 0h34l-17 23z" stroke="#74e3c2"/>
+      </g>
+      <circle cx="321" cy="131" r="52" fill="url(#glow)"/>
+      <circle cx="321" cy="131" r="26" fill="#ffda82" stroke="#fff4ba" stroke-width="2"/>
+      <path d="M304 114l34 34m-34 0l34 -34" stroke="#754821" stroke-width="3"/>
+      <circle cx="66" cy="60" r="5" fill="#74e3c2"/><circle cx="66" cy="208" r="5" fill="#74e3c2"/>
+      <g text-anchor="middle">
+        <text x="28" y="115" class="warm">+</text><text x="28" y="151" class="warm">−</text>
+        <text x="126" y="137">12 V</text><text x="245" y="137" class="warm">灯泡</text>
+        <text id="a" x="83" y="36" class="cool"></text><text id="b" x="83" y="248" class="cool"></text>
+        <text x="312" y="37" class="warm">I →</text><text x="287" y="242" class="warm" id="back">← I</text>
+      </g>
+    </svg>
+    <p class="small" id="guide"></p>
+  </div>
+  <div class="panel">
+    <h2>选择 0 V 参考点</h2>
+    <div class="choices"><button id="neg" aria-pressed="true">B · 电源负极</button><button id="pos" aria-pressed="false">A · 电源正极</button></div>
+    <div class="small">灯两端的电压 V<sub>AB</sub></div>
+    <div class="value" aria-live="polite" id="diff"></div>
+    <p class="reading">参考点只改变电压的标注。电路连接和电源极性没有改变，灯的亮度和电流方向保持不变。</p>
+    <button id="simplify" aria-pressed="false">用同名地符号替代回线</button>
+  </div>
+</section>
+<h2 class="group">图 2-47　读懂三种地符号</h2>
+<div class="three">
+  <article class="box">
+    <svg viewBox="0 0 160 110" role="img" aria-label="大地符号"><path class="wire" d="M80 10V59M38 59H122M51 74H109M65 89H95"/></svg>
+    <h2>大地 · Earth</h2><p>三条逐渐缩短的横线。图纸中可表示与大地的连接，有时也用来表示电路参考地，需结合标注判断。</p>
+  </article>
+  <article class="box">
+    <svg viewBox="0 0 160 110" role="img" aria-label="机壳地符号"><path class="wire" d="M80 10V59M48 59H119M52 59L37 88M84 59L69 88M116 59L101 88"/></svg>
+    <h2>机壳地 · Chassis</h2><p>横线下面有斜线，表示连接金属机壳或底盘。机壳是否与保护地、信号地相连，要看实际接线。</p>
+  </article>
+  <article class="box">
+    <svg viewBox="0 0 160 110" role="img" aria-label="参考地符号"><path class="wire" d="M80 10V52M42 52H118L80 96Z"/></svg>
+    <h2>参考地 · GND / COM</h2><p>空心倒三角常表示电路公共参考点。电池供电的独立电路可以有自己的 0 V，整个回路可以相对于大地悬浮。</p>
+  </article>
+</div>
+<details><summary>为什么两个地符号之间没有画线？</summary><p>同一电路中，同名的地通常代表同一节点。电流仍要沿实际的导电路径回到电源。模拟地、数字地、保护地等不同网络是否共接，要看图中明确的连接。不能仅凭 0 V 标记就断定某个点可以安全触碰。</p></details>
+
+<div class="links"><a href="../notes/chapter-02.html">第 2 章笔记 ›</a><a href="../index.html#tools">全部工具 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-26">‹ 2.6 电路</a><a href="../formulas/2-06-wire-resistance.html">‹ 导线电阻</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+
+let positive=false,compact=false;
+function draw(){
+  el('neg').setAttribute('aria-pressed',String(!positive));
+  el('pos').setAttribute('aria-pressed',String(positive));
+  el('simplify').setAttribute('aria-pressed',String(compact));
+  el('simplify').textContent=compact?'画出完整回线':positive?'切回负极参考并省略回线':'用同名地符号替代回线';
+  el('a').textContent=positive?'A　0 V':'A　+12 V';
+  el('b').textContent=positive?'B　−12 V':'B　0 V';
+  el('diff').textContent=positive?'0 − (−12) = 12 V':'12 − 0 = 12 V';
+  el('guide').textContent=compact?'两处 GND 都连接到 B。回流导线在图中省略，实际的回路仍然完整。':positive?'以 A 为参考，B 点的电势比 A 点低 12 V。':'以 B 为参考，A 点的电势比 B 点高 12 V。';
+  el('ref').setAttribute('d',compact?'M66 208v17m-14 0h28l-14 17zM321 208v17m-14 0h28l-14 17z':positive?'M192 60v21m-15 0h30l-15 19z':'M189 208v23m-17 0h34l-17 23z');
+  el('return').style.visibility=compact?'hidden':'visible';
+  el('back').textContent=compact?'GND':'← I';
+  el('back').setAttribute('x',compact?259:287);
+  el('b').textContent=compact?'B · GND　0 V':positive?'B　−12 V':'B　0 V';
+  el('b').setAttribute('x',compact?157:83);
+}
+el('neg').onclick=()=>{positive=false;compact=false;draw()};
+el('pos').onclick=()=>{positive=true;compact=false;draw()};
+el('simplify').onclick=()=>{compact=!compact;positive=false;draw()};
+draw();
+
+</script>
+</body>
+</html>

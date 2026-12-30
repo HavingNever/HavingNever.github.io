@@ -19,6 +19,9 @@
 | [式 2-4](formulas/2-04-conductance.html) | G = 1/R，双向换算、倍数与倒数曲线 |
 | [固定电阻](components/fixed-resistors.html) · [可变电阻](components/variable-resistors.html) | 图 2-23 至 2-26 的外形、剖面和图 2-33 至 2-36 的接法、特性及传感器 |
 | [工具](index.html#tools) · [色环电阻计算器](tools/resistor-colors.html) | 按四环或五环计算阻值、公差和范围，可把结果传入电导实验 |
+| [基本电路](circuit-switches.html) · [机械开关](circuit-switches.html?part=b) · [晶体管开关](circuit-switches.html?part=c) | 2.6 电路的三个动画阶段。手动选择七种机械开关、NPN 或 NMOS，观察电流与灯泡 |
+| [式 2-5、2-6](formulas/2-06-wire-resistance.html) | 圆导线截面积与电阻计算器，支持 AWG、英制和公制 |
+| [地与参考电位](components/ground.html) | 图 2-47、2-48 的地符号、节点电压与回流路径 |
 | [式 3-1 至 3-3](formulas/3-01-ohms-law.html) | 欧姆定律和电流随电压变化的图线 |
 | [式 4-1、4-3](formulas/4-03-power.html) | 电功率 P = W/t = VI，恒定直流下的累计能量 |
 | [第 2 章](notes/chapter-02.html) · [Markdown](notes/chapter-02.md) | 电压、电流和电阻，物理量对照表与联动实验 |
@@ -43,6 +46,8 @@
 - 章节笔记用 `notes/chapter-XX.md` 记录，更新时同步同名 HTML 阅读页和相关链接。站点使用 `.nojekyll`，直接发布静态文件。
 
 ## 原理动画
+
+- 2.6 的机械开关与晶体管入口会循环演示对应阶段。操作开关后保持手动状态，选择“自动演示”恢复播放。按住常开或常闭按钮，松手自动复位。图上的速度用于示意。
 
 - 图 2-1 在 19 秒进入能带对比，24 秒切换到漂移演示。可选断开、正接、反接，或返回自动演示。实验区可切换氢的 1s 电子云，查看硅的温度曲线。图中仅带隙比较使用共同纵轴比例。
 - 图 2-7 用 H₃O⁺ 表示水合质子。图 2-10 外电路的金色箭头表示常规电流，蓝色电子向相反方向漂移。
