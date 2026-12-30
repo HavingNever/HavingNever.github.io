@@ -71,6 +71,7 @@
   [data-type="animations"] {--tint:var(--cyan)}
   [data-type="quantities"] {--tint:var(--green)}
   [data-type="formulas"] {--tint:var(--gold)}
+  [data-type="tools"] {--tint:#ffb48e}
   [data-type="notes"] {--tint:var(--violet)}
   .thumb,.symbol {width:156px;flex:none;margin-left:auto;text-align:center}
   .thumb {border-radius:9px;background:radial-gradient(ellipse,#163554,#081326);overflow:hidden}
@@ -136,8 +137,12 @@
     summary h2 {font-size:16px;gap:9px}
     .count {font-size:12px}
   }
+  @media(max-width:390px) {
+    .filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
+    .filters button {font-size:14px;padding:8px 0}
+  }
   @media(max-width:370px) {
-    .filters button {font-size:12px}
+    .filters button {font-size:13px}
     .thumb,.symbol {width:94px}
     .count {display:none}
     summary::after {margin-left:auto}
@@ -199,6 +204,7 @@
         <button id="formulas" aria-pressed="false">公式实验</button>
         <button id="quantities" aria-pressed="false">物理量与单位</button>
         <button id="notes" aria-pressed="false">章节笔记</button>
+        <button id="tools" aria-pressed="false">工具</button>
       </div>
       <button id="expandAll"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8l6-5 6 5M6 16l6 5 6-5"/></svg><span>全部展开</span></button>
     </div>
@@ -219,7 +225,7 @@
       </div>
     </details>
     <details class="chapter" id="chapter-2" open>
-      <summary><h2><span>第 2 章</span>电压、电流和电阻</h2><span class="count">11 项</span></summary>
+      <summary><h2><span>第 2 章</span>电压、电流和电阻</h2><span class="count">20 项</span></summary>
       <div class="sections">
       <section class="topic">
         <h3><b>2.1</b>原子结构</h3>
@@ -256,9 +262,14 @@
           </a>
         </div>
       </section>
-      <section class="topic">
+      <section class="topic" id="section-22">
         <h3><b>2.2</b>电荷</h3>
         <div>
+          <a class="entry card" data-type="quantities" data-numbers="图2-5 图2-6" data-keywords="物理量 电路符号 质子 电子 离子 电场力 牛顿 N 电场强度 E 正负 元电荷 距离 库仑定律" href="components/symbols.html#charge">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-5</span>
+            <span class="label">电荷符号、电场与受力方向</span>
+            <span class="symbol">Q₁　Q₂　F</span>
+          </a>
           <a class="entry card" data-type="quantities" data-keywords="Q 电荷 单位换算" href="quantities/charge.html">
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM7 5v6m5-6v4m5-4v6"/></svg>物理量</span>
             <span class="label">电荷量与库仑</span>
@@ -319,9 +330,19 @@
           </a>
         </div>
       </section>
-      <section class="topic">
+      <section class="topic" id="section-23">
         <h3><b>2.3</b>电压</h3>
         <div>
+          <a class="entry card" data-type="quantities" data-keywords="V 电势差 单位换算 mV kV" href="quantities/voltage.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM7 5v6m5-6v4m5-4v6"/></svg>物理量</span>
+            <span class="label">电压与伏特</span>
+            <span class="symbol">1 V = 1 J/C</span>
+          </a>
+          <a class="entry card" data-type="quantities" data-numbers="图2-8 图2-9 图2-11 图2-12 图2-13 图2-14 图2-15" data-keywords="物理量 电路符号 电压表 电动势 电势 电池容量 Ah 安时 电压源 串联 并联 热电偶 太阳能 燃料电池 发电机 稳压电源 压电传感器" href="components/symbols.html#voltage">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-8</span>
+            <span class="label">电压源符号与端子极性<small>电池、直流电压源、交流电压源与输出特性</small></span>
+            <span class="symbol">Vₛ　＋　−　∿</span>
+          </a>
           <a class="entry card" data-type="quantities" data-keywords="W 功 单位换算" href="quantities/energy.html">
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM7 5v6m5-6v4m5-4v6"/></svg>物理量</span>
             <span class="label">能量与焦耳</span>
@@ -399,9 +420,14 @@
           </a>
         </div>
       </section>
-      <section class="topic">
+      <section class="topic" id="section-24">
         <h3><b>2.4</b>电流</h3>
         <div>
+          <a class="entry card" data-type="quantities" data-numbers="图2-16 图2-17 图2-18 图2-19 图2-20 图2-21" data-keywords="物理量 电路符号 电流表 电流源 电流方向 时间 t 秒 平均电流 晶体管" href="components/symbols.html#current">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-19</span>
+            <span class="label">电流源符号与电流方向<small>约定电流、电子漂移与恒流特性</small></span>
+            <span class="symbol">Iₛ　↑　e⁻</span>
+          </a>
           <a class="entry card" data-type="quantities" data-keywords="I 单位换算" href="quantities/current.html">
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM7 5v6m5-6v4m5-4v6"/></svg>物理量</span>
             <span class="label">电流与安培</span>
@@ -411,6 +437,36 @@
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>式 2-3</span>
             <span class="label">通过导线截面的电荷量</span>
             <span class="symbol">I = Q / t</span>
+          </a>
+        </div>
+      </section>
+      <section class="topic" id="section-25">
+        <h3><b>2.5</b>电阻</h3>
+        <div>
+          <a class="entry card" data-type="quantities" data-numbers="图2-22" data-keywords="欧姆 西门子 kΩ MΩ 电阻符号 电路符号 单位换算 电阻与欧姆" href="quantities/resistance.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-22</span>
+            <span class="label">电阻与电导的符号和单位</span>
+            <span class="symbol">Ω　⇄　S</span>
+          </a>
+          <a class="entry card" data-type="formulas" data-numbers="式2-4" data-tool data-keywords="电导实验 西门子 R=1/G G=1/R 电阻计算 换算工具" href="formulas/2-04-conductance.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>式 2-4</span>
+            <span class="label">电阻与电导互算</span>
+            <span class="symbol">G = 1 / R</span>
+          </a>
+          <a class="entry card" data-type="quantities" data-numbers="图2-23 图2-24 图2-25 图2-26 图2-31 图2-32" data-keywords="金属膜 碳膜 碳质合成 陶瓷 网络 阵列 电阻类型 直插 贴片 表贴 SMD" href="components/fixed-resistors.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-23</span>
+            <span class="label">固定电阻的类型与结构<small>图 2-24 剖面、薄膜与绕线电阻、贴片标记</small></span>
+            <span class="symbol">R　／　103</span>
+          </a>
+          <a class="entry card" data-type="tools" data-numbers="图2-27 图2-28 图2-29 图2-30" data-keywords="表2-1 表2-2 颜色 色码 阻值计算 色环电阻计算工具 金 银 倍率" href="tools/resistor-colors.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h14v20H5zM8 6h8v3H8zM9 13h.5m5 0h.5m-6 4h.5m5 0h.5"/></svg>工具</span>
+            <span class="label">色环电阻计算器<small>四环、五环 · 标称阻值、公差与允许范围</small></span>
+            <span class="symbol"><svg aria-hidden="true" style="display:block;width:100%" viewBox="0 0 156 46"><path d="M1 23H155" stroke="#bfd3eb" stroke-width="4"/><rect x="22" y="7" width="112" height="32" fill="#edc58e" rx="10"/><path d="M39 7v32" stroke="#ffdc2f" stroke-width="9"/><path d="M61 7v32" stroke="#8041aa" stroke-width="9"/><path d="M83 7v32" stroke="#df3726" stroke-width="9"/><path d="M116 7v32" stroke="#b58a25" stroke-width="9"/></svg></span>
+          </a>
+          <a class="entry card" data-type="quantities" data-numbers="图2-33 图2-34 图2-35 图2-36" data-keywords="可变电阻 电路符号 分压器 滑动变阻器 非线性 热敏 光敏 应变片 传感器" href="components/variable-resistors.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l2 -5 4 10 4 -10 2 5h4"/></svg>图 2-33</span>
+            <span class="label">电位器与变阻器<small>拖动滑片，比较分压和限流。</small></span>
+            <span class="symbol">R₁₃　R₂₃</span>
           </a>
         </div>
       </section>
@@ -525,8 +581,8 @@ function render(){
       for(const row of topic.querySelectorAll('[data-type]')){
         const match=numbered
           ? normalize(row.querySelector('.kind').textContent)===term || row.dataset.numbers?.split(' ').includes(term)
-          : !term||byChapter||byTopic||normalize(row.textContent+' '+(row.dataset.keywords||'')).includes(term);
-        row.hidden=!(match&&(type==='all'||type===row.dataset.type));
+          : !term||byChapter||byTopic||normalize(row.textContent+' '+(row.dataset.keywords||'')+' '+(row.dataset.numbers||'')).includes(term);
+        row.hidden=!(match&&(type==='all'||type===row.dataset.type||(type==="tools"&&row.hasAttribute("data-tool"))));
         if(!row.hidden)count++;
       }
       topic.hidden=count===before;
@@ -558,6 +614,12 @@ function route(){
   }
   type=buttons.some(b=>b.id===id)?id:'all';
   render();
+  const section=document.getElementById(id);
+  if(section?.classList.contains('topic')){
+    section.closest('.chapter').open=true;
+    section.scrollIntoView();
+    return;
+  }
   const chapter=chapters.find(c=>c.id===id);
   if(chapter){
     chapter.open=true;

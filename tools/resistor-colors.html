@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>色环计算器 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel>*+*{margin-top:14px}
+label{cursor:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:500}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+ table{font-size:13px}
+}
+
+.instrument{border:1px solid #2a4262;border-radius:20px;overflow:hidden;background:#0e1c33}
+.top{display:grid;grid-template-columns:1.55fr 1fr}
+.stage{justify-content:center;text-align:center}
+#sequence{color:var(--wire);font-size:16px;letter-spacing:.1em}
+#marks text{font-size:22px}
+.panel>*+*{margin-top:5px}
+.panel a{display:inline-block;font-size:14px;padding:8px 0}
+#tolerance{color:var(--mint);font-size:.77em;white-space:nowrap}
+#bounds{font-size:18px;color:var(--text);font-weight:600}
+#selectors{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding:20px 24px}
+#selectors label{margin:0;color:var(--muted);font-size:14px;cursor:pointer}
+#selectors select{min-width:0;width:100%;margin-top:6px;padding:8px}
+.swatch{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:7px;border-radius:50%;box-shadow:0 0 0 1px #ffffff57}
+@media(max-width:850px){
+ #selectors{display:flex;flex-direction:column;gap:7px;padding:13px 18px}
+ #selectors label{display:grid;grid-template-columns:auto 1fr 53%;align-items:center}
+ #selectors select{margin:0}
+ .top{grid-template-columns:1fr}
+ .stage svg{max-width:480px;margin:auto}
+ .panel{border:0;border-top:1px solid var(--line);text-align:center;padding:12px}
+ .reading{padding-top:6px}
+ .panel a{padding:4px 0}
+}
+@media(max-width:480px){
+ .choices button{font-size:13px;padding:6px 8px}
+ #selectors{padding:12px}
+ #selectors label{font-size:13px}
+ #selectors select{font-size:15px}
+ #sequence{font-size:14px}
+ .stage{padding:8px}
+ #bounds{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../components/fixed-resistors.html">‹ 固定电阻</a><a rel="next" href="../components/variable-resistors.html">可变电阻 ›</a></nav>
+<header>
+  <div class="kicker">2.5 电阻 · 图 2-27、2-29 · 表 2-1、2-2 · 第 28–30 页</div>
+  <h1>色环电阻计算器</h1>
+  <p>先把间距较大的公差环放在右边，从左向右读。选择环数，再逐环选择颜色，电阻图和计算过程会一起更新。</p>
+</header>
+<div class="choices" aria-label="色环数量" role="group">
+  <button id="four" aria-pressed="true">四环 · 两位有效数字</button>
+  <button id="five" aria-pressed="false">五环 · 三位有效数字</button>
+</div>
+<section class="instrument">
+  <div class="top">
+    <div class="stage">
+      <svg viewBox="0 0 540 192" id="resistor" role="img" aria-label="色环电阻">
+        <defs>
+          <linearGradient id="metal" x2="0" y2="1">
+            <stop stop-color="#64798e"/><stop offset=".35" stop-color="#edf6fe"/><stop offset="1" stop-color="#536578"/>
+          </linearGradient>
+          <linearGradient id="sheen" x2="0" y2="1">
+            <stop stop-color="#221402" stop-opacity=".34"/><stop offset=".26" stop-color="white" stop-opacity=".34"/>
+            <stop offset=".46" stop-color="white" stop-opacity="0"/><stop offset=".81" stop-color="#110e12" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#060915" stop-opacity=".52"/>
+          </linearGradient>
+          <path id="body" d="M92 49Q77 49 77 76V116Q77 143 92 143H132C152 143 151 133 178 133H362C389 133 388 143 408 143H448Q463 143 463 116V76Q463 49 448 49H408C388 49 389 59 362 59H178C151 59 152 49 132 49Z"/>
+          <clipPath id="outline"><use href="#body"/></clipPath>
+        </defs>
+        <rect x="3" y="89" width="534" height="14" rx="7" fill="url(#metal)"/>
+        <use href="#body" id="ceramic" fill="#ecc68f"/>
+        <g id="stripes" clip-path="url(#outline)"></g>
+        <use href="#body" fill="url(#sheen)"/>
+        <g id="marks" text-anchor="middle"></g>
+      </svg>
+      <div id="sequence"></div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="small">标称阻值与公差</div>
+      <div class="value"><span id="nominal"></span> <span id="tolerance"></span></div>
+      <p id="math"></p>
+      <div class="reading"><span class="small">允许范围</span><p id="bounds"></p></div>
+      <a id="toG" href="../formulas/2-04-conductance.html">用这个阻值计算电导 ›</a>
+    </div>
+  </div>
+  <div id="selectors"></div>
+</section>
+<h2 class="group">用书里的例子试一试</h2>
+<div class="choices" id="samples">
+  <button data-example="1,0,1,10">棕 黑 棕 金</button>
+  <button data-example="2,7,10,11">红 紫 金 银</button>
+  <button data-example="2,7,0,10,2">红 紫 黑 金 红</button>
+  <button data-example="4,0,2,0,1">黄 黑 红 黑 棕</button>
+  <button data-example="3,3,2,3,5">橙 橙 红 橙 绿</button>
+</div>
+<section class="explain">
+  <article><h2>金色和银色怎样读？</h2><p>看所在的位置。用作倍率时，金色乘 0.1，银色乘 0.01。作为最后的公差环时，金色表示 ±5%，银色表示 ±10%。</p></article>
+  <article><h2>怎样核对实测值？</h2><p>上、下限分别为 R × (1 + 公差) 和 R × (1 − 公差)。例如 100 Ω ±5% 的范围是 95–105 Ω。这里只计算标称值与公差，不包含温度与仪表误差。</p></article>
+</section>
+<details><summary>展开颜色对照表</summary>
+  <table><thead><tr><th>颜色</th><th>数字</th><th>倍率</th><th>公差</th></tr></thead><tbody id="codes"></tbody></table>
+  <p>表 2-1 的四环例子用金、银表示公差，表 2-2 的五环例子用棕、红、绿、蓝、紫。计算器在两种模式下都列出这七种公差色。</p>
+  <p>四环读两位数字，五环读三位数字，再乘倍率。首位不选黑色。单独一条黑环通常标记零欧姆跳线，不按四环或五环解码。遇到特殊标记请核对元件资料。</p>
+</details>
+<div class="links"><a href="../index.html#tools">全部工具 ›</a><a href="../components/fixed-resistors.html#markings">贴片电阻的数字标签 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../components/fixed-resistors.html">‹ 固定电阻</a><a rel="next" href="../components/variable-resistors.html">可变电阻 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const colors=['黑','棕','红','橙','黄','绿','蓝','紫','灰','白','金','银'];
+const paint=['#151519','#884421','#e4312b','#ff851e','#ffdb27','#129653','#1863c8','#8242ba','#878991','#fcfcf8','#d6a53c','#c7d0de'];
+const digits=[0,1,2,3,4,5,6,7,8,9];
+const tolerance={1:1,2:2,5:0.5,6:0.25,7:0.1,10:5,11:10};
+const memory={4:[4,7,2,10],5:[2,7,0,10,2]};
+const power=i=>i===10?-1:i===11?-2:i;
+const factor=i=>10**power(i);
+const compact=i=>i>3&&i<10?'× 10'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[i]:times(i);
+const times=i=>'× '+factor(i).toLocaleString('en-US',{maximumFractionDigits:2});
+const swatch=i=>'<span class="swatch" aria-hidden="true" style="background:'+paint[i]+'"></span>';
+const number=x=>String(Number(x.toPrecision(12)));
+let bands=memory[4];
+function format(ohms){
+  const [scale,unit]=[[1e9,'GΩ'],[1e6,'MΩ'],[1e3,'kΩ'],[1,'Ω']].find(([s])=>ohms>=s)||[1,'Ω'];
+  return number(ohms/scale)+' '+unit;
+}
+function decode(){
+  const n=bands.length;
+  const x=n===4?[121,207,291,419]:[121,191,255,319,419];
+  const figures=bands.slice(0,-2).join('');
+  const multiplier=bands[n-2];
+  const pct=tolerance[bands[n-1]];
+  const r=Number(figures)*factor(multiplier);
+  const delta=r*pct/100;
+  const meaning=bands.map((v,i)=>i===n-1?'±'+pct+'%':i===n-2?'×'+factor(v):String(v));
+  el('ceramic').setAttribute('fill',n===4?'#ecc68f':'#a2d0e0');
+  el('stripes').innerHTML=bands.map((v,i)=>'<rect x="'+(x[i]-13)+'" y="46" width="26" height="100" fill="'+paint[v]+'"/>').join('');
+  el('marks').innerHTML=x.map((cx,i)=>
+    '<text x="'+cx+'" y="30" class="sub">'+(i+1)+'</text>'+
+    '<path d="M'+cx+' 148v9" stroke="#90acd0"/>'+
+    '<text x="'+cx+'" y="184" class="warm">'+(i===n-2?compact(multiplier).replace(' ',''):meaning[i])+'</text>'
+  ).join('');
+  const names=bands.map(v=>colors[v]).join(' · ');
+  el('sequence').textContent=names;
+  el('resistor').setAttribute('aria-label',n+' 环电阻，'+names);
+  el('nominal').textContent=format(r);
+  el('tolerance').textContent='±'+pct+'%';
+  el('math').textContent=figures+' '+times(multiplier)+' Ω = '+number(r)+' Ω';
+  el('bounds').textContent=format(r-delta)+' – '+format(r+delta);
+  el('toG').href='../formulas/2-04-conductance.html?ohms='+number(r);
+}
+function choose(n,example){
+  if(example)memory[n]=example;
+  bands=memory[n];
+  el('four').setAttribute('aria-pressed',String(n===4));
+  el('five').setAttribute('aria-pressed',String(n===5));
+  const controls=el('selectors');
+  controls.style.setProperty('--n',n);
+  controls.replaceChildren();
+  bands.forEach((v,i)=>{
+    const isTol=i===n-1, isMult=i===n-2;
+    const label=document.createElement('label');
+    const title=isTol?'公差':isMult?'倍率':'数字 '+(i+1);
+    label.innerHTML=swatch(v)+'<span>第 '+(i+1)+' 环 · '+title+'</span>';
+    const list=isTol?[1,2,5,6,7,10,11]:isMult?[...digits,10,11]:i===0?digits.slice(1):digits;
+    const select=document.createElement('select');
+    select.id='band'+(i+1);
+    for(const j of list){
+      const code=isTol?'±'+tolerance[j]+'%':isMult?compact(j):j;
+      select.add(new Option(colors[j]+'　'+code,j));
+    }
+    select.value=v;
+    select.onchange=()=>{
+      bands[i]=Number(select.value);
+      label.querySelector('.swatch').style.background=paint[bands[i]];
+      decode();
+    };
+    label.append(select);
+    controls.append(label);
+  });
+  decode();
+}
+el('codes').innerHTML=colors.map((name,i)=>
+  '<tr><td>'+swatch(i)+name+'</td><td>'+(i<10?i:'—')+'</td><td>'+times(i)+'</td><td>'+(tolerance[i]?'±'+tolerance[i]+'%':'—')+'</td></tr>'
+).join('');
+el('four').onclick=()=>choose(4);
+el('five').onclick=()=>choose(5);
+for(const button of document.querySelectorAll('[data-example]')){
+  button.onclick=()=>{
+    const example=button.dataset.example.split(',').map(Number);
+    choose(example.length,example);
+    el('resistor').scrollIntoView({block:'center'});
+  };
+}
+choose(4);
+</script>
+</body>
+</html>

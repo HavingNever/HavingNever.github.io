@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电阻与欧姆 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:20px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.box svg{max-width:420px;margin:0 auto 12px}
+label{cursor:auto}
+input[type=number]{min-width:0;width:100%}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.field select{min-width:86px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:500}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .box{padding:14px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+ table{font-size:13px}
+}
+output{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../components/symbols.html">‹ 电荷、电压与电流符号</a><a rel="next" href="../formulas/2-04-conductance.html">电导实验 ›</a></nav>
+<header>
+  <div class="kicker">2.5 电阻 · 图 2-22 · 第 26 页</div>
+  <h1>电阻与欧姆 · 电导与西门子</h1>
+  <p>电阻 R 衡量元件对电流的阻碍，电导 G 衡量导电能力。相同电压下，阻值越大，电导和电流就越小。</p>
+</header>
+<div class="split">
+  <article class="box">
+    <h2>固定电阻的两种画法</h2>
+    <svg viewBox="0 0 320 178" role="img" aria-label="上方为教材锯齿形电阻，下方为矩形电阻">
+      <g class="wire"><path d="M22 49H88l12 -20 24 40 24 -40 24 40 24 -40 24 40 12 -20H298M22 126H92m136 0h70"/><rect x="92" y="106" width="136" height="40"/></g>
+      <g text-anchor="middle"><text x="160" y="19" class="warm">R</text><text x="160" y="132" class="warm">R</text><text x="160" y="173" class="sub">两端均无极性</text></g>
+    </svg>
+    <p>上方是教材的锯齿形，下方是常见的 IEC 矩形。图纸上的 R₁、R₂ 是元件编号，旁边的 22 kΩ 才是阻值。</p>
+  </article>
+  <article class="box">
+    <h2>读数与换算</h2>
+    <table><tr><th>物理量</th><th>单位</th><th>关系</th></tr>
+      <tr><td>电阻 R</td><td>欧姆 Ω</td><td>Ω = V/A</td></tr>
+      <tr><td>电导 G</td><td>西门子 S</td><td>S = A/V = Ω⁻¹</td></tr>
+    </table>
+    <label for="amount">输入电阻或电导的大小</label>
+    <div class="field"><input id="amount" type="number" step="any" min="0" value="22" inputmode="decimal">
+      <select id="scale" aria-label="物理量与单位">
+        <optgroup label="电阻"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></optgroup>
+        <optgroup label="电导"><option value="1">S</option><option value=".001">mS</option><option value=".000001">μS</option></optgroup>
+      </select>
+    </div>
+    <p class="reading"><output id="converted" for="amount scale"></output></p>
+    <a id="lab" href="../formulas/2-04-conductance.html">带入电导实验 ›</a>
+  </article>
+</div>
+<section class="explain">
+  <article><h2>如何从测量值计算？</h2><p>对直流下的欧姆电阻，R = V/I，G = I/V。若两端电压为 5 V，通过的电流为 2 mA，R = 5 V / 0.002 A = 2.5 kΩ，G = 0.002 A / 5 V = 0.4 mS。</p></article>
+  <article><h2>单位怎样配对？</h2><p>1 kΩ = 1 000 Ω，1 MΩ = 1 000 kΩ。取倒数时，1 kΩ 对应 1 mS，1 MΩ 对应 1 μS。小写 s 表示秒，大写 S 表示西门子。</p></article>
+</section>
+<div class="links"><a href="../tools/resistor-colors.html">色环电阻计算器 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../components/symbols.html">‹ 电荷、电压与电流符号</a><a rel="next" href="../formulas/2-04-conductance.html">电导实验 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function convert(){
+  const choice=el('scale').selectedOptions[0];
+  const base=el('amount').valueAsNumber*Number(choice.value);
+  const r=choice.text.endsWith('Ω')?base:1/base;
+  const valid=Number.isFinite(base*1e6)&&base>=0;
+  el('converted').textContent=valid?[...choice.parentElement.children].map(o=>Number((base/Number(o.value)).toPrecision(10))+' '+o.text).join(' = '):'请输入有效的非负数值。';
+  el('lab').hidden=!valid||!base||!Number.isFinite(r)||!Number.isFinite(1/r);
+  el('lab').href='../formulas/2-04-conductance.html?ohms='+r;
+}
+el('amount').oninput=el('scale').onchange=convert;
+convert();
+</script>
+</body>
+</html>

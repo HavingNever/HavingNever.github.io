@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>固定电阻 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ label{margin:5px 0}
+}
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:20px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.box svg{max-width:420px;margin:0 auto 12px}
+label{cursor:auto}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .box{padding:14px}
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery svg{max-width:275px}
+.cover{transform:translateY(-56px)}
+.closed .cover{transform:none}
+.closed .inside{opacity:0}
+@media(prefers-reduced-motion:no-preference){.cover{transition:transform .35s ease}}
+@media(max-width:890px){.gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:590px){.gallery{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../formulas/2-04-conductance.html">‹ 电导实验</a><a rel="next" href="../tools/resistor-colors.html">色环计算器 ›</a></nav>
+<header>
+  <div class="kicker">2.5 电阻 · 第 27–31 页</div>
+  <h1>固定电阻的外形与结构</h1>
+  <p>先看引脚判断安装方式，再看剖面辨认电阻材料。图中尺寸仅作示意。若外壳上有彩色条纹，可直接打开<a href="../tools/resistor-colors.html">色环电阻计算器</a>。</p>
+</header>
+<svg width="0" height="0" style="position:absolute;width:0" aria-hidden="true"><defs><linearGradient id="chrome" x2="0.22" y2="1"><stop stop-color="#8199b3"/><stop offset=".45" stop-color="#e0eaf4"/><stop offset="1" stop-color="#768faa"/></linearGradient></defs></svg>
+<h2 class="group">图 2-23　从外形和引脚辨认</h2><div class="gallery"><article class="box"><svg role="img" aria-label="a　表贴金属膜电阻" viewBox="0 0 268 120" text-anchor="middle"><g transform="translate(26 45) scale(0.68)"><rect width="100" height="48" rx="5" fill="#8097b3"/><rect width="100" height="40" rx="4" fill="url(#chrome)"/><rect x="14" width="72" height="40" fill="#314058"/><text x="50" y="26">103</text></g><g transform="translate(123 27) scale(1.22)"><rect width="100" height="48" rx="5" fill="#8097b3"/><rect width="100" height="40" rx="4" fill="url(#chrome)"/><rect x="14" width="72" height="40" fill="#314058"/><text x="50" y="26">103</text></g></svg><h2>a　表贴金属膜电阻</h2><p>两端直接焊到焊盘上。同系列不同额定功率的封装大小有别。</p></article><article class="box"><svg role="img" aria-label="b　轴向碳膜电阻" viewBox="0 0 268 120" text-anchor="middle"><g transform="translate(134 14) scale(0.4)"><path d="M-112 0H112" stroke="#a3b7cb" stroke-width="4"/><rect x="-55" y="-16" width="110" height="32" fill="#e2bb8a" rx="9"/><path d="M-36 -16v32" stroke="#aa3725" stroke-width="8"/><path d="M-14 -16v32" stroke="#694329" stroke-width="8"/><path d="M7 -16v32" stroke="#c24b2c" stroke-width="8"/><path d="M37 -16v32" stroke="#bf8d35" stroke-width="8"/><rect x="-54" y="-13" width="108" height="8" fill="#fff" opacity=".24" rx="4"/></g><g transform="translate(134 45) scale(0.68)"><path d="M-112 0H112" stroke="#a3b7cb" stroke-width="4"/><rect x="-55" y="-16" width="110" height="32" fill="#e2bb8a" rx="9"/><path d="M-36 -16v32" stroke="#aa3725" stroke-width="8"/><path d="M-14 -16v32" stroke="#694329" stroke-width="8"/><path d="M7 -16v32" stroke="#c24b2c" stroke-width="8"/><path d="M37 -16v32" stroke="#bf8d35" stroke-width="8"/><rect x="-54" y="-13" width="108" height="8" fill="#fff" opacity=".24" rx="4"/></g><g transform="translate(134 91) scale(1.13)"><path d="M-112 0H112" stroke="#a3b7cb" stroke-width="4"/><rect x="-55" y="-16" width="110" height="32" fill="#e2bb8a" rx="9"/><path d="M-36 -16v32" stroke="#aa3725" stroke-width="8"/><path d="M-14 -16v32" stroke="#694329" stroke-width="8"/><path d="M7 -16v32" stroke="#c24b2c" stroke-width="8"/><path d="M37 -16v32" stroke="#bf8d35" stroke-width="8"/><rect x="-54" y="-13" width="108" height="8" fill="#fff" opacity=".24" rx="4"/></g></svg><h2>b　轴向碳膜电阻</h2><p>两根引线分居两侧，色环标出阻值和公差。额定功率要查规格。</p></article><article class="box"><svg role="img" aria-label="c　电路板直插电阻" viewBox="0 0 268 120" text-anchor="middle"><path d="M62 102V48H206V102" class="wire"/><rect x="46" y="22" width="176" height="52" rx="16" fill="url(#chrome)"/><rect x="69" y="22" width="130" height="52" fill="#427783"/><text x="134" y="54">100 Ω</text></svg><h2>c　电路板直插电阻</h2><p>引线向下穿过电路板安装孔。直插描述安装方式。</p></article><article class="box"><svg role="img" aria-label="d　片式电阻阵列" viewBox="0 0 268 120" text-anchor="middle"><g transform="translate(134 60) skewY(-6)"><path d="M-72 0v46h-7M-72 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-48 0v46h-7M-48 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-24 0v46h-7M-24 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M0 0v46h-7M0 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M24 0v46h-7M24 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M48 0v46h-7M48 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M72 0v46h-7M72 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><rect x="-90" y="-30" width="180" height="60" rx="9" fill="#5b7994"/><rect x="-90" y="-34" width="180" height="56" rx="7" fill="#294666"/><rect x="-79" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="-55" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="-31" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="-7" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="17" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="41" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/><rect x="65" y="-24" width="14" height="35" rx="3" fill="#0c1b33"/></g></svg><h2>d　片式电阻阵列</h2><p>一个封装中排列多个电阻，可减少贴装次数。</p></article><article class="box"><svg role="img" aria-label="e　表贴电阻网络" viewBox="0 0 268 120" text-anchor="middle"><g transform="translate(134 60) skewY(-6)"><path d="M-72 0v46h-7M-72 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-48 0v46h-7M-48 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-24 0v46h-7M-24 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M0 0v46h-7M0 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M24 0v46h-7M24 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M48 0v46h-7M48 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M72 0v46h-7M72 0v-46h7" stroke="#b9cddd" stroke-width="7" fill="none"/><rect x="-90" y="-30" width="180" height="60" rx="9" fill="#9096a9"/><rect x="-90" y="-34" width="180" height="56" rx="7" fill="#444d68"/><text x="0" y="0">472</text><circle cx="-73" cy="8" r="4" fill="#fcd34d"/></g></svg><h2>e　表贴电阻网络</h2><p>内部按特定方式连接多个电阻，需核对引脚图。</p></article><article class="box"><svg role="img" aria-label="f　梳状电阻网络" viewBox="0 0 268 120" text-anchor="middle"><g transform="translate(134 60) skewY(-6)"><path d="M-72 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-48 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M-24 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M0 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M24 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M48 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><path d="M72 0v46" stroke="#b9cddd" stroke-width="7" fill="none"/><rect x="-90" y="-30" width="180" height="60" rx="9" fill="#356b78"/><rect x="-90" y="-34" width="180" height="56" rx="7" fill="#2a8892"/><text x="0" y="0">472</text><circle cx="-73" cy="8" r="4" fill="#fcd34d"/></g></svg><h2>f　梳状电阻网络</h2><p>引脚沿一侧排开。常见共用端结构，圆点可用于识别首脚。</p></article></div>
+<h2 class="group">图 2-24　剖开外层看电流路径</h2>
+<div class="choices"><button id="open" aria-pressed="true">展开结构</button><button id="close" aria-pressed="false">合上外层</button></div>
+<div class="split">
+  <article class="box"><h2>a　表贴金属膜</h2><svg role="img" aria-label="表贴金属膜电阻的截面" viewBox="0 0 320 190" text-anchor="middle">
+  <rect x="38" y="102" width="244" height="48" rx="6" fill="#d2dfed"/>
+  <rect x="53" y="92" width="214" height="10" fill="#f9b250"/>
+  <path stroke="#967763" stroke-width="12" d="M82 97H38V154H73M238 97H282V154H247" fill="none"/>
+  <path stroke="#96a9b9" stroke-width="8" d="M69 87H27V164H69M251 87H293V164H251" fill="none"/>
+  <path stroke="#e0eaf5" stroke-width="5" d="M60 80H20V171H60M260 80H300V171H260" fill="none"/>
+  <g class="cover"><rect x="73" y="70" width="174" height="22" rx="4" fill="#409fa7"/><text x="160" y="86" style="font-size:14px">保护玻璃</text></g>
+  <g class="inside"><text x="160" y="73" class="warm">电阻膜</text><text x="160" y="134" style="fill:#142a42">陶瓷基板</text><text x="160" y="181" class="sub">两侧为多层端电极</text></g>
+</svg><p>电阻膜沉积在陶瓷基板上，保护玻璃覆盖膜层。两端从内向外是内电极、二次电极和外电极，负责连接电阻膜与焊盘。</p></article>
+<article class="box"><h2>b　碳质合成电阻</h2><svg role="img" aria-label="碳质合成电阻的截面" viewBox="0 0 320 190" text-anchor="middle">
+  <path d="M6 105H314" stroke="#bdcbdc" stroke-width="8"/>
+  <rect x="65" y="85" width="190" height="40" rx="14" fill="#445264"/>
+  <path d="M43 105H93M227 105H277" stroke="#b9cddd" stroke-width="13"/>
+  <g class="cover"><rect x="58" y="76" width="204" height="58" rx="16" fill="#d4ae81"/>
+  <path stroke-width="13" stroke="#a23b28" d="M84 76v58M122 76v58M160 76v58"/><path stroke-width="13" stroke="#ab832a" d="M232 76v58"/></g>
+  <g class="inside"><text x="160" y="111">碳质合成棒</text><text x="160" y="158" class="sub">两端嵌入金属引线</text></g>
+</svg><p>碳粉与绝缘黏合材料混合成棒，外覆绝缘涂层和色环。整根棒参与导电。碳膜电阻的导电部分则是基体表面的薄膜。</p></article>
+</div>
+<h2 class="group">图 2-25、2-26　薄膜、网络与绕线</h2><div class="gallery"><article class="box"><svg role="img" aria-label="薄膜电阻" viewBox="0 0 268 120" text-anchor="middle"><path class="wire" d="M4 60H264"/><rect x="42" y="32" width="184" height="56" rx="8" fill="url(#chrome)"/><rect x="63" y="32" width="142" height="56" fill="#318183"/><path d="M80 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M98 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M116 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M134 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M152 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M170 32l-11 56" stroke="#eaf4fb" stroke-width="4"/><path d="M188 32l-11 56" stroke="#eaf4fb" stroke-width="4"/></svg><h2>薄膜电阻</h2><p>在绝缘基体表面形成电阻膜，用螺旋刻槽调节导电路径的长度。</p></article><article class="box"><svg role="img" aria-label="共用端网络" viewBox="0 0 268 120" text-anchor="middle"><path class="wire" d="M28 105V18H229"/><path class="wire" d="M70 18v12l-8 6 16 10 -16 10 16 10 -16 10 8 6V105"/><circle cx="70" cy="18" r="4" fill="#7dd3fc"/><path class="wire" d="M123 18v12l-8 6 16 10 -16 10 16 10 -16 10 8 6V105"/><circle cx="123" cy="18" r="4" fill="#7dd3fc"/><path class="wire" d="M176 18v12l-8 6 16 10 -16 10 16 10 -16 10 8 6V105"/><circle cx="176" cy="18" r="4" fill="#7dd3fc"/><path class="wire" d="M229 18v12l-8 6 16 10 -16 10 16 10 -16 10 8 6V105"/><circle cx="229" cy="18" r="4" fill="#7dd3fc"/></svg><h2>共用端网络</h2><p>示意四个电阻共用左侧端子。其余端子分别引出。</p></article><article class="box"><svg role="img" aria-label="绕线电阻" viewBox="0 0 268 120" text-anchor="middle"><path class="wire" d="M4 60H264"/><rect x="35" y="29" width="198" height="62" rx="12" fill="url(#chrome)"/><path d="M61 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M70 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M79 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M88 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M97 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M106 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M115 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M124 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M133 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M142 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M151 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M160 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M169 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M178 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M187 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M196 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M205 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/><path d="M214 27q-10 33 0 66" stroke="#d98048" stroke-width="6" fill="none"/></svg><h2>绕线电阻</h2><p>电阻丝绕在绝缘骨架上。适合较大功率，常规绕法的寄生电感会影响高频表现。</p></article></div>
+<h2 class="group" id="markings">图 2-31、2-32　怎样读外壳上的字？</h2>
+<div class="split">
+  <article class="box"><h2>三位数字</h2><p>前两位为有效数字，第三位表示乘以 10 的几次方。123 表示 12 × 10³ Ω = 12 kΩ。470 表示 47 × 10⁰ Ω = 47 Ω。</p></article>
+  <article class="box"><h2>字母代替小数点</h2><p>R、K、M 分别对应 Ω、kΩ、MΩ。0R1 表示 0.1 Ω，1K25 表示 1.25 kΩ，2M2 表示 2.2 MΩ。另加的公差后缀 F、G、J 分别表示 ±1%、±2%、±5%。</p></article>
+</div>
+<div class="links"><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../formulas/2-04-conductance.html">‹ 电导实验</a><a rel="next" href="../tools/resistor-colors.html">色环计算器 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function reveal(open){
+  document.body.classList.toggle('closed',!open);
+  el('open').setAttribute('aria-pressed',String(open));
+  el('close').setAttribute('aria-pressed',String(!open));
+}
+el('open').onclick=()=>reveal(true);
+el('close').onclick=()=>reveal(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电导实验 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+}
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.panel>*+*{margin-top:14px}
+label{cursor:auto}
+input[type=range]{height:40px}
+input[type=number]{min-width:0;width:100%}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.field select{min-width:86px}
+@media(max-width:600px){
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+}
+
+.stage svg{max-width:435px;margin:auto}
+.stage .choices{margin:0}
+#g{color:var(--mint)}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../quantities/resistance.html">‹ 电阻与欧姆</a><a rel="next" href="../components/fixed-resistors.html">固定电阻 ›</a></nav>
+<header>
+  <div class="kicker">2.5 电阻 · 式 2-4 · 第 26 页</div>
+  <h1>电阻和电导怎样互算？</h1>
+  <p>选一个已知量，输入数值和单位。拖动图下的滑块，让电阻加倍，观察电导如何变化。</p>
+</header>
+<section class="experiment">
+  <div class="stage">
+    <div class="formula">G = 1 / R　 R = 1 / G</div>
+    <svg viewBox="0 0 350 220" role="img" aria-label="以输入值为基准，横轴是电阻倍数，纵轴是电导倍数">
+      <path d="M42 14V185H336" stroke="#92b6d6" fill="none"/>
+      <path d="M42 25H322M42 105H322M42 145H322M42 165H322M77 25V185M112 25V185M182 25V185M322 25V185" stroke="#294767" fill="none"/>
+      <g text-anchor="middle">
+        <text x="19" y="31">4</text><text x="19" y="111">2</text><text x="19" y="151">1</text><text x="19" y="172">½</text>
+        <text x="77" y="207">½</text><text x="112" y="207">1</text><text x="182" y="207">2</text><text x="322" y="207">4</text>
+        <text x="126" y="20" class="cool">G 倍数</text><text x="279" y="207" class="cool">R 倍数</text>
+      </g>
+      <path id="curve" stroke="#74e3c2" stroke-width="3" fill="none"/>
+      <path id="guide" stroke="#ffda82" stroke-dasharray="4 3" fill="none"/>
+      <circle id="point" r="6" fill="#ffda82"/>
+    </svg>
+    <label for="ratio">R × <output id="multiply"></output>　 G × <output id="divide"></output></label>
+    <input id="ratio" type="range" min="0.25" max="4" step=".01" value="1">
+    <div class="choices">
+      <button class="primary" id="play">播放</button><button id="replay">重播</button>
+      <select aria-label="演示速度" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <p class="small">8 秒演示将初始电阻从 ¼ 倍逐步调至 4 倍，每 2 秒加倍一次。时间仅表示演示进度。</p>
+    <div class="choices"><button id="half">电阻减半</button><button id="reset">恢复原值</button><button id="double">电阻加倍</button></div>
+  </div>
+  <div class="panel">
+    <div class="choices"><button id="byR" aria-pressed="true">已知电阻</button><button id="byG" aria-pressed="false">已知电导</button></div>
+    <label id="label" for="amount">初始电阻</label>
+    <div class="field">
+      <input id="amount" type="number" inputmode="decimal" step="any" min="0" value="22">
+      <select id="unit" aria-label="输入单位"></select>
+    </div>
+    <div>
+      <div class="value" id="r"></div><div class="value" id="g"></div>
+      <p class="reading" id="calc"></p>
+    </div>
+    <button id="example">教材示例 · 22 kΩ</button>
+  </div>
+</section>
+<section class="explain">
+  <article><h2>用倒数核对答案</h2><p>22 kΩ = 22 000 Ω。G = 1 / (22 000 Ω) ≈ 45.5 μS。先用未舍入的数反算，R × G = 1。计算器显示值保留最多六位有效数字。</p></article>
+  <article><h2>为什么不能输入零？</h2><p>这里只讨论正、有限的电阻和电导。理想短路时 R 为零，电导趋于无穷大。理想开路时 G 为零，电阻趋于无穷大。</p></article>
+</section>
+<div class="links"><a href="../index.html#tools">全部工具 ›</a><a href="../tools/resistor-colors.html">从色环读出电阻 ›</a><a href="../formulas/3-01-ohms-law.html">欧姆定律 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#section-25">← 2.5 电阻目录</a><a rel="prev" href="../quantities/resistance.html">‹ 电阻与欧姆</a><a rel="next" href="../components/fixed-resistors.html">固定电阻 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+let frame=0,elapsed=4,start=0;
+function pause(){
+  cancelAnimationFrame(frame);
+  frame=0;
+  el('play').textContent='播放';
+}
+function seek(t){
+  elapsed=Math.min(8,Math.max(0,t));
+  el('ratio').value=2**(elapsed/2-2);
+  render();
+}
+function tick(now){
+  const dt=Math.max(0,now-start)/1000;
+  start=now;
+  seek(elapsed+dt*Number(el('speed').value));
+  if(elapsed>=8)pause();
+  else frame=requestAnimationFrame(tick);
+}
+function play(restart){
+  pause();
+  if(el('ratio').disabled)return;
+  if(restart||elapsed>=8)seek(0);
+  el('play').textContent='暂停';
+  start=performance.now();
+  frame=requestAnimationFrame(tick);
+}
+el('play').onclick=()=>frame?pause():play(false);
+el('replay').onclick=()=>play(true);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,button,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();el('play').click()}
+  if(e.code==='KeyR')play(true);
+});
+const units=[[[1e9,'GΩ'],[1e6,'MΩ'],[1e3,'kΩ'],[1,'Ω'],[.001,'mΩ']],[[1,'S'],[1e-3,'mS'],[1e-6,'μS'],[1e-9,'nS'],[1e-12,'pS']]];
+const round=n=>Number(n.toPrecision(6));
+const pick=(n,mode)=>units[mode].find(([s])=>n>=s)||units[mode][units[mode].length-1];
+function format(n,mode){
+  const [scale,unit]=pick(n,mode);
+  return round(n/scale)+' '+unit;
+}
+let mode=0,baseR;
+const curve=[];
+for(let i=25;i<=400;i++)curve.push((i===25?'M':'L')+(42+.7*i)+' '+(185-4000/i));
+el('curve').setAttribute('d',curve.join(' '));
+function render(){
+  const factor=Number(el('ratio').value);
+  const r=baseR*factor;
+  const x=42+70*factor,y=185-40/factor;
+  el('guide').setAttribute('d','M42 '+y+'H'+x+'V185');
+  el('point').setAttribute('cx',x);
+  el('point').setAttribute('cy',y);
+  el('multiply').textContent=factor;
+  el('divide').textContent=round(1/factor);
+  const valid=r>0&&Number.isFinite(r*4)&&Number.isFinite(1e12/r);
+  for(const id of ['ratio','half','double','reset','replay','play','speed'])el(id).disabled=!valid;
+  el('point').style.visibility=el('guide').style.visibility=valid?'visible':'hidden';
+  el('r').textContent=valid?'R ≈ '+format(r,0):'';
+  el('g').textContent=valid?'G ≈ '+format(1/r,1):'';
+  el('calc').textContent=valid?(mode?'R = 1 / ('+round(1/r)+' S) ≈ '+round(r)+' Ω':'G = 1 / ('+round(r)+' Ω) ≈ '+round(1/r)+' S'):'请输入大于零且在计算范围内的数值。';
+}
+function update(){
+  pause();
+  elapsed=4;
+  const base=el('amount').valueAsNumber*Number(el('unit').value);
+  baseR=mode?1/base:base;
+  el('ratio').value=1;
+  render();
+}
+function setup(m,r){
+  mode=m;
+  el('byR').setAttribute('aria-pressed',String(!mode));
+  el('byG').setAttribute('aria-pressed',String(!!mode));
+  el('label').textContent=mode?'初始电导':'初始电阻';
+  const n=mode?1/r:r;
+  const scale=pick(n,mode)[0];
+  el('unit').replaceChildren(...units[m].map(([value,name])=>new Option(name,value,false,value===scale)));
+  el('amount').value=Number((n/scale).toPrecision(14));
+  update();
+}
+el('byR').onclick=()=>{if(mode)setup(0,el('ratio').disabled?22000:baseR)};
+el('byG').onclick=()=>{if(!mode)setup(1,el('ratio').disabled?22000:baseR)};
+el('amount').oninput=el('unit').onchange=update;
+el('ratio').oninput=()=>{
+  pause();
+  elapsed=4+2*Math.log2(Number(el('ratio').value));
+  render();
+};
+for(const [id,k] of [['half',.5],['reset',1],['double',2]]){
+  el(id).onclick=()=>{el('ratio').value=k;el('ratio').oninput()};
+}
+el('example').onclick=()=>setup(0,22000);
+const r=Number(params.get('ohms'));
+setup(0,r>0&&Number.isFinite(r*16)&&Number.isFinite(1e13/r)?r:22000);
+if(params.has('t')&&Number.isFinite(Number(params.get('t'))))seek(Number(params.get('t')));
+if(params.get('play')==='1')play(false);
+</script>
+</body>
+</html>

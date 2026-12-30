@@ -14,6 +14,11 @@
 | [式 2-1](formulas/2-01-charge.html) | 电荷量大小与电子数，区分大小和正负号 |
 | [式 2-2](formulas/2-02-voltage.html) | V = W/Q，每库仑转移的能量 |
 | [式 2-3](formulas/2-03-current.html) | I = Q/t，净电荷通过导线截面 |
+| [电荷](components/symbols.html#charge) · [电压](components/symbols.html#voltage) · [电流](components/symbols.html#current) | 2.2–2.4 的物理量、符号与仪表接法，比较理想电压源和电流源 |
+| [电压与伏特](quantities/voltage.html) · [电阻与电导](quantities/resistance.html) | 电压、电阻和电导的单位换算 |
+| [式 2-4](formulas/2-04-conductance.html) | G = 1/R，双向换算、倍数与倒数曲线 |
+| [固定电阻](components/fixed-resistors.html) · [可变电阻](components/variable-resistors.html) | 图 2-23 至 2-26 的外形、剖面和图 2-33 至 2-36 的接法、特性及传感器 |
+| [工具](index.html#tools) · [色环电阻计算器](tools/resistor-colors.html) | 按四环或五环计算阻值、公差和范围，可把结果传入电导实验 |
 | [式 3-1 至 3-3](formulas/3-01-ohms-law.html) | 欧姆定律和电流随电压变化的图线 |
 | [式 4-1、4-3](formulas/4-03-power.html) | 电功率 P = W/t = VI，恒定直流下的累计能量 |
 | [第 2 章](notes/chapter-02.html) · [Markdown](notes/chapter-02.md) | 电压、电流和电阻，物理量对照表与联动实验 |
@@ -28,9 +33,12 @@
 
 ## 公式实验与笔记
 
+- 图解放在 `components/`，独立工具放在 `tools/`。工具入口放在对应小节，用 `data-type="tools"`，公式实验也可加 `data-tool` 让同一条目同时出现在“工具”中。
+- 用 `index.html#section-25` 定位 2.5 电阻，用 `formulas/2-04-conductance.html?ohms=4700` 传入以 Ω 为单位的正阻值。
+
 - 目录用 `index.html#chapter-2` 定位章节。旧的分类链接会打开相应筛选，`index.html#demo` 会转到独立的综合实验页。
 - 第 2 章末尾的综合实验固定总能量 50 J，拖动电荷量和时间，比较电压、电流和功率。各组输入代表独立实验，负载可以改变。
-- 实验页面可以调参数、拖进度、变速、重播和恢复初值。用空格播放或暂停，R 从头播放。地址加 `?t=1` 可在第 1 秒暂停，加 `?t=1&play=1` 可继续播放。
+- 带时间轴的实验页面可以调参数、拖进度、变速、重播和恢复初值。用空格播放或暂停，R 从头播放。地址加 `?t=1` 可在第 1 秒暂停，加 `?t=1&play=1` 可继续播放。
 - 图号和式号各自编号。新增实验用 `formulas/章号-两位式号-英文名.html`，注明教材位置、单位、条件和动画比例，提供一个可以反算的例题。
 - 章节笔记用 `notes/chapter-XX.md` 记录，更新时同步同名 HTML 阅读页和相关链接。站点使用 `.nojekyll`，直接发布静态文件。
 
@@ -42,5 +50,5 @@
 - 空格：播放 / 暂停；R：重播；1 / 2 / 3：切换阶段
 - 点击阶段名称跳转，拖动时间轴定位，也可选中时间轴后用左右方向键微调。
 - 手机默认聚焦当前阶段，可切换完整视图、全屏、重看本段，或展开要点与原理讲解。选择“循环本段”可反复播放当前阶段。
-- 页面通过相对链接连接。离线浏览整个站点时保留三个子目录和根目录的相对位置。
+- 页面通过相对链接连接。离线浏览整个站点时保留各子目录和根目录的相对位置。
 - 地址栏加 `?t=秒数` 可直接定位到某一时刻（例如 `cu-zn-cell.html?t=15`）

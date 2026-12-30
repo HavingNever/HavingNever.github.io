@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>电荷、电压与电流符号 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ label{margin:5px 0}
+}
+
+[hidden]{display:none!important}
+:root{--mint:#74e3c2;--wire:#c8e3ff}
+nav a,.links a{display:inline-flex;min-height:44px;align-items:center}
+nav{padding:0 0 8px}
+nav:last-child{padding-top:12px}
+h1{font-size:clamp(25px,3.8vw,36px)}
+header p{max-width:52em}
+h2{line-height:1.55}
+button[aria-pressed=true]{color:#a7e6ff;border-color:#76ccf8;background:#143956;box-shadow:inset 0 -2px #76ccf8}
+button,select{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-offset:1px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.choices button{font-size:15px}
+.group{margin:28px 0 12px}
+svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--wire);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3}
+svg text{fill:var(--text);font-size:17px}
+svg .warm{fill:var(--gold)}
+svg .cool{fill:var(--cyan)}
+svg .sub{fill:var(--muted);font-size:15px}
+.value{font-size:clamp(22px,3vw,30px);color:var(--gold);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.reading{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:20px;border:1px solid #2a4262;border-radius:16px;background:#0d1c32}
+.box svg{max-width:420px;margin:0 auto 12px}
+label{cursor:auto}
+input[type=range]{height:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:500}
+@media(max-width:600px){
+ .split{grid-template-columns:1fr}
+ .box{padding:14px}
+ .choices button{font-size:14px;padding:7px 10px}
+ nav{gap:4px}
+ .links{gap:4px 16px}
+ table{font-size:13px}
+}
+
+section{border-top:1px solid var(--line);margin:18px 0;padding-top:24px}
+section h2{font-size:26px;margin:2px 0 16px}
+.pol text{fill:var(--gold);font-size:22px}
+#load{scroll-margin:130px}
+
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#chapter-2">← 第 2 章目录</a><a rel="next" href="../quantities/resistance.html">电阻与欧姆 ›</a></nav>
+<header>
+  <div class="kicker">第 2 章 · 2.2–2.4</div>
+  <h1>电荷、电压与电流的符号</h1>
+  <p>看图时先分清符号的位置。正负号可以标电荷或端子极性，箭头可以标力、电场或电流的方向。</p>
+</header>
+<div class="links"><a href="#charge">2.2　电荷</a><a href="#voltage">2.3　电压</a><a href="#current">2.4　电流</a><a href="#load">比较电源特性</a></div>
+<section id="charge">
+  <div class="kicker">图 2-5、2-6 · 第 16–18 页</div>
+  <h2>2.2　电荷</h2>
+  <div class="split">
+    <article class="box"><svg role="img" aria-label="两电荷的作用力以及正负极板间的电场" viewBox="0 0 320 235" text-anchor="middle">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#fcd34d" d="M0 0L6 3L0 6Z"/></marker></defs>
+<g fill="#94452c" stroke="#ffb28e"><circle id="first" cx="92" cy="48" r="20"/><circle id="second" cx="228" cy="48" r="20"/></g>
+<text id="sign1" x="92" y="54">+</text><text x="228" y="54" id="sign">+</text>
+<text x="92" y="19">Q₁</text><text x="228" y="19">Q₂</text>
+<g stroke="#fcd34d" stroke-width="2.5" marker-end="url(#tip)">
+ <path id="force1" d="M69 48H17"/><path id="force2" d="M251 48H303"/>
+ <path d="M53 128H267"/><path d="M53 160H267"/><path d="M53 192H267"/>
+</g>
+<path d="M92 79v10m0 -5H228m0 -5v10" stroke="#aec7e2"/>
+<text x="160" y="78" class="sub">d</text>
+<path stroke="#ffad8b" stroke-width="8" d="M44 109v102"/><path stroke="#7dd3fc" stroke-width="8" d="M276 109v102"/>
+<text x="22" y="166">+</text><text x="298" y="166">−</text>
+<text x="160" y="151" class="warm">电场 E</text>
+<text x="160" y="227" class="sub">从正极板指向负极板</text>
+</svg>
+<div class="choices"><button id="repel" aria-pressed="true">两个正电荷</button><button id="negative" aria-pressed="false">两个负电荷</button><button id="attract" aria-pressed="false">异号相吸</button><button id="neutral" aria-pressed="false">均不带电</button></div>
+<p id="force" aria-live="polite"></p><p>在两块极板之间，正试探电荷沿电场方向受力，负电荷受力方向相反。这里的 +、− 表示电荷正负。电荷本身没有单独的电路元件符号。</p></article>
+    <article class="box"><table><thead><tr><th>物理量</th><th>符号</th><th>单位与关系</th></tr></thead><tbody>
+<tr><td>电荷量</td><td>Q、q、Q₁、Q₂</td><td>库仑 C = A·s</td></tr>
+<tr><td>元电荷</td><td>e</td><td>约 1.6 × 10⁻¹⁹ C</td></tr>
+<tr><td>电子个数</td><td>N</td><td>计数，无量纲</td></tr>
+<tr><td>电场力</td><td>F</td><td>牛顿 N</td></tr>
+<tr><td>间距</td><td>d</td><td>米 m</td></tr>
+<tr><td>电场强度</td><td>E</td><td>N/C = V/m</td></tr>
+</tbody></table><p class="reading">电子 e⁻ 带电 −e，质子带电 +e。N 个电子的总电荷为 −Ne。中性原子失去电子形成正离子，得到电子形成负离子。例如 H⁺ 和 Cl⁻ 分别带 +e 和 −e。作为补充，真空中点电荷间的力为 F = k|Q₁Q₂|/d²，k ≈ 8.99 × 10⁹ N·m²/C²。均匀电场中力的大小为 |q|E。</p></article>
+  </div>
+  <div class="links"><a href="../quantities/charge.html">电荷与单位 ›</a><a href="../formulas/2-01-charge.html">式 2-1 实验 ›</a><a href="../hcl-ion-formation.html">图 2-7 · 离子形成 ›</a><a href="../index.html#section-22">返回 2.2 目录</a></div>
+</section>
+
+<section id="voltage">
+  <div class="kicker">图 2-8 至 2-15 · 第 18–23 页</div>
+  <h2>2.3　电压</h2>
+  <div class="split">
+    <article class="box"><svg role="img" aria-label="单节电池、电池组、独立直流电压源与交流电压源" viewBox="0 0 320 280" text-anchor="middle">
+<g class="wire">
+ <path d="M74 8V48M46 48h56M60 62h28M74 62v41M244 8v27M216 35h56M230 48h28M216 61h56M230 74h28M244 74v29"/>
+ <path d="M74 147v20m0 62v20M244 147v20m0 62v20"/>
+ <circle cx="74" cy="198" r="31"/><circle cx="244" cy="198" r="31"/>
+ <path d="M66 185h16m-8 -8v16m-8 18h16M222 198q11 -30 22 0t22 0"/>
+</g>
+<g class="pol"><text x="100" y="36">+</text><text x="100" y="83">−</text><text x="271" y="26">+</text><text x="271" y="95">−</text></g>
+<text x="74" y="127">单节电池</text><text x="244" y="127">直流电池组</text>
+<text x="74" y="270">直流电压源</text><text x="244" y="270">交流电压源</text>
+</svg>
+<p>图 2-8 中，电池组用成对的长短线表示，长线为正极，短线为负极。圆内正弦波表示交流源。左下是另一种常见的独立直流电压源画法。</p>
+<p>图 2-10 中的电流表符号见下方<a href="#meters">仪表接法</a>。图 2-11 中，相同电池同向串联时电压相加，理想并联时端电压不变，容量相加。两节 1.5 V、2 Ah 的理想电池串联得 3 V、2 Ah，并联得 1.5 V、4 Ah。</p></article>
+    <article class="box"><table><thead><tr><th>物理量</th><th>符号</th><th>单位与关系</th></tr></thead><tbody>
+<tr><td>电压、源电压</td><td>V、Vₛ</td><td>伏特 V = J/C</td></tr>
+<tr><td>电势</td><td>φ</td><td>V</td></tr>
+<tr><td>电动势</td><td>E、ℰ</td><td>V</td></tr>
+<tr><td>功、能量</td><td>W</td><td>焦耳 J = V·C</td></tr>
+<tr><td>电荷量</td><td>Q</td><td>C</td></tr>
+<tr><td>电池容量</td><td>Q</td><td>1 Ah = 3 600 C</td></tr>
+<tr><td>输出电流</td><td>I</td><td>A</td></tr>
+<tr><td>温差</td><td>ΔT</td><td>K 或 °C</td></tr>
+<tr><td>力</td><td>F</td><td>N</td></tr>
+</tbody></table><p class="reading">V<sub>AB</sub> = φ<sub>A</sub> − φ<sub>B</sub>。若 A 比 B 高 5 V，V<sub>AB</sub> = 5 V，交换参考端后读数为 −5 V。恒压下按大小计算，V = W/Q。有些资料用 U 或 E 表示电压，本书采用 V。这里的 E 与电场强度要结合单位区分。</p></article>
+  </div>
+  <div class="links"><a href="../quantities/voltage.html">电压与单位 ›</a><a href="../formulas/2-02-voltage.html">式 2-2 实验 ›</a><a href="../quantities/energy.html">能量与焦耳 ›</a><a href="../cu-zn-cell.html">图 2-10 · 铜锌电池 ›</a><a href="../index.html#section-23">返回 2.3 目录</a></div>
+</section>
+<p>电压源可以把化学能（电池、燃料电池）、光能（太阳能电池）或机械能（直流发电机）转换成电能。稳压电源维持输出电压，热电偶和压电传感器分别把温差、受力变化转换为电压信号。</p>
+<section id="current">
+  <div class="kicker">图 2-16 至 2-21 · 第 23–25 页</div>
+  <h2>2.4　电流</h2>
+  <div class="split">
+    <article class="box"><svg role="img" aria-label="独立电流源与金属导线内相反的约定电流和电子漂移方向" viewBox="0 0 320 245" text-anchor="middle">
+<g class="wire"><circle cx="54" cy="59" r="33"/><path d="M54 4V26m0 66v26M54 80V43"/></g>
+<path d="M54 36L46 52H62Z" fill="#c8e3ff"/>
+<text x="106" y="66" class="warm">Iₛ</text>
+<text x="218" y="54">独立电流源</text><text x="218" y="81" class="sub">箭头给出电流方向</text>
+<path d="M28 148H290" stroke="#fcd34d" stroke-width="3" marker-end="url(#tip)"/>
+<text x="160" y="138" class="warm">约定电流 I</text>
+<rect x="18" y="163" width="284" height="48" rx="20" fill="#173857" stroke="#739ec9"/>
+<ellipse cx="160" cy="187" rx="10" ry="24" fill="#ffffff0a" stroke="#fcd34d" stroke-dasharray="4 3"/>
+<g class="cool"><text x="58" y="193">← e⁻</text><text x="125" y="193">← e⁻</text><text x="206" y="193">← e⁻</text><text x="267" y="193">← e⁻</text></g>
+<text x="160" y="235" class="sub">在虚线截面处计量净电荷</text>
+</svg>
+<p>金属的载流子是自由电子，电解液中还有正、负离子参与导电。图 2-16 至 2-18 中，自由电子的无规则运动叠加了定向漂移。金属中电子向左漂移，约定电流就向右。导线旁的箭头标明参考方向，圆内的箭头表示电流源。</p></article>
+    <article class="box"><table><thead><tr><th>物理量</th><th>符号</th><th>单位与关系</th></tr></thead><tbody>
+<tr><td>电流、源电流</td><td>I、Iₛ</td><td>安培 A = C/s</td></tr>
+<tr><td>净电荷量</td><td>Q、ΔQ</td><td>C</td></tr>
+<tr><td>时间间隔</td><td>t、Δt</td><td>秒 s</td></tr>
+<tr><td>端电压</td><td>V</td><td>V</td></tr>
+<tr><td>电子个数</td><td>N</td><td>无量纲</td></tr>
+</tbody></table><p class="reading">按教材近似值，1 C 对应约 6.25 × 10¹⁸ 个电子所带的电荷量大小。I = Q/t 给出一个时间段内的平均电流。若电流变化，用 I<sub>平均</sub> = ΔQ/Δt。沿参考方向每秒通过 1 C 的正电荷，或反向每秒通过 1 C 大小的负电荷，都对应 +1 A。</p></article>
+  </div>
+  <div class="links"><a href="../quantities/current.html">电流与单位 ›</a><a href="../formulas/2-03-current.html">式 2-3 实验 ›</a><a href="../atom-shells-bands.html?t=24">载流子漂移 ›</a><a href="../index.html#section-24">返回 2.4 目录</a></div>
+</section>
+
+<div class="split" id="meters"><article class="box"><svg role="img" aria-label="电流表串联，电压表并联在被测电阻两端" viewBox="0 0 320 174" text-anchor="middle">
+ <g class="wire">
+   <path d="M32 40H112m56 0H280V60M280 120V158H32V99M32 40V87H50M16 87H32M23 99H41"/>
+
+   <circle cx="140" cy="40" r="28"/>
+   <path d="M280 136H184V119M184 63V50H280"/>
+   <circle cx="184" cy="91" r="28"/>
+ </g>
+
+ <path class="wire" d="M280 60l-10 5 20 10 -20 10 20 10 -20 10 20 10 -10 5"/>
+ <circle cx="280" cy="50" r="4" fill="#74e3c2"/><circle cx="280" cy="136" r="4" fill="#74e3c2"/>
+ <text x="140" y="46" class="warm">A</text><text x="184" y="97" class="cool">V</text>
+ <text x="251" y="96">R</text><text x="55" y="78">+</text><text x="55" y="118">−</text>
+ </svg></article><article class="box"><h2>从图 2-10 的电流表看仪表接法</h2><p>圆圈内的 A 表示电流表，串入待测支路。读数 2 A 中的 A 表示安培。不能把电流表直接跨接在电源两端。</p><p>图中还补画了电压表。圆圈内的 V 表示电压表，它并联在被测电阻两端。电池长线为正极，两个绿色圆点表示导线相接。</p></article></div>
+<h2 class="group">图 2-9、2-19　改变负载，什么保持不变？</h2>
+<label for="load">负载电阻　<output id="ohms"></output></label>
+<input id="load" type="range" min="1" max="10" step=".5" value="5">
+<div class="split"><article class="box"><h2>理想电压源 · 5 V</h2><svg role="img" aria-label="理想电压源的输出特性" viewBox="0 0 320 140" text-anchor="middle">
+ <path class="wire" d="M40 10v104H302"/><text x="76" y="21">V / V</text><text x="263" y="136">I / mA</text>
+ <text x="19" y="66">5</text><text x="25" y="119">0</text>
+ <path d="M40 60H294" stroke="#7dd3fc" stroke-width="3"/><path id="vline" stroke="#fcd34d" stroke-dasharray="4 3"/>
+ <circle cy="60" r="6" fill="#fcd34d" id="vdot"/>
+ </svg><output id="vread"></output></article><article class="box"><h2>理想电流源 · 1 mA</h2><svg role="img" aria-label="理想电流源的输出特性" viewBox="0 0 320 140" text-anchor="middle">
+ <path class="wire" d="M40 10v104H302"/><text x="76" y="21">I / mA</text><text x="263" y="136">V / V</text>
+ <text x="19" y="66">1</text><text x="25" y="119">0</text>
+ <path d="M40 60H294" stroke="#7dd3fc" stroke-width="3"/><path id="iline" stroke="#fcd34d" stroke-dasharray="4 3"/>
+ <circle cy="60" r="6" fill="#fcd34d" id="idot"/>
+ </svg><output id="iread"></output></article></div><p class="reading">实际电压源受内阻和输出电流限制。实际电流源在一定的端电压范围内才能维持恒流，图 2-20、2-21 展示了电源和晶体管的相关特性。</p>
+<div class="links"><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#chapter-2">← 第 2 章目录</a><a rel="next" href="../quantities/resistance.html">电阻与欧姆 ›</a></nav>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const cases={
+  repel:['+','+','两个正电荷相互排斥。'],
+  negative:['−','−','两个负电荷相互排斥。'],
+  attract:['+','−','一正一负两个电荷相互吸引。'],
+  neutral:['0','0','两个理想点电荷的电量均为零，库仑力为零。']
+};
+function setCharges(id){
+  const [a,b,caption]=cases[id];
+  for(const key of Object.keys(cases))el(key).setAttribute('aria-pressed',String(key===id));
+  for(const [dot,sign,value] of [['first','sign1',a],['second','sign',b]]){
+    el(dot).setAttribute('fill',value==='+'?'#94452c':value==='−'?'#1863a5':'#364863');
+    el(dot).setAttribute('stroke',value==='+'?'#ffb28e':'#7dd3fc');
+    el(sign).textContent=value;
+  }
+  el('force1').setAttribute('d',a==='0'?'':a===b?'M69 48H17':'M115 48H154');
+  el('force2').setAttribute('d',a==='0'?'':a===b?'M251 48H303':'M205 48H166');
+  el('force').textContent=caption+(a==='0'?'':'上图金色箭头表示力 F。');
+}
+for(const id of Object.keys(cases))el(id).onclick=()=>setCharges(id);
+setCharges('repel');
+function compare(){
+  const r=Number(el('load').value);
+  el('ohms').textContent=r+' kΩ';
+  el('vread').textContent='I = 5 V / '+r+' kΩ ≈ '+Number((5/r).toPrecision(4))+' mA';
+  el('iread').textContent='V = 1 mA × '+r+' kΩ = '+r+' V';
+  for(const [s,x] of [['v',40+250/r],['i',40+25*r]]){
+    el(s+'dot').setAttribute('cx',x);
+    el(s+'line').setAttribute('d','M'+x+' 60v54');
+  }
+}
+el('load').oninput=compare;
+compare();
+</script>
+</body>
+</html>
