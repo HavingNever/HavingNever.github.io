@@ -73,6 +73,7 @@
   [data-type="formulas"] {--tint:var(--gold)}
   [data-type="tools"] {--tint:#ffb48e}
   [data-type="notes"] {--tint:var(--violet)}
+  [data-type="ltspice"] {--tint:#ff9ccf}
   .thumb,.symbol {width:156px;flex:none;margin-left:auto;text-align:center}
   .thumb {border-radius:9px;background:radial-gradient(ellipse,#163554,#081326);overflow:hidden}
   .thumb svg {width:100%;display:block}
@@ -207,6 +208,7 @@
         <button id="quantities" aria-pressed="false">物理量与单位</button>
         <button id="notes" aria-pressed="false">章节笔记</button>
         <button id="tools" aria-pressed="false">工具</button>
+        <button id="ltspice" aria-pressed="false">LTspice仿真</button>
       </div>
       <button id="expandAll"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8l6-5 6 5M6 16l6 5 6-5"/></svg><span>全部展开</span></button>
     </div>
@@ -542,7 +544,7 @@
       </div>
     </details>
     <details class="chapter" id="chapter-3">
-      <summary><h2><span>第 3 章</span>欧姆定律</h2><span class="count">2 项</span></summary>
+      <summary><h2><span>第 3 章</span>欧姆定律</h2><span class="count">3 项</span></summary>
       <div class="sections">
       <section class="topic">
         <h3><b>3.1</b>电压、电流和电阻的关系</h3>
@@ -551,6 +553,11 @@
             <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>式 3-1</span>
             <span class="label">欧姆定律与伏安关系</span>
             <span class="symbol">I = V / R</span>
+          </a>
+          <a class="entry card" data-type="ltspice" data-numbers="图3-3 例3-1" data-keywords="LTspice 仿真 E03-01 例3-1 图3-3 欧姆定律 电压源 电阻 4.7k 4.7 kΩ 2.13mA 6.38mA 8.51mA 直流工作点 .op .dc 直流扫描 电流表 电子漂移 伏安特性" href="ltspice/e03-01.html">
+            <span class="kind"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>LTspice</span>
+            <span class="label">例 3-1 · 电压变为 3 倍时的电流<small>图 3-3 · 10 V 与 4.7 kΩ · 仿真文件与交互动画</small></span>
+            <span class="symbol">E03-01</span>
           </a>
         </div>
       </section>

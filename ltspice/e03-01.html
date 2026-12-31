@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>例 3-1 · LTspice 仿真验证 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold)}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;color:var(--muted);margin:4px 0 2px}
+.legend .e-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#84d7ff;margin-right:6px;vertical-align:0}
+.legend .i-arrow{color:var(--gold);font-weight:700;margin-right:4px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 18px;font-size:17px;overflow-wrap:anywhere}
+label{display:block;cursor:pointer;margin:12px 0}
+output{color:var(--cyan);font-weight:600}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+button,select,input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.presets button{font-size:14px;padding:6px 12px}
+.presets button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#133450}
+#ratio{margin:6px 0 12px;min-height:1.7em}
+.files{margin-top:28px}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.file{display:block;border:1px solid #35506e;border-radius:12px;padding:12px 16px;background:#10203a}
+.file:hover{border-color:var(--cyan);text-decoration:none}
+.file strong{display:block;color:var(--cyan);font-size:17px}
+.file span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.files table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 10px}
+.files th,.files td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.files th{color:var(--cyan);font-weight:600}
+code{font:14px Consolas,ui-monospace,monospace;color:#ffd98a;background:#10203a;padding:1px 5px;border-radius:6px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:20px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+ .downloads{grid-template-columns:1fr}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0;font-size:15px}
+ .number{font-size:23px}
+ label{margin:5px 0}
+ .files table{font-size:13px}
+ .files th,.files td{padding:6px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#ltspice">← LTspice 仿真</a><a rel="prev" href="../formulas/3-01-ohms-law.html">‹ 欧姆定律实验</a><a rel="next" href="../notes/chapter-03.html">第 3 章笔记 ›</a></nav>
+<header>
+  <div class="kicker">第 3 章 · 例 3-1 · 图 3-3 · 第 57–58 页 · LTspice 文件 E03-01</div>
+  <h1>电压变为 3 倍，电流也变为 3 倍吗？</h1>
+  <p>用 LTspice 复现例 3-1：10 V 直流电压源接 4.7 kΩ 电阻。改变电压，读电流表，再和 <code>.op</code> 与直流扫描的仿真值对照。</p>
+</header>
+<section class="experiment" aria-label="LTspice 例 3-1 欧姆定律实验">
+  <div class="stage">
+    <div class="row small"><span>E03-01 · 图 3-3 · 电压从 0 扫到设定值（示意播放）</span><span id="clock"></span></div>
+    <svg id="diagram" class="diagram" viewBox="0 0 560 300" role="img"></svg>
+    <div class="legend"><span><i class="e-dot"></i>自由电子 e⁻（与电流反向）</span><span><i class="i-arrow">→</i>约定电流 I（正电荷方向）</span></div>
+    <div id="caption"></div>
+    <input id="seek" type="range" min="0" max="1000" aria-label="动画进度">
+    <div class="row">
+      <button id="play" class="primary">播放</button>
+      <button id="replay">从头播放</button>
+      <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="formula">I = V / R</span><span class="number" id="result" aria-live="polite"></span></div>
+    <p id="calculation"></p>
+    <label for="voltage"><span class="row"><span>电压 V1（R1 固定 4.7 kΩ）</span><output id="voltageValue" for="voltage"></output></span>
+      <input type="range" id="voltage" min="0" max="40" step="1" value="10">
+    </label>
+    <div class="presets" role="group" aria-label="教材电压点">
+      <button type="button" data-v="10">10 V · 例 3-1</button>
+      <button type="button" data-v="30">30 V · 3 倍</button>
+      <button type="button" data-v="40">40 V · 同步练习</button>
+    </div>
+    <p id="ratio" class="small"></p>
+    <button id="reset">恢复初值</button>
+  </div>
+</section>
+<section class="files" aria-label="LTspice 仿真文件与结果">
+  <h2>LTspice 仿真文件</h2>
+  <p>下面两个工程文件用 LTspice 26.2.1 绘制，可直接用 LTspice 打开运行。<code>E03-01.asc</code> 对应图 3-3 的 10 V 与 4.7 kΩ；<code>E03-01_dc-sweep.asc</code> 用一条 <code>.dc</code> 指令扫描 10–40 V。</p>
+  <div class="downloads">
+    <a class="file" href="E03-01/E03-01.asc" download><strong>E03-01.asc</strong><span>例 3-1 · 直流工作点 .op · V1 = 10 V，R1 = 4.7 kΩ</span></a>
+    <a class="file" href="E03-01/E03-01_dc-sweep.asc" download><strong>E03-01_dc-sweep.asc</strong><span>10–40 V 直流扫描 .dc V1 10 40 10</span></a>
+  </div>
+  <table>
+    <thead><tr><th>电压 V1</th><th>LTspice I(R1)</th><th>手算 V ÷ 4.7 kΩ</th><th>对应教材</th></tr></thead>
+    <tbody>
+      <tr><td>10 V</td><td>2.1277 mA</td><td>2.128 mA ≈ 2.13 mA</td><td>例 3-1</td></tr>
+      <tr><td>20 V</td><td>4.2553 mA</td><td>4.255 mA</td><td>扫描新增点</td></tr>
+      <tr><td>30 V</td><td>6.3830 mA</td><td>6.383 mA ≈ 6.38 mA</td><td>例 3-1 后半：电压 3 倍，电流也 3 倍</td></tr>
+      <tr><td>40 V</td><td>8.5106 mA</td><td>8.511 mA ≈ 8.51 mA</td><td>同步练习：电压 4 倍，电流也 4 倍</td></tr>
+    </tbody>
+  </table>
+  <p class="small">表中 LTspice I(R1) 取自 <code>E03-01_dc-sweep.asc</code> 的运行结果；<code>E03-01.asc</code> 的 <code>.op</code> 结果为 V(n001) = 10.000000 V，I(R1) = 2.127660 mA，I(V1) = −2.127660 mA。I(R1) 为正，表示电流从 R1 的 N001 端（接 V1 正极）流向地端。</p>
+</section>
+<section class="explain">
+  <article><h2>怎样读图</h2><p>R1 是温度稳定的理想欧姆电阻，阻值固定为 4.7 kΩ，I–V 图线是过原点的直线，斜率 1/R ≈ 0.2128 mS。播放时电压从 0 V 扫到设定值，电流表读数、电子漂移速度和金点沿直线同步移动。左边电路里的自由电子逆着约定电流方向漂移。</p></article>
+  <article><h2>在 LTspice 里核对什么</h2><p><code>.op</code> 求直流工作点：电压源、电阻和地的连接决定 V(n001) 与 I(R1)。<code>.dc V1 10 40 10</code> 把电压依次设为 10、20、30、40 V，再求各点的 I(R1)。四个点的 I ÷ V 都等于 1 / 4.7 kΩ，所以电压变为几倍，电流也变为几倍。若电阻改变，这个比值就不再相同。</p></article>
+</section>
+<details><summary>同步练习：电压变为 4 倍，电流也变为 4 倍吗？</summary><p>是。电阻保持 4.7 kΩ 不变时，I 与 V 成正比：10 V 时 I = 2.128 mA，40 V 时 I = 8.511 mA，正好是 4 倍，与 LTspice 的 8.5106 mA 一致。</p></details>
+<div class="links"><a href="../formulas/3-01-ohms-law.html">欧姆定律实验 ›</a><a href="../notes/chapter-03.html">第 3 章笔记 ›</a><a href="../index.html#ltspice">全部 LTspice 仿真 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#ltspice">← LTspice 仿真</a><a rel="prev" href="../formulas/3-01-ohms-law.html">‹ 欧姆定律实验</a><a rel="next" href="../notes/chapter-03.html">第 3 章笔记 ›</a></nav>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const play=byId('play'),seek=byId('seek'),diagram=byId('diagram'),voltage=byId('voltage');
+const presets=Array.from(document.querySelectorAll('.presets button'));
+const params=new URLSearchParams(location.search);
+const cyan='#7dd3fc',gold='#fcd34d',pale='#c9dbf8',muted='#8ea9cb',grid='#29415f',wire='#6f97c4';
+const fmt=x=>String(+x.toFixed(3));
+function line(x,y,x2,y2,color,width=2){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+}
+function dot(x,y,r,fill){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+}
+function label(x,y,text,color=pale,anchor='middle',size=22){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+text+'</text>';
+}
+function arrow(x,y,dir,color=gold){
+  const s=7,pts={right:[[x-s,y-s],[x+s,y],[x-s,y+s]],down:[[x-s,y-s],[x+s,y-s],[x,y+s]],left:[[x+s,y-s],[x-s,y],[x+s,y+s]],up:[[x-s,y+s],[x,y-s],[x+s,y+s]]}[dir];
+  return '<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+color+'"/>';
+}
+// 电阻之字形（顶边 y=72，中心 x=205）
+const ZIG=(()=>{const p=[[165,72]];for(let k=0;k<6;k++)p.push([165+(k+0.5)*80/6,72+(k%2?14:-14)]);p.push([245,72]);return p.map(q=>q.join(',')).join(' ');})();
+// 电子漂移路径：从电源负极出发，沿导线绕过电阻与电流表回到正极
+const SEG=[[80,162,80,228],[80,228,330,228],[330,228,330,172],[330,128,330,72],[330,72,245,72],[165,72,80,72],[80,72,80,138]];
+const LENS=SEG.map(([a,b,c,d])=>Math.hypot(c-a,d-b));
+const LOOP=LENS.reduce((a,b)=>a+b,0);
+const NE=14;
+function pointOn(s){
+  s=((s%LOOP)+LOOP)%LOOP;
+  for(let k=0;k<SEG.length;k++){
+    if(s<=LENS[k]){const [x1,y1,x2,y2]=SEG[k],u=s/LENS[k];return [x1+(x2-x1)*u,y1+(y2-y1)*u];}
+    s-=LENS[k];
+  }
+  return [SEG[0][0],SEG[0][1]];
+}
+function duration(){return 6}
+function scene(p,v){
+  const curV=v*p, curI=curV/4.7;             // 1000 / 4700 = 1 / 4.7 mA/V
+  const px=vv=>396+vv/40*152, py=ma=>228-Math.min(9,ma)/9*164;
+  let s='';
+  // 右侧 I–V 图
+  for(let k=0;k<=4;k++){
+    const x=396+38*k;
+    s+=line(x,64,x,228,grid,1)+label(x,242,String(k*10),muted,'middle',12);
+  }
+  for(let k=0;k<=3;k++){
+    const y=228-164*k/3;
+    s+=line(396,y,548,y,grid,1)+label(390,y+4,k===0?'0':String(k*3),muted,'end',12);
+  }
+  s+=line(396,64,396,228,pale,2)+line(396,228,548,228,pale,2);
+  s+=label(396,54,'I / mA',pale,'start',13)+label(548,262,'V / V',pale,'end',13);
+  s+=line(396,228,548,py(40/4.7),'#5d8fc7',2.5);
+  [10,20,30,40].forEach(vv=>{s+=dot(px(vv),py(vv/4.7),3.2,pale);});
+  s+=line(px(curV),py(curI),px(curV),228,gold,1)+line(396,py(curI),px(curV),py(curI),gold,1);
+  s+=dot(px(curV),py(curI),6,gold);
+  s+=label(402,78,curI.toFixed(2)+' mA',gold,'start',14);
+  // 左侧电路（图 3-3）
+  s+=line(80,72,165,72,wire,3)+line(245,72,330,72,wire,3);
+  s+=line(330,72,330,128,wire,3)+line(330,172,330,228,wire,3);
+  s+=line(80,228,330,228,wire,3);
+  s+=line(80,72,80,138,wire,3)+line(80,162,80,228,wire,3);
+  s+='<polyline points="'+ZIG+'" fill="none" stroke="'+gold+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+=label(205,28,'R1',pale,'middle',16)+label(205,48,'4.7 kΩ',pale,'middle',16);
+  s+=line(60,138,100,138,pale,3)+line(70,146,90,146,pale,3)+line(60,154,100,154,pale,3)+line(70,162,90,162,pale,3);
+  s+=label(52,143,'+',gold,'end',16)+label(52,171,'−',pale,'end',16);
+  s+=label(80,258,'V1 = '+v+' V',pale,'middle',16);
+  s+='<circle cx="330" cy="150" r="22" fill="#0b172b" stroke="'+cyan+'" stroke-width="3"/>';
+  s+=label(330,157,'A',cyan,'middle',20);
+  s+=label(296,198,'I = '+curI.toFixed(2)+' mA',gold,'end',14);
+  s+=arrow(122,72,'right')+arrow(285,72,'right')+arrow(330,102,'down')+arrow(330,198,'down')+arrow(240,228,'left')+arrow(120,228,'left')+arrow(80,102,'up')+arrow(80,198,'up');
+  s+=label(270,58,'I',gold,'end',15);
+  const travel=0.8*LOOP*(v/10)*p*p, eOp=curV>0?0.95:0.45;
+  for(let k=0;k<NE;k++){
+    const [x,y]=pointOn(k*LOOP/NE+travel);
+    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="#84d7ff" opacity="'+eOp+'"/>';
+  }
+  const targetI=v/4.7;
+  let ratio;
+  if(v===0) ratio='电压为 0 V，电流为 0 mA。';
+  else if(v===10) ratio='例 3-1：10 V 加在 4.7 kΩ 上，电流约 2.13 mA。';
+  else ratio='电压是 10 V 的 '+fmt(v/10)+' 倍；R 不变，电流也变为原来的 '+fmt(v/10)+' 倍（'+(10/4.7).toFixed(3)+' mA → '+targetI.toFixed(3)+' mA）。';
+  return {
+    svg:s,
+    caption:'当前 '+fmt(curV)+' V，电流 '+curI.toFixed(2)+' mA',
+    result:targetI.toFixed(2)+' mA',
+    calc:v>0?v+' V ÷ 4.7 kΩ = '+targetI.toFixed(3)+' mA ≈ '+targetI.toFixed(2)+' mA':'电压为 0 V 时，电流为 0 mA。',
+    ratio
+  };
+}
+const initialFraction=1;
+const length=duration();
+let elapsed=params.has('t')?Math.max(0,Math.min(length,Number(params.get('t'))||0)):length*initialFraction;
+let raf=null, start=0, rate=1;
+if(params.has('v')){
+  const v=Number(params.get('v'));
+  if(Number.isFinite(v))voltage.value=String(Math.max(0,Math.min(40,Math.round(v))));
+}
+function render(){
+  const p=elapsed/length, v=voltage.valueAsNumber;
+  const {svg,caption,result,calc,ratio}=scene(p,v);
+  diagram.innerHTML=svg;
+  diagram.setAttribute('aria-label','LTspice 例 3-1 电路与伏安关系。'+caption);
+  byId('caption').textContent=caption;
+  byId('clock').textContent=elapsed.toFixed(2)+' / '+length+' s';
+  seek.value=Math.round(p*1000);
+  seek.setAttribute('aria-valuetext','第 '+elapsed.toFixed(2)+' 秒，共 '+length+' 秒');
+  play.textContent=raf!==null?'暂停':p>=1?'重播':p>0?'继续':'播放';
+  if(byId('result').textContent!==result)byId('result').textContent=result;
+  byId('calculation').textContent=calc;
+  byId('ratio').textContent=ratio;
+}
+function stop(){
+  if(raf!==null)cancelAnimationFrame(raf);
+  raf=null;
+}
+function step(now){
+  elapsed=Math.min(length,Math.max(0,(now-start)*rate/1000));
+  raf=elapsed===length?null:requestAnimationFrame(step);
+  render();
+}
+function run(){
+  stop();
+  if(elapsed>=length)elapsed=0;
+  start=performance.now()-1000*elapsed/rate;
+  raf=requestAnimationFrame(step);
+  render();
+}
+function update(){
+  stop();
+  const fraction=elapsed/length;
+  elapsed=fraction*length;
+  const v=voltage.value;
+  byId('voltageValue').textContent=v+' V';
+  voltage.setAttribute('aria-valuetext',v+' V');
+  presets.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===voltage.valueAsNumber)));
+  render();
+}
+play.onclick=()=>{if(raf===null)run();else{stop();render()}};
+byId('replay').onclick=()=>{elapsed=0;run()};
+byId('reset').onclick=()=>{
+  voltage.value=voltage.defaultValue;
+  byId('speed').value='1';rate=1;elapsed=length*initialFraction;update();
+};
+byId('speed').onchange=e=>{
+  rate=Number(e.target.value);
+  if(raf!==null)run();
+};
+seek.oninput=()=>{stop();elapsed=length*seek.valueAsNumber/1000;render()};
+voltage.oninput=update;
+presets.forEach(b=>b.onclick=()=>{voltage.value=b.dataset.v;elapsed=length;update()});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,button,select,a,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();play.click()}
+  if(e.key.toLowerCase()==='r')byId('replay').click();
+});
+update();
+if(params.get('play')==='1')run();
+</script>
+</body>
+</html>

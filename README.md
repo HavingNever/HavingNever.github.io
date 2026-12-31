@@ -24,6 +24,7 @@
 | [地与参考电位](components/ground.html) | 图 2-47、2-48 的地符号、节点电压与回流路径 |
 | [万用表接线练习](components/multimeter.html) · [数字表](components/multimeter.html#digital) · [模拟表](components/multimeter.html#analog) | 2.7 图 2-49 至 2-57，模拟接线与表笔反接、3½ 位分辨率和例 2-9 的指针读数 |
 | [式 3-1 至 3-3](formulas/3-01-ohms-law.html) | 欧姆定律和电流随电压变化的图线 |
+| [LTspice 仿真 · 例 3-1 / E03-01](ltspice/e03-01.html) | 图 3-3 的 LTspice 工程文件（`.op` 与 10–40 V 直流扫描）和交互动画，对照 2.13、6.38、8.51 mA |
 | [式 4-1、4-3](formulas/4-03-power.html) | 电功率 P = W/t = VI，恒定直流下的累计能量 |
 | [第 2 章](notes/chapter-02.html) · [Markdown](notes/chapter-02.md) | 电压、电流和电阻，物理量对照表与联动实验 |
 | [第 3 章](notes/chapter-03.html) · [Markdown](notes/chapter-03.md) | 欧姆定律、单位换算和自测 |
@@ -38,6 +39,7 @@
 ## 公式实验与笔记
 
 - 图解放在 `components/`，独立工具放在 `tools/`。工具入口放在对应小节，用 `data-type="tools"`，公式实验也可加 `data-tool` 让同一条目同时出现在“工具”中。
+- LTspice 工程放在 `ltspice/`，对应动画与下载页放在同一目录的英文 kebab-case HTML；首页条目用 `data-type="ltspice"`，筛选入口为 `index.html#ltspice`，条目也要有对应的 `data-numbers` 图号或例号。
 - 用 `index.html#section-25` 定位 2.5 电阻，用 `formulas/2-04-conductance.html?ohms=4700` 传入以 Ω 为单位的正阻值。
 
 - 目录用 `index.html#chapter-2` 定位章节。旧的分类链接会打开相应筛选，`index.html#demo` 会转到独立的综合实验页。
