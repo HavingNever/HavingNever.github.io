@@ -25,6 +25,7 @@
 | [万用表接线练习](components/multimeter.html) · [数字表](components/multimeter.html#digital) · [模拟表](components/multimeter.html#analog) | 2.7 图 2-49 至 2-57，模拟接线与表笔反接、3½ 位分辨率和例 2-9 的指针读数 |
 | [式 3-1 至 3-3](formulas/3-01-ohms-law.html) | 欧姆定律和电流随电压变化的图线 |
 | [LTspice 仿真 · 例 3-1 / E03-01](ltspice/e03-01.html) | 图 3-3 的 LTspice 工程文件（`.op` 与 10–40 V 直流扫描）和交互动画，对照 2.13、6.38、8.51 mA |
+| [LTspice 仿真 · 3.2 电流的计算 / E03-03](ltspice/e03-03.html) | 图 3-6 至 3-9 的电流计算与公制词头（`.op` 与 `.step` 220/330 Ω），串联电流表 / 并联电压表测量动画，对照 0.455 A、0.303 A |
 | [式 4-1、4-3](formulas/4-03-power.html) | 电功率 P = W/t = VI，恒定直流下的累计能量 |
 | [第 2 章](notes/chapter-02.html) · [Markdown](notes/chapter-02.md) | 电压、电流和电阻，物理量对照表与联动实验 |
 | [第 3 章](notes/chapter-03.html) · [Markdown](notes/chapter-03.md) | 欧姆定律、单位换算和自测 |

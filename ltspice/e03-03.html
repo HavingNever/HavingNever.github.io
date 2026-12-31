@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1a">
+<title>3.2 电流的计算 · LTspice 仿真 · 电路原理</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--text:#e8eefc;--muted:#acbfdb;--line:#263851;--cyan:#7dd3fc;--gold:#fcd34d;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0,#102648,transparent 58%),var(--bg);min-height:100vh;font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:auto;padding:20px 0 42px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{font-size:14px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+nav a{padding:5px 0}
+nav:last-child{border-top:1px solid var(--line);border-bottom:none;padding-top:20px;margin-top:30px}
+header{margin:28px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;text-wrap:balance;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-size:20px;margin-bottom:8px}
+p{color:#c3d2e8}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{color:var(--cyan);font-size:14px;letter-spacing:.06em}
+.experiment{background:#0e1c33;border:1px solid #2a4262;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:24px;min-width:0;background:linear-gradient(#75a9ff09 1px,transparent 1px),linear-gradient(90deg,#75a9ff09 1px,transparent 1px),#0b172b;background-size:26px 26px}
+.panel{padding:24px;min-width:0;border-left:1px solid var(--line)}
+.formula{font:italic 600 clamp(25px,3vw,34px)/1.35 Cambria,Georgia,serif;color:var(--cyan)}
+.number{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;color:var(--gold);white-space:nowrap}
+.diagram{display:block;width:100%;margin:auto;max-width:620px}
+.modebar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.modebar select{min-height:40px;padding:5px 10px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;color:var(--muted);margin:4px 0 2px}
+.legend .e-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#84d7ff;margin-right:6px;vertical-align:0}
+.legend .i-arrow{color:var(--gold);font-weight:700;margin-right:4px}
+#caption{min-height:1.8em;text-align:center;color:#c4d9f6}
+#calculation{margin:8px 0 4px;font-size:17px;overflow-wrap:anywhere}
+#expanded{margin:0 0 8px;font-size:15px;color:#b9cdea;overflow-wrap:anywhere}
+#rule{margin:2px 0 0;overflow-wrap:anywhere}
+#note{margin:2px 0 12px;overflow-wrap:anywhere}
+#note:not(:empty){color:var(--gold)}
+p:empty{display:none}
+.field{margin:10px 0}
+.field>label{display:block;margin:0 0 4px;color:#c3d2e8;font-size:15px}
+.field>select{width:100%;max-width:100%}
+.inputrow{display:flex;gap:8px}
+.inputrow input{flex:1 1 auto;min-width:0;width:100%;cursor:text}
+.inputrow select{flex:0 0 auto;min-width:80px}
+input[type=number]{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 12px;border-radius:10px;min-height:44px}
+input[type=number]:hover,input[type=number]:focus{border-color:var(--cyan)}
+button,select{font:inherit;color:inherit;background:#182c47;border:1px solid #35506e;padding:7px 15px;border-radius:10px;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+.primary{color:#082339;background:var(--cyan);border-color:transparent;font-weight:700}
+.primary:hover{background:#a9e3ff}
+input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--cyan);cursor:pointer}
+.files{margin-top:28px}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.file{display:block;border:1px solid #35506e;border-radius:12px;padding:12px 16px;background:#10203a}
+.file:hover{border-color:var(--cyan);text-decoration:none}
+.file strong{display:block;color:var(--cyan);font-size:17px}
+.file span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.files table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 10px}
+.files th,.files td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.files th{color:var(--cyan);font-weight:600}
+.files ul{margin:8px 0 0;padding-left:22px}
+.files li{margin:4px 0}
+.nw{white-space:nowrap}
+.files td:first-child{white-space:nowrap}
+.files .units th:nth-child(-n+3),.files .units td:nth-child(-n+3){white-space:nowrap}
+.files .sim th:nth-child(-n+2),.files .sim td:nth-child(-n+2){white-space:nowrap}
+code{font:14px Consolas,ui-monospace,monospace;color:#ffd98a;background:#10203a;padding:1px 5px;border-radius:6px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.explain article{border-top:1px solid var(--line);padding-top:16px}
+strong{color:var(--text)}
+details{margin-top:14px;background:#10203a;padding:14px 18px;border-radius:12px}
+summary{cursor:pointer;color:var(--cyan)}
+details p{margin-top:10px}
+details ul,details ol{margin:8px 0 0;padding-left:22px}
+details li{margin:4px 0}
+.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:800px){
+ .experiment,.explain{grid-template-columns:1fr}
+ .panel{border:0;border-top:1px solid var(--line)}
+ .stage,.panel{padding:16px}
+ header{margin:20px 0}
+ .diagram{max-width:480px}
+ .downloads{grid-template-columns:1fr}
+}
+@media(max-width:460px){
+ body{font-size:15px}
+ .stage,.panel{padding:13px}
+ nav{font-size:13px}
+ button,select{padding:6px 12px}
+ #caption,.small,small{font-size:13px}
+ #calculation{margin:6px 0 4px;font-size:15px}
+ #expanded{font-size:14px}
+ .number{font-size:23px}
+ .field{margin:8px 0}
+ .field>label{font-size:14px}
+ .files table{font-size:13px}
+ .files th,.files td{padding:6px 4px}
+ .diagram .t-in{font-size:17px}
+ .diagram .t-cap{font-size:14px}
+ .diagram .t-read{font-size:19px}
+ .diagram .t-i{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="页面导航"><a href="../index.html#ltspice">← LTspice 仿真</a><a rel="prev" href="e03-01.html">‹ 例 3-1 欧姆定律</a><a rel="next" href="../notes/chapter-03.html">第 3 章笔记 ›</a></nav>
+<header>
+  <div class="kicker">第 3 章 · 3.2 电流的计算 · 例 3-3 至 3-10 · 图 3-6 至 3-9 · 第 59–61 页 · LTspice 文件 E03-03</div>
+  <h1>电流怎样算，又怎样测？</h1>
+  <p>用欧姆定律 I = V / R 计算电路中的电流，带 kΩ、MΩ、kV 的读数怎样换成 mA、μA，再用 LTspice 核对图 3-6 的 <code>.op</code> 结果。</p>
+</header>
+<section class="experiment" aria-label="3.2 电流的计算与测量实验">
+  <div class="stage">
+    <div class="row small"><span>E03-03 · 图 3-6 · 测量电路电流（示意播放）</span><span id="clock"></span></div>
+    <svg id="diagram" class="diagram" viewBox="20 0 500 280" role="img"></svg>
+    <div class="modebar"><label for="mode">测量方式</label>
+      <select id="mode" aria-label="测量方式">
+        <option value="direct" selected>直接测量：串联电流表</option>
+        <option value="indirect">间接测量：并联电压表</option>
+      </select>
+    </div>
+    <div class="legend"><span><i class="e-dot"></i>自由电子 e⁻（与电流反向）</span><span><i class="i-arrow">→</i>约定电流 I（正电荷方向）</span></div>
+    <div id="caption"></div>
+    <input id="seek" type="range" min="0" max="1000" aria-label="动画进度">
+    <div class="row">
+      <button id="play" class="primary">播放</button>
+      <button id="replay">从头播放</button>
+      <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="formula">I = V / R</span><span class="number" id="result" aria-live="polite"></span></div>
+    <p id="calculation"></p>
+    <p id="expanded"></p>
+    <div class="field">
+      <label for="vnum">电压 V（已知电阻两端的电压）</label>
+      <div class="inputrow">
+        <input type="number" id="vnum" value="100" min="0" step="any" inputmode="decimal">
+        <select id="vunit" aria-label="电压单位"><option value="V" selected>V</option><option value="kV">kV</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="rnum">电阻 R</label>
+      <div class="inputrow">
+        <input type="number" id="rnum" value="220" min="0.001" step="any" inputmode="decimal">
+        <select id="runit" aria-label="电阻单位"><option value="Ω" selected>Ω</option><option value="kΩ">kΩ</option><option value="MΩ">MΩ</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="preset">教材例题、同步练习与检测</label>
+      <select id="preset"></select>
+    </div>
+    <p id="rule" class="small"></p>
+    <p id="note" class="small"></p>
+    <button id="reset">恢复初值</button>
+  </div>
+</section>
+<section class="files" aria-label="公式与公制词头">
+  <h2>公式与公制词头</h2>
+  <p>求电流用欧姆定律（式 3-1）：<strong>I = V / R</strong>。V 用伏[特]、R 用欧[姆]时，I 的单位是安[培]；R 必须大于 0。带词头时先把千（k = 10³）、兆（M = 10⁶）换成 10 的幂，再相除。</p>
+  <table class="units">
+    <thead><tr><th>电压单位</th><th>电阻单位</th><th>电流单位</th><th>教材例题</th></tr></thead>
+    <tbody>
+      <tr><td>V</td><td>Ω</td><td>A</td><td><span class="nw">例 3-3：</span><span class="nw">100 V</span> ÷ <span class="nw">220 Ω</span> = <span class="nw">0.455 A</span></td></tr>
+      <tr><td>V</td><td>kΩ</td><td>mA</td><td><span class="nw">例 3-5：</span><span class="nw">50 V</span> ÷ <span class="nw">1.0 kΩ</span> = <span class="nw">50 mA</span></td></tr>
+      <tr><td>V</td><td>kΩ</td><td>mA</td><td><span class="nw">例 3-6：</span><span class="nw">30 V</span> ÷ <span class="nw">5.6 kΩ</span> = <span class="nw">5.36 mA</span></td></tr>
+      <tr><td>V</td><td>MΩ</td><td>μA</td><td><span class="nw">例 3-7：</span><span class="nw">25 V</span> ÷ <span class="nw">4.7 MΩ</span> = <span class="nw">5.32 μA</span></td></tr>
+      <tr><td>V</td><td>MΩ</td><td>μA</td><td><span class="nw">例 3-8：</span><span class="nw">25 V</span> ÷ <span class="nw">1.8 MΩ</span> = <span class="nw">13.9 μA</span></td></tr>
+      <tr><td>kV</td><td>kΩ</td><td>A</td><td><span class="nw">例 3-9：</span><span class="nw">24 kV</span> ÷ <span class="nw">12 kΩ</span> = <span class="nw">2 A</span>（10³ 与 10³ 相消）</td></tr>
+      <tr><td>kV</td><td>MΩ</td><td>mA</td><td><span class="nw">例 3-10：</span><span class="nw">50 kV</span> ÷ <span class="nw">100 MΩ</span> = <span class="nw">0.5 mA</span>（10³ ÷ 10⁶ = 10⁻³）</td></tr>
+    </tbody>
+  </table>
+  <p><strong>统一到 1～1000：</strong>0.455 A 可写成 455 mA，0.5 mA 可写成 500 μA；例 3-10 按伏 ÷ 兆欧直接读出 0.5 mA。在 LTspice 里，千欧写 <code>1k</code>，兆欧必须写 <code>4.7Meg</code>（<code>M</code> 在 SPICE 中表示毫，10⁻³），微写 <code>u</code>。</p>
+  <p><strong>测电流的两种方法：</strong>把电流表串联在电路中，读数就是电流；也可用电压表测已知电阻两端的电压，再由 I = V / R 算出电流。低阻值精密检测电阻（例 3-4 的 0.50 Ω）只产生很小的电压，常用来间接测电流。</p>
+</section>
+<section class="files" aria-label="LTspice 仿真文件与结果">
+  <h2>LTspice 仿真文件</h2>
+  <p>工程文件 <code>E03-03.asc</code> 用 LTspice 26.2.1 绘制，对应图 3-6：V1 = 100 V，R1 = 220 Ω（由 <code>.param Rval=220</code> 给出），用 <code>.op</code> 求直流工作点；<code>.step param Rval list 220 330</code> 再算一次同步练习的 330 Ω。</p>
+  <div class="downloads">
+    <a class="file" href="E03-03/E03-03.asc" download><strong>E03-03.asc</strong><span>3.2 电流的计算 · 图 3-6 · 100 V 与 220 Ω（步进 330 Ω）· .op 直流工作点</span></a>
+  </div>
+  <table class="sim">
+    <thead><tr><th>电阻 R1</th><th>LTspice I(R1)</th><th>手算 V ÷ R · 对应教材</th></tr></thead>
+    <tbody>
+      <tr><td>220 Ω</td><td>454.545 mA</td><td><span class="nw">例 3-3</span>（图 3-6）：<span class="nw">100 V</span> ÷ <span class="nw">220 Ω</span> = <span class="nw">0.4545 A</span> ≈ <span class="nw">0.455 A</span></td></tr>
+      <tr><td>330 Ω</td><td>303.030 mA</td><td><span class="nw">同步练习</span>（例 3-3 后）：<span class="nw">100 V</span> ÷ <span class="nw">330 Ω</span> = <span class="nw">0.3030 A</span> ≈ <span class="nw">0.303 A</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">表中 LTspice 读数取自 <code>E03-03.asc</code> 的运行结果：两步的 I(R1) 分别为 0.454545 A 与 0.303030 A（454.545 mA、303.030 mA）；V(n001) 均为 100 V，I(V1) 分别为 −454.545 mA 与 −303.030 mA。I(R1) 为正，表示电流从 R1 的 N001 端（SpiceOrder 1，接 V1 正极）流向地端；I(V1) 为负表示电压源供出电流。R1 变大而电压不变，电流由 0.455 A 降到 0.303 A。</p>
+</section>
+<section class="explain">
+  <article><h2>怎样读图</h2><p>动画把图 3-6 的电池、导线和电阻 R 画成回路，测量方式可切换：<strong>直接测量</strong>时电流表串联在回路中，读数就是电流；<strong>间接测量</strong>时电压表并联在 R 两端，先读电压再用 I = V / R 算出电流。金色箭头是约定电流 I，从电池正极出发沿顺时针方向；蓝色电子逆着它漂移。播放时表头读数从 0 升到终值，电子随之漂移，读数和漂移速度都是示意，不按真实时间比例。</p></article>
+  <article><h2>在 LTspice 里核对什么</h2><p><code>.op</code> 直接解出节点电压 V(n001) 与流过 R1 的电流 I(R1)。R1 的 SpiceOrder 1 端接 V1 正极，所以 I(R1) 为正，I(V1) 为负。保持 100 V，把 R1 从 220 Ω 换成 330 Ω，电流从 454.545 mA 降到 303.030 mA，与手算 0.455 A、0.303 A 一致。带词头的电阻在 LTspice 中写 <code>1k</code>、<code>4.7Meg</code>，不要写成 <code>4.7M</code>。</p></article>
+</section>
+<details>
+  <summary>同步练习答案（例 3-3 至 3-10 后）</summary>
+  <ul>
+    <li>例 3-3：R 变为 330 Ω，100 V ÷ 330 Ω = 0.303 A。</li>
+    <li>例 3-4：压降 0.8 V，0.8 V ÷ 0.50 Ω = 1.60 A。</li>
+    <li>例 3-5：R 变为 10 kΩ，50 V ÷ 10 kΩ = 5.00 mA。</li>
+    <li>例 3-6：R 变为 2.2 kΩ，30 V ÷ 2.2 kΩ = 13.6 mA。</li>
+    <li>例 3-7：25 V 增加到 100 V，100 V ÷ 4.7 MΩ = 21.3 μA。</li>
+    <li>例 3-8：R 加倍为 3.6 MΩ，25 V ÷ 3.6 MΩ = 6.94 μA。</li>
+    <li>例 3-9：1 kV、27 kΩ，0.0370 A = 37.0 mA。</li>
+    <li>例 3-10：10 kV、6.8 MΩ，10 kV ÷ 6.8 MΩ = 1.47 mA。</li>
+  </ul>
+</details>
+<details>
+  <summary>学习效果检测答案（第 61 页）</summary>
+  <ol>
+    <li>10 V ÷ 5.6 Ω = 1.79 A</li>
+    <li>100 V ÷ 560 Ω = 0.179 A（179 mA）</li>
+    <li>5 V ÷ 2.2 kΩ = 2.27 mA</li>
+    <li>15 V ÷ 4.7 MΩ = 3.19 μA</li>
+    <li>20 kV ÷ 4.7 MΩ = 4.26 mA</li>
+    <li>10 kV ÷ 2.2 MΩ = 4.55 mA</li>
+  </ol>
+</details>
+<div class="links"><a href="e03-01.html">例 3-1 的 LTspice 仿真 ›</a><a href="../formulas/3-01-ohms-law.html">欧姆定律实验 ›</a><a href="../notes/chapter-03.html">第 3 章笔记 ›</a><a href="../index.html#ltspice">全部 LTspice 仿真 ›</a></div>
+<nav aria-label="课后导航"><a href="../index.html#ltspice">← LTspice 仿真</a><a rel="prev" href="e03-01.html">‹ 例 3-1 欧姆定律</a><a rel="next" href="../notes/chapter-03.html">第 3 章笔记 ›</a></nav>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const play=byId('play'),seek=byId('seek'),diagram=byId('diagram');
+const vnum=byId('vnum'),rnum=byId('rnum'),vunit=byId('vunit'),runit=byId('runit');
+const preset=byId('preset'),modeSel=byId('mode');
+const params=new URLSearchParams(location.search);
+const cyan='#7dd3fc',gold='#fcd34d',pale='#c9dbf8',muted='#8ea9cb',wire='#6f97c4';
+const VUNITS={'V':{exp:0},'kV':{exp:3}};
+const RUNITS={'Ω':{exp:0},'kΩ':{exp:3},'MΩ':{exp:6}};
+const IEXP={[-9]:'nA',[-6]:'μA',[-3]:'mA',[0]:'A',[3]:'kA',[6]:'MA'};
+const RULES={
+  '0,0':'伏特 ÷ 欧姆 → 安培（A）。',
+  '0,3':'伏特 ÷ 千欧 → 毫安（mA）：1 kΩ = 1×10³ Ω。',
+  '0,6':'伏特 ÷ 兆欧 → 微安（μA）：1 MΩ = 1×10⁶ Ω。',
+  '3,0':'千伏 ÷ 欧姆 → 千安（kA）：1 kV = 1×10³ V。',
+  '3,3':'千伏 ÷ 千欧 → 安培（A）：10³ 相消。',
+  '3,6':'千伏 ÷ 兆欧 → 毫安（mA）：10³ ÷ 10⁶ = 10⁻³。'
+};
+const PRESETS=[
+  {id:'ex3-3',g:'教材例题',t:'例 3-3 · 图 3-6：100 V，220 Ω',v:'100',vu:'V',r:'220',ru:'Ω'},
+  {id:'ex3-4',g:'教材例题',t:'例 3-4 · 精密检测电阻：1.20 V，0.50 Ω',v:'1.20',vu:'V',r:'0.50',ru:'Ω'},
+  {id:'ex3-5',g:'教材例题',t:'例 3-5 · 图 3-7：50 V，1.0 kΩ',v:'50',vu:'V',r:'1.0',ru:'kΩ'},
+  {id:'ex3-6',g:'教材例题',t:'例 3-6 · 图 3-8：30 V，5.6 kΩ',v:'30',vu:'V',r:'5.6',ru:'kΩ'},
+  {id:'ex3-7',g:'教材例题',t:'例 3-7 · 图 3-9：25 V，4.7 MΩ',v:'25',vu:'V',r:'4.7',ru:'MΩ'},
+  {id:'ex3-8',g:'教材例题',t:'例 3-8 · 图 3-9：25 V，1.8 MΩ',v:'25',vu:'V',r:'1.8',ru:'MΩ'},
+  {id:'ex3-9',g:'教材例题',t:'例 3-9：24 kV，12 kΩ',v:'24',vu:'kV',r:'12',ru:'kΩ'},
+  {id:'ex3-10',g:'教材例题',t:'例 3-10：50 kV，100 MΩ',v:'50',vu:'kV',r:'100',ru:'MΩ'},
+  {id:'p3-3',g:'同步练习',t:'例 3-3 后：R 变为 330 Ω',v:'100',vu:'V',r:'330',ru:'Ω'},
+  {id:'p3-4',g:'同步练习',t:'例 3-4 后：压降 0.8 V',v:'0.8',vu:'V',r:'0.50',ru:'Ω'},
+  {id:'p3-5',g:'同步练习',t:'例 3-5 后：R 变为 10 kΩ',v:'50',vu:'V',r:'10',ru:'kΩ'},
+  {id:'p3-6',g:'同步练习',t:'例 3-6 后：R 变为 2.2 kΩ',v:'30',vu:'V',r:'2.2',ru:'kΩ'},
+  {id:'p3-7',g:'同步练习',t:'例 3-7 后：25 V 增加到 100 V',v:'100',vu:'V',r:'4.7',ru:'MΩ'},
+  {id:'p3-8',g:'同步练习',t:'例 3-8 后：R 加倍为 3.6 MΩ',v:'25',vu:'V',r:'3.6',ru:'MΩ'},
+  {id:'p3-9',g:'同步练习',t:'例 3-9 后：1 kV，27 kΩ（求 mA）',v:'1',vu:'kV',r:'27',ru:'kΩ'},
+  {id:'p3-10',g:'同步练习',t:'例 3-10 后：10 kV，6.8 MΩ',v:'10',vu:'kV',r:'6.8',ru:'MΩ'},
+  {id:'q1',g:'学习效果检测',t:'1：10 V，5.6 Ω',v:'10',vu:'V',r:'5.6',ru:'Ω'},
+  {id:'q2',g:'学习效果检测',t:'2：100 V，560 Ω',v:'100',vu:'V',r:'560',ru:'Ω'},
+  {id:'q3',g:'学习效果检测',t:'3：5 V，2.2 kΩ',v:'5',vu:'V',r:'2.2',ru:'kΩ'},
+  {id:'q4',g:'学习效果检测',t:'4：15 V，4.7 MΩ',v:'15',vu:'V',r:'4.7',ru:'MΩ'},
+  {id:'q5',g:'学习效果检测',t:'5：4.7 MΩ 两端 20 kV',v:'20',vu:'kV',r:'4.7',ru:'MΩ'},
+  {id:'q6',g:'学习效果检测',t:'6：2.2 MΩ 两端 10 kV',v:'10',vu:'kV',r:'2.2',ru:'MΩ'}
+];
+function line(x,y,x2,y2,color,width=2){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+}
+function label(x,y,text,color=pale,anchor='middle',size=15,weight='400',cls=''){
+  return '<text x="'+x+'" y="'+y+'"'+(cls?' class="'+cls+'"':'')+' text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+text+'</text>';
+}
+function arrow(x,y,dir,color=gold){
+  const s=7,pts={right:[[x-s,y-s],[x+s,y],[x-s,y+s]],down:[[x-s,y-s],[x+s,y-s],[x,y+s]],left:[[x+s,y-s],[x-s,y],[x+s,y+s]],up:[[x-s,y+s],[x,y-s],[x+s,y+s]]}[dir];
+  return '<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+color+'"/>';
+}
+// 电阻之字形：右边竖放，从 y=138 到 y=202
+const ZIG=(()=>{const p=[[420,138]];for(let k=0;k<6;k++)p.push([420+(k%2?-14:14),138+(k+0.5)*64/6]);p.push([420,202]);return p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');})();
+// 电子路径：从电源负极出发，经下导线、电阻、上导线回到正极（逆约定电流）
+const SEG=[[96,198,96,250],[96,250,420,250],[420,250,420,202],[420,202,420,138],[420,138,420,84],[420,84,96,84],[96,84,96,138]];
+const LENS=SEG.map(([a,b,c,d])=>Math.hypot(c-a,d-b));
+const LOOPLEN=LENS.reduce((a,b)=>a+b,0);
+const NE=16;
+function pointOn(s){
+  s=((s%LOOPLEN)+LOOPLEN)%LOOPLEN;
+  for(let k=0;k<SEG.length;k++){
+    if(s<=LENS[k]){const [x1,y1,x2,y2]=SEG[k],u=s/LENS[k];return [x1+(x2-x1)*u,y1+(y2-y1)*u];}
+    s-=LENS[k];
+  }
+  return [SEG[0][0],SEG[0][1]];
+}
+function toSup(n){
+  const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  return String(n).split('').map(c=>m[c]||c).join('');
+}
+function fmtSig(x){
+  if(!isFinite(x))return '—';
+  if(x===0)return '0.00';
+  const a=Math.abs(x);
+  if(a>=0.001&&a<1000){
+    const t=x.toPrecision(3);
+    if(!/e/i.test(t))return t;
+  }
+  const e=Math.floor(Math.log10(a));
+  let m=x/Math.pow(10,e);
+  if(Math.abs(m)>=9.995){m/=10;e+=1;}
+  return m.toFixed(2)+'×10'+toSup(e);
+}
+function fmtVal(x){
+  if(!isFinite(x))return '—';
+  const a=Math.abs(x);
+  if(a>=0.001&&a<10000)return String(Number(x.toPrecision(4)));
+  return fmtSig(x);
+}
+function fillPresets(){
+  const groups=[];
+  PRESETS.forEach(p=>{if(!groups.includes(p.g))groups.push(p.g);});
+  let html='<option value="">自定义</option>';
+  for(const g of groups){
+    html+='<optgroup label="'+g+'">';
+    PRESETS.filter(p=>p.g===g).forEach(p=>{html+='<option value="'+p.id+'">'+p.t+'</option>';});
+    html+='</optgroup>';
+  }
+  preset.innerHTML=html;
+}
+function setPresetValues(id){
+  const p=PRESETS.find(q=>q.id===id);
+  if(!p)return;
+  vnum.value=p.v;vunit.value=p.vu;rnum.value=p.r;runit.value=p.ru;
+}
+function syncPreset(){
+  const v=Number(vnum.value),r=Number(rnum.value);
+  const hit=vnum.value.trim()!==''&&rnum.value.trim()!==''&&PRESETS.find(p=>p.vu===vunit.value&&p.ru===runit.value&&Math.abs(Number(p.v)-v)<=1e-9*Math.max(1,Math.abs(v))&&Math.abs(Number(p.r)-r)<=1e-9*Math.max(1,Math.abs(r)));
+  preset.value=hit?hit.id:'';
+}
+function readState(){
+  const vTxt=vnum.value.trim(),rTxt=rnum.value.trim(),vu=vunit.value,ru=runit.value;
+  const v=Number(vTxt),r=Number(rTxt);
+  const mode=modeSel.value;
+  const eV=VUNITS[vu].exp,eR=RUNITS[ru].exp,eI=eV-eR,unit=IEXP[eI];
+  let error='';
+  if(vnum.validity.badInput||vTxt===''||!isFinite(v))error='请输入电压数值。';
+  else if(rnum.validity.badInput||rTxt===''||!isFinite(r))error='请输入电阻数值。';
+  else if(v<0)error='电压不能为负值。';
+  else if(r<=0)error='电阻必须大于 0 Ω。';
+  if(error)return {ok:false,error,mode,vTxt,rTxt,vu,ru,unit,eV,eR,eI};
+  return {ok:true,mode,vTxt,rTxt,vu,ru,v,r,mant:v/r,eV,eR,eI,unit};
+}
+function rangeNote(st){
+  const m=st.mant;
+  if(m===0)return '电压为 0 V 时没有电流，电子不漂移。';
+  if(m>=1&&m<1000)return '结果 '+fmtSig(m)+' 在 1～1000 内，直接读作 '+st.unit+'。';
+  if(m<1){
+    const u2=IEXP[st.eI-3];
+    if(u2)return '结果 '+fmtSig(m)+' '+st.unit+' 不在 1～1000 内；按词头规则可写成 '+fmtSig(m*1000)+' '+u2+'。';
+  }else{
+    const u3=IEXP[st.eI+3];
+    if(u3)return '结果 '+fmtSig(m)+' '+st.unit+' 不在 1～1000 内；按词头规则可写成 '+fmtSig(m/1000)+' '+u3+'。';
+  }
+  return '';
+}
+function expandedLine(st){
+  if(st.eV===0&&st.eR===0)return '';
+  const vf=st.vTxt+(st.eV===3?'×10³ V':' V');
+  const rf=st.rTxt+(st.eR===3?'×10³ Ω':st.eR===6?'×10⁶ Ω':' Ω');
+  const si=st.eI!==0?'×10'+toSup(st.eI)+' A':' A';
+  return '展开单位：I = ('+vf+') ÷ ('+rf+') = '+fmtSig(st.mant)+si+(st.eI!==0?' = '+fmtSig(st.mant)+' '+st.unit:'');
+}
+function scene(p,st){
+  const direct=st.mode==='direct';
+  const ok=st.ok;
+  const mant=ok?st.mant:0;
+  const active=ok&&st.v>0&&st.r>0;
+  let s='';
+  // 导线
+  if(direct){
+    s+=line(96,84,236,84,wire,3)+line(280,84,420,84,wire,3);
+  }else{
+    s+=line(96,84,420,84,wire,3);
+    s+=line(420,120,340,120,wire,3)+line(340,120,340,148,wire,3)+line(340,192,340,220,wire,3)+line(340,220,420,220,wire,3);
+  }
+  s+=line(420,84,420,138,wire,3)+line(420,202,420,250,wire,3);
+  s+=line(96,250,420,250,wire,3);
+  s+=line(96,84,96,138,wire,3)+line(96,198,96,250,wire,3);
+  s+=line(96,138,96,198,wire,2);
+  // 自由电子
+  const travel=active?0.85*LOOPLEN*p*p:0;
+  const eOp=active?0.95:0.35;
+  for(let k=0;k<NE;k++){
+    const [x,y]=pointOn(k*LOOPLEN/NE+travel);
+    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="#84d7ff" opacity="'+eOp+'"/>';
+  }
+  // 电池（多节）
+  for(let k=0;k<4;k++){
+    const y=142+15*k;
+    s+=line(81,y,111,y,pale,2.4)+line(89,y+7,103,y+7,pale,4.2);
+  }
+  // 电阻
+  s+='<polyline points="'+ZIG+'" fill="none" stroke="'+gold+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  // 电流表 / 电压表
+  if(direct){
+    s+='<circle cx="258" cy="84" r="22" fill="#0b172b" stroke="'+cyan+'" stroke-width="3"/>'+label(258,91,'A',cyan,'middle',20);
+  }else{
+    s+='<circle cx="340" cy="170" r="22" fill="#0b172b" stroke="'+cyan+'" stroke-width="3"/>'+label(340,177,'V',cyan,'middle',20);
+  }
+  // 电流方向
+  s+=arrow(352,84,'right')+arrow(420,232,'down')+arrow(300,250,'left')+arrow(96,108,'up');
+  s+=label(338,72,'I',gold,'end',16,'700','t-i');
+  // 元件标注
+  s+=label(74,158,'V =',pale,'end',16)+label(74,180,ok?fmtVal(st.v)+' '+st.vu:'—',pale,'end',16);
+  s+=label(116,149,'+',gold,'start',17)+label(116,197,'−',pale,'start',17);
+  s+=label(448,158,'R',pale,'start',16)+label(448,180,ok?fmtVal(st.r)+' '+st.ru:'—',pale,'start',16);
+  if(direct){
+    s+=label(258,160,'电流表串联在回路中',muted,'middle',14,'400','t-in')+label(258,186,'读数就是电流 I',muted,'middle',14,'400','t-in');
+  }else{
+    s+=label(228,160,'电压表并联在 R 两端',muted,'middle',14,'400','t-in')+label(228,186,'由 I = V / R 算出电流',muted,'middle',14,'400','t-in');
+  }
+  // 读数框
+  const readText=ok?(direct?fmtSig(mant*p)+' '+st.unit:fmtSig(st.v*p)+' '+st.vu):'—';
+  const boxColor=direct?gold:cyan;
+  s+='<rect x="192" y="21" width="132" height="30" rx="8" fill="#10203a" stroke="'+boxColor+'" stroke-width="1.5"/>';
+  s+=label(258,42,readText,boxColor,'middle',17,'700','t-read');
+  s+=label(258,16,direct?'电流表读数':'电压表读数',muted,'middle',12,'400','t-cap');
+  let caption,result,calc,expanded='',rule='',note='';
+  if(!ok){
+    caption=st.error;result='—';calc=st.error;
+  }else{
+    result=fmtSig(mant)+' '+st.unit;
+    calc='I = V / R = '+st.vTxt+' '+st.vu+' ÷ '+st.rTxt+' '+st.ru+' = '+result;
+    expanded=expandedLine(st);
+    rule=RULES[st.eV+','+st.eR]+' 数值直接相除：'+st.vTxt+' ÷ '+st.rTxt+' = '+fmtSig(mant)+'。';
+    note=rangeNote(st);
+    if(st.v===0){
+      caption=direct?'电压为 0 V：电流表读数为 0，电子不漂移。':'电压为 0 V：电压表读数为 0，电流为 0，电子不漂移。';
+    }else if(direct){
+      caption=p>=1?'电流表读数 '+result+'：'+st.vTxt+' '+st.vu+' 加在 '+st.rTxt+' '+st.ru+' 上，I = V / R。':'电流表串联在回路中，读数随播放升到 '+result+'（示意）。';
+    }else{
+      caption=p>=1?'电压表测得 R 两端的电压 '+fmtSig(st.v)+' '+st.vu+'，已知 R = '+st.rTxt+' '+st.ru+'，算出 I = '+result+'。':'电压表并联在 R 两端，读数随播放升到 '+fmtSig(st.v)+' '+st.vu+'，再由 I = V / R 算出电流（示意）。';
+    }
+  }
+  return {svg:s,caption,result,calc,expanded,rule,note};
+}
+const length=6;
+let elapsed=params.has('t')?Math.max(0,Math.min(length,Number(params.get('t'))||0)):length;
+let raf=null,start=0,rate=1;
+fillPresets();
+preset.value='ex3-3';
+if(params.has('mode')&&(params.get('mode')==='indirect'||params.get('mode')==='direct'))modeSel.value=params.get('mode');
+if(params.has('v')&&params.has('r')){
+  const vv=params.get('v').trim(),rr=params.get('r').trim();
+  const RU={ohm:'Ω',k:'kΩ',M:'MΩ','kΩ':'kΩ','MΩ':'MΩ','Ω':'Ω'};
+  const vu=params.get('vu')||'V',ru=RU[params.get('ru')||'ohm'];
+  if(VUNITS[vu]&&ru&&vv!==''&&rr!==''&&isFinite(Number(vv))&&isFinite(Number(rr))){
+    vnum.value=vv;vunit.value=vu;rnum.value=rr;runit.value=ru;
+  }
+}
+syncPreset();
+function setText(id,text){
+  const el=byId(id);
+  if(el.textContent!==text)el.textContent=text;
+}
+function render(){
+  const p=elapsed/length;
+  const st=readState();
+  const out=scene(p,st);
+  diagram.innerHTML=out.svg;
+  diagram.setAttribute('aria-label','3.2 电流的计算与测量。'+out.caption);
+  byId('caption').textContent=out.caption;
+  byId('clock').textContent=elapsed.toFixed(2)+' / '+length+' s';
+  seek.value=Math.round(p*1000);
+  seek.setAttribute('aria-valuetext','第 '+elapsed.toFixed(2)+' 秒，共 '+length+' 秒');
+  play.textContent=raf!==null?'暂停':p>=1?'重播':p>0?'继续':'播放';
+  setText('result',out.result);
+  setText('calculation',out.calc);
+  setText('expanded',out.expanded);
+  setText('rule',out.rule);
+  setText('note',out.note);
+}
+function stop(){
+  if(raf!==null)cancelAnimationFrame(raf);
+  raf=null;
+}
+function step(now){
+  elapsed=Math.min(length,Math.max(0,(now-start)*rate/1000));
+  raf=elapsed===length?null:requestAnimationFrame(step);
+  render();
+}
+function run(){
+  stop();
+  if(elapsed>=length)elapsed=0;
+  start=performance.now()-1000*elapsed/rate;
+  raf=requestAnimationFrame(step);
+  render();
+}
+function update(){
+  stop();
+  syncPreset();
+  render();
+}
+play.onclick=()=>{if(raf===null)run();else{stop();render()}};
+byId('replay').onclick=()=>{elapsed=0;run()};
+byId('reset').onclick=()=>{
+  setPresetValues('ex3-3');
+  preset.value='ex3-3';
+  modeSel.value='direct';
+  byId('speed').value='1';rate=1;elapsed=length;
+  stop();render();
+};
+byId('speed').onchange=e=>{
+  rate=Number(e.target.value);
+  if(raf!==null)run();
+};
+seek.oninput=()=>{stop();elapsed=length*seek.valueAsNumber/1000;render()};
+[vnum,rnum].forEach(el=>el.addEventListener('input',update));
+[vunit,runit].forEach(el=>el.addEventListener('change',update));
+preset.onchange=()=>{
+  if(!preset.value)return;
+  setPresetValues(preset.value);
+  elapsed=length;
+  update();
+};
+modeSel.onchange=render;
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,button,select,a,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();play.click()}
+  if(e.key.toLowerCase()==='r')byId('replay').click();
+});
+render();
+if(params.get('play')==='1')run();
+</script>
+</body>
+</html>

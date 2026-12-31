@@ -80,7 +80,7 @@ th{color:var(--cyan)}
 <header>
   <div class="kicker">第 3 章 · 学习笔记</div>
   <h1>欧姆定律</h1>
-  <p>用同一个欧姆电阻做一次电压扫描，再保持电压不变，比较不同电阻。参考《电路原理》（原书第 10 版）第 57 至 59 页。</p>
+  <p>用同一个欧姆电阻做一次电压扫描，再保持电压不变，比较不同电阻。参考《电路原理》（原书第 10 版）第 57 至 61 页。</p>
   <a href="chapter-03.md" download>下载 Markdown ↓</a>
 </header>
 <article>
@@ -107,6 +107,24 @@ th{color:var(--cyan)}
   <p>4.7 kΩ = 4700 Ω。在 10 V 下，I = 10 V ÷ 4700 Ω ≈ 2.13 mA。电压改为 30 V 后，电流约为 6.38 mA。用未取整的数值比较，电流正好变为三倍。配套的 LTspice 工程 E03-01 与交互动画见<a href="../ltspice/e03-01.html">例 3-1 的 LTspice 仿真</a>。</p>
 </article>
 <article>
+  <h2>3.2　电流的计算</h2>
+  <p class="eq">I = V / R</p>
+  <p>V 用伏特、R 用欧姆时，I 的单位是安培；R 必须大于 0。测量电流通常要把电流表串联进电路，操作不便；也可以测已知电阻两端的电压，再用 I = V/R 算出电流。人为放入的低阻值精密检测电阻只产生很小的电压，例 3-4 的 0.50 Ω 电阻在 1.20 V 时流过 2.40 A。</p>
+  <p><strong>带公制词头时：</strong>k（千）= 10³，M（兆）= 10⁶。伏[特]除以千欧得毫安，除以兆欧得微安；千伏除以千欧得安培，除以兆欧得毫安。结果不在 1～1000 范围内时，改用相应词头（0.455 A = 455 mA，0.5 mA = 500 μA）。</p>
+  <table>
+    <tr><th>例题</th><th>电压</th><th>电阻</th><th>电流</th></tr>
+    <tr><td>例 3-3</td><td>100 V</td><td>220 Ω</td><td>0.455 A</td></tr>
+    <tr><td>例 3-4</td><td>1.20 V</td><td>0.50 Ω</td><td>2.40 A</td></tr>
+    <tr><td>例 3-5</td><td>50 V</td><td>1.0 kΩ</td><td>50 mA</td></tr>
+    <tr><td>例 3-6</td><td>30 V</td><td>5.6 kΩ</td><td>5.36 mA</td></tr>
+    <tr><td>例 3-7</td><td>25 V</td><td>4.7 MΩ</td><td>5.32 μA</td></tr>
+    <tr><td>例 3-8</td><td>25 V</td><td>1.8 MΩ</td><td>13.9 μA</td></tr>
+    <tr><td>例 3-9</td><td>24 kV</td><td>12 kΩ</td><td>2 A</td></tr>
+    <tr><td>例 3-10</td><td>50 kV</td><td>100 MΩ</td><td>0.5 mA</td></tr>
+  </table>
+  <p>在 LTspice 中，1 kΩ 写 <code>1k</code>，4.7 MΩ 写 <code>4.7Meg</code>（<code>M</code> 表示毫），微写 <code>u</code>。配套工程 E03-03 与测量动画见<a href="../ltspice/e03-03.html">3.2 电流的计算与测量</a>。</p>
+</article>
+<article>
   <h2>延伸到第 4 章　功率和电阻</h2>
   <p class="eq">P = VI = I²R = V²/R</p>
   <p>对欧姆电阻，保持电压不变时，电阻加倍使功率减半。若保持电流不变，电阻加倍则使功率加倍。先说清哪个量固定，才能判断变化方向。</p>
@@ -116,7 +134,7 @@ th{color:var(--cyan)}
   <p>把电压加倍，电流一定加倍吗？仅在电阻保持不变的条件下才有这个结论。灯丝升温后阻值会发生变化，不能直接沿用冷态阻值。</p>
 </article>
 <h2>动手验证</h2>
-<div class="links"><a href="../formulas/3-01-ohms-law.html">欧姆定律实验 ›</a><a href="../ltspice/e03-01.html">例 3-1 的 LTspice 仿真 ›</a><a href="../formulas/4-03-power.html">电功率实验 ›</a><a href="../quantities/current.html">电流与单位 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
+<div class="links"><a href="../formulas/3-01-ohms-law.html">欧姆定律实验 ›</a><a href="../ltspice/e03-01.html">例 3-1 的 LTspice 仿真 ›</a><a href="../ltspice/e03-03.html">3.2 电流的计算与测量 ›</a><a href="../formulas/4-03-power.html">电功率实验 ›</a><a href="../quantities/current.html">电流与单位 ›</a><a href="../notes/chapter-02.html">第 2 章笔记 ›</a></div>
 <nav aria-label="课后导航"><a href="../index.html#notes">← 章节笔记</a><a rel="prev" href="chapter-02.html">‹ 第 2 章</a></nav>
 </main>
 
